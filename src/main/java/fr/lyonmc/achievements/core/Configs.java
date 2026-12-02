@@ -81,6 +81,7 @@ public final class Configs {
         events = loadOrCreate("evenements.yml");
         upgradeBoss();
         addBossKeys();
+        rebalanceBoss();
         jobs = loadOrCreate("metiers.yml");
         news = loadOrCreate("actualites.yml");
         noel = loadOrCreate("noel.yml");
@@ -168,6 +169,38 @@ public final class Configs {
             plugin.getLogger().info("noel.yml mis à jour : boss de Noël le 26 décembre, MOTD et icône de Noël dès le 20 novembre.");
         } catch (IOException e) {
             plugin.getLogger().log(Level.WARNING, "Impossible de mettre à jour noel.yml", e);
+        }
+    }
+
+    /**
+     * 7.3.6 : boss plus juste pour les petits groupes (4 joueurs ne doivent plus le voir s'enfuir) :
+     * moins de vie par joueur, moins de gardiens, 30 minutes, prolongations tant qu'on se bat, bouclier limité.
+     * Seules les valeurs encore à leur ancien réglage d'origine sont changées.
+     */
+    private void rebalanceBoss() {
+        org.bukkit.configuration.Configuration def = events.getDefaults();
+        if (!(def instanceof YamlConfiguration y) || events.getConfigurationSection("boss") == null || events.isSet("boss.reglages-version")) return;
+        Object[][] changes = {{"vie-par-joueur", 2000, 1400}, {"gardiens-par-joueur", 2, 1}, {"gardiens-max", 12, 8}, {"duration-minutes", 20, 30}};
+        for (Object[] c : changes) {
+            String path = "boss." + c[0];
+            if (events.isSet(path) && events.getDouble(path) == ((Integer) c[1]).doubleValue()) {
+                events.set(path, c[2]);
+                if (y.getComments(path) != null && !y.getComments(path).isEmpty()) events.setComments(path, y.getComments(path));
+            }
+        }
+        for (String k : new String[]{"bouclier-max-secondes", "prolongations", "prolongation-minutes"}) {
+            String path = "boss." + k;
+            if (events.isSet(path)) continue;
+            events.set(path, y.get(path));
+            events.setComments(path, y.getComments(path));
+        }
+        events.set("boss.reglages-version", 2);
+        events.setComments("boss.reglages-version", y.getComments("boss.reglages-version"));
+        try {
+            events.save(new File(plugin.getDataFolder(), "evenements.yml"));
+            plugin.getLogger().info("Boss mondial : réglages ajustés (moins de vie par joueur, moins de gardiens, 30 min et prolongations).");
+        } catch (IOException e) {
+            plugin.getLogger().log(Level.WARNING, "Impossible de mettre à jour evenements.yml", e);
         }
     }
 

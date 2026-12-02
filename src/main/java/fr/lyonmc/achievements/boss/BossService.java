@@ -244,6 +244,14 @@ public final class BossService implements Listener {
     private final List<Entity> guardians = new ArrayList<>();
     /** Dernier coup porté par le boss à un joueur (pour savoir s'il est coincé). */
     private long lastBossHit;
+    /** Heure de fuite (prolongée tant que les joueurs se battent), prolongations déjà données, avertissements envoyés. */
+    private long deadline;
+    private int extensions;
+    private final Set<Integer> warned = new HashSet<>();
+    /** Dernier coup d'un joueur (boss, gardien ou sbire), dernier joueur près du boss, début du bouclier. */
+    private long lastPlayerHit;
+    private long lastNearby;
+    private long shieldSince;
     /** Combattants comptés (arrondi) : nombre de gardiens et de sbires. */
     private int players;
     /** Combattants comptés pour la difficulté : joueurs de l'arène + une part des joueurs connectés. */
@@ -330,6 +338,11 @@ public final class BossService implements Listener {
         damage.clear();
         startedAt = System.currentTimeMillis();
         lastBossHit = startedAt;
+        lastPlayerHit = startedAt;
+        lastNearby = startedAt;
+        deadline = startedAt + Math.max(5, cfg().getLong("duration-minutes", 30)) * 60_000L;
+        extensions = 0;
+        warned.clear();
         tickCount = 0;
         bar = BossBar.bossBar(name, 1f, BossBar.Color.RED, BossBar.Overlay.NOTCHED_10);
 
@@ -368,25 +381,54 @@ public final class BossService implements Listener {
             return;
         }
         tickCount++;
-        long duration = cfg().getLong("duration-minutes", 20) * 60_000L;
-        if (System.currentTimeMillis() - startedAt > duration) {
-            end(false, "<gray>Le boss s'est enfui... Il reviendra plus fort.");
-            return;
+        long now = System.currentTimeMillis();
+        if (now >= deadline) {
+            int maxExt = Math.max(0, cfg().getInt("prolongations", 3));
+            long extMin = Math.max(1, cfg().getLong("prolongation-minutes", 5));
+            // Les joueurs se battent encore : le combat continue (le boss ne part pas en plein combat)
+            if (now - lastPlayerHit < 60_000L && extensions < maxExt) {
+                extensions++;
+                deadline = now + extMin * 60_000L;
+                warned.clear();
+                warned.add((int) Math.min(5, extMin));
+                Bukkit.broadcast(plugin.text().parse("<dark_gray>[<red>Boss</red>]</dark_gray> ").append(plugin.text().parse(bossName()))
+                        .append(plugin.text().parse(" <gray>tient encore debout : le combat continue <white>" + extMin + " minutes</white> de plus !"
+                                + " <dark_gray>(prolongation " + extensions + "/" + maxExt + ")")));
+                plugin.getLogger().info("Boss : prolongation " + extensions + "/" + maxExt + " (" + summary() + ").");
+            } else {
+                int pct = (int) Math.ceil(hp * 100 / Math.max(1, maxHp));
+                plugin.getLogger().info("Boss : enfui après " + (now - startedAt) / 60_000L + " min (" + summary() + ").");
+                end(false, "<gray>Le boss s'est enfui avec <white>" + pct + " %</white> de sa vie... Il reviendra au prochain rendez-vous <dark_gray>(/boss)</dark_gray>.");
+                return;
+            }
+        }
+        // Avertissements avant la fuite
+        long left = deadline - now;
+        for (int m : new int[]{5, 1}) {
+            if (left <= m * 60_000L && warned.add(m)) {
+                Component msg = plugin.text().parse(bossName()).append(plugin.text().parse(" <red>s'enfuit dans " + m + " minute" + (m > 1 ? "s" : "")
+                        + "</red> <gray>si vous ne l'achevez pas !"));
+                for (Player p : around(64)) {
+                    p.sendMessage(plugin.text().parse("<dark_gray>[<red>Boss</red>]</dark_gray> ").append(msg));
+                    p.playSound(p.getLocation(), Sound.BLOCK_NOTE_BLOCK_BELL, 1f, 0.6f);
+                }
+            }
         }
         guardians.removeIf(g -> !g.isValid() || g.isDead());
         minions.removeIf(m -> !m.isValid() || m.isDead());
+        if (shield) shieldCare(now);
         if (shield && guardians.isEmpty()) breakShield();
         if (tickCount % 5 == 0) rescale();
         updateBar();
-        Set<UUID> now = new HashSet<>();
+        Set<UUID> near = new HashSet<>();
         for (Player p : boss.getWorld().getPlayers()) {
             if (p.getLocation().distanceSquared(boss.getLocation()) < 64 * 64) {
-                now.add(p.getUniqueId());
+                near.add(p.getUniqueId());
                 if (viewers.add(p.getUniqueId())) p.showBossBar(bar);
             }
         }
         for (UUID u : new HashSet<>(viewers)) {
-            if (!now.contains(u)) {
+            if (!near.contains(u)) {
                 Player p = Bukkit.getPlayer(u);
                 if (p != null) p.hideBossBar(bar);
                 viewers.remove(u);
@@ -396,8 +438,9 @@ public final class BossService implements Listener {
         if (boss instanceof Mob mob && (mob.getTarget() == null || !(mob.getTarget() instanceof Player) || mob.getTarget().isDead())) {
             if (nearest != null) mob.setTarget(nearest);
         }
-        // Personne autour : il reprend des forces
-        if (nearest == null && hp < maxHp && tickCount % 5 == 0) hp = Math.min(maxHp, hp + maxHp * 0.01);
+        // Personne autour depuis 30 secondes (morts, partis) : il reprend des forces, doucement
+        if (nearest(48) != null) lastNearby = now;
+        else if (now - lastNearby > 30_000L && hp < maxHp && tickCount % 5 == 0) hp = Math.min(maxHp, hp + maxHp * 0.005);
         antiCheese();
         int every = switch (phase) {
             case 0 -> 7;
@@ -418,7 +461,7 @@ public final class BossService implements Listener {
             bar.color(phase >= 2 ? BossBar.Color.RED : phase == 1 ? BossBar.Color.YELLOW : BossBar.Color.RED);
             bar.name(name.append(plugin.text().parse(" <dark_gray>·</dark_gray> <gray>phase " + (phase + 1) + "/" + (phases().size() + 1)
                     + " <dark_gray>·</dark_gray> <white>" + String.format(Locale.FRANCE, "%,.0f", Math.ceil(hp)) + "</white> <red>❤</red>"
-                    + " <dark_gray>·</dark_gray> <gray>" + inArena + " combattant" + (inArena > 1 ? "s" : ""))));
+                    + " <dark_gray>·</dark_gray> <gray>" + inArena + " combattant" + (inArena > 1 ? "s" : "") + timeLeft())));
         }
         // La vie affichée au-dessus de lui suit sa vraie vie
         boss.setHealth(Math.max(1, Math.min(1024, 1024 * hp / maxHp)));
@@ -565,6 +608,61 @@ public final class BossService implements Listener {
         return maxHp;
     }
 
+    /** « · fuite dans 4:12 » dans la barre, pendant les 5 dernières minutes. */
+    private String timeLeft() {
+        long left = Math.max(0, deadline - System.currentTimeMillis()) / 1000;
+        if (left > 300) return "";
+        return " <dark_gray>·</dark_gray> <red>fuite dans " + left / 60 + ":" + String.format("%02d", left % 60) + "</red>";
+    }
+
+    /**
+     * Pendant le bouclier : les gardiens partis loin reviennent près du boss (on doit pouvoir les trouver),
+     * et le bouclier ne dure jamais plus que « bouclier-max-secondes » (un gardien coincé ne bloque pas le combat).
+     */
+    private void shieldCare(long now) {
+        Location c = boss.getLocation();
+        if (tickCount % 10 == 0) {
+            for (Entity g : guardians) {
+                if (!g.isValid() || g.isDead()) continue;
+                Location gl = g.getLocation();
+                boolean far = !gl.getWorld().equals(c.getWorld()) || gl.distanceSquared(c) > 20 * 20 || Math.abs(gl.getY() - c.getY()) > 8;
+                if (!far) continue;
+                double ang = ThreadLocalRandom.current().nextDouble(Math.PI * 2);
+                Location to = c.clone().add(Math.cos(ang) * 4, 0.5, Math.sin(ang) * 4);
+                if (!to.getBlock().isPassable()) to = c.clone().add(0, 0.5, 0);
+                g.teleport(to);
+                c.getWorld().spawnParticle(Particle.SOUL_FIRE_FLAME, to.clone().add(0, 1, 0), 20, 0.3, 0.8, 0.3, 0.02);
+            }
+        }
+        long max = cfg().getLong("bouclier-max-secondes", 150) * 1000L;
+        if (max > 0 && now - shieldSince > max && !guardians.isEmpty()) {
+            for (Entity g : guardians) {
+                if (!g.isValid()) continue;
+                g.getWorld().spawnParticle(Particle.SOUL, g.getLocation().add(0, 1, 0), 20, 0.3, 0.6, 0.3, 0.02);
+                g.remove();
+            }
+            guardians.clear();
+            say("<gray>: ses gardiens s'effondrent, le bouclier cède !");
+            plugin.getLogger().info("Boss : bouclier brisé au bout de " + (now - shieldSince) / 1000 + " s (gardiens introuvables).");
+        }
+    }
+
+    /** Bilan du combat pour la console (pour comprendre une fuite). */
+    private String summary() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("vie ").append((int) Math.ceil(hp)).append("/").append((int) maxHp)
+                .append(", phase ").append(phase + 1).append(shield ? ", bouclier (" + guardians.size() + " gardiens)" : "")
+                .append(", ").append(inArena).append(" combattant(s)");
+        List<Map.Entry<UUID, Double>> list = new ArrayList<>(damage.entrySet());
+        list.sort(Map.Entry.<UUID, Double>comparingByValue().reversed());
+        if (!list.isEmpty()) sb.append(", dégâts :");
+        for (Map.Entry<UUID, Double> e : list) {
+            Profile p = plugin.profiles().get(e.getKey());
+            sb.append(' ').append(p == null ? "?" : p.name).append('=').append(Math.round(e.getValue()));
+        }
+        return sb.toString();
+    }
+
     private Player nearest(double radius) {
         Player best = null;
         double bestD = radius * radius;
@@ -601,6 +699,7 @@ public final class BossService implements Listener {
 
     private void raiseShield() {
         shield = true;
+        shieldSince = System.currentTimeMillis();
         Location loc = boss.getLocation();
         World w = loc.getWorld();
         int n = (int) Math.min(num("gardiens-max"), Math.max(2, num("gardiens-par-joueur") * Math.max(players, around(48).size())));
@@ -648,6 +747,7 @@ public final class BossService implements Listener {
         ent.getPersistentDataContainer().set(minionKey, PersistentDataType.BYTE, (byte) 2);
         ent.setPersistent(false);
         if (!(ent instanceof LivingEntity le)) return;
+        le.setRemoveWhenFarAway(false);
         le.customName(plugin.text().parse("<light_purple>Gardien du Colosse"));
         le.setCustomNameVisible(true);
         le.setGlowing(true);
@@ -674,6 +774,7 @@ public final class BossService implements Listener {
         ent.getPersistentDataContainer().set(minionKey, PersistentDataType.BYTE, (byte) 1);
         ent.setPersistent(false);
         if (!(ent instanceof LivingEntity le)) return;
+        le.setRemoveWhenFarAway(false);
         double hpM = Math.max(1, num("sbire-vie") * strength);
         set(le, Attribute.MAX_HEALTH, hpM);
         le.setHealth(hpM);
@@ -873,6 +974,7 @@ public final class BossService implements Listener {
             event.setCancelled(true);
             return;
         }
+        lastPlayerHit = System.currentTimeMillis();
         if (shield) {
             event.setCancelled(true);
             attacker.playSound(attacker.getLocation(), Sound.ITEM_SHIELD_BLOCK, 1f, 0.6f);
@@ -892,6 +994,14 @@ public final class BossService implements Listener {
         boss.setHealth(Math.max(1, Math.min(1024, 1024 * hp / maxHp)));
         event.setDamage(0);
         checkPhase();
+    }
+
+    /** Un joueur frappe un gardien ou un sbire : le combat est en cours. */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onAllyHit(EntityDamageByEntityEvent event) {
+        if (boss == null || !event.getEntity().getPersistentDataContainer().has(minionKey, PersistentDataType.BYTE)) return;
+        Entity d = event.getDamager();
+        if (d instanceof Player || d instanceof Projectile proj && proj.getShooter() instanceof Player) lastPlayerHit = System.currentTimeMillis();
     }
 
     /** Le boss a touché un joueur : il n'est pas coincé. */

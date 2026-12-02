@@ -35,7 +35,7 @@ boss:
   # Vie du boss : base + par combattant. Elle est recalculée toutes les 5 secondes pendant le combat
   # (le pourcentage de vie ne change pas, aucune phase n'est sautée).
   vie-base: 4000
-  vie-par-joueur: 2000
+  vie-par-joueur: 1400
   # Combattants = joueurs dans l'arène + poids-connectes × les autres joueurs connectés (0.25 = un quart)
   poids-connectes: 0.25
   combattants-max: 20
@@ -58,9 +58,11 @@ boss:
   # Phases : à ces pourcentages de vie, le boss devient invulnérable et appelle ses gardiens.
   # Il faut tous les tuer pour briser son bouclier. Il devient plus dangereux à chaque phase.
   phases: [66, 33]
-  gardiens-par-joueur: 2
-  gardiens-max: 12
+  gardiens-par-joueur: 1
+  gardiens-max: 8
   gardien-vie: 90
+  # Le bouclier tombe tout seul au bout de ce temps (un gardien coincé ou introuvable ne bloque pas le combat)
+  bouclier-max-secondes: 150
   # Sbires invoqués pendant le combat : vie et nombre maximum en même temps
   sbire-vie: 40
   sbires-max: 25
@@ -73,7 +75,13 @@ boss:
     - "WEDNESDAY 21:00"
     - "SATURDAY 21:00"
   warnings-minutes: [15, 5, 1]
-  duration-minutes: 20
+  # Durée du combat avant que le boss s'enfuie (barre de vie : « fuite dans » pendant les 5 dernières minutes).
+  # Si les joueurs le frappent encore à la fin, le combat continue : « prolongations » fois « prolongation-minutes ».
+  duration-minutes: 30
+  prolongations: 3
+  prolongation-minutes: 5
+  # Version des réglages (mises à jour automatiques, ne pas modifier)
+  reglages-version: 2
   # Pourcentage minimum des dégâts pour être récompensé
   min-damage-percent: 2
   rewards:
