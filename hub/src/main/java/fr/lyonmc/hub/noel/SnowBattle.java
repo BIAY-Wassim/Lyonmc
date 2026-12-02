@@ -94,6 +94,10 @@ public final class SnowBattle implements Listener, TabExecutor {
     private final Set<UUID> ownTeleport = new HashSet<>();
     /** Où chaque joueur attendait (au hub) : il y revient à la fin de la partie. */
     private final Map<UUID, Location> returnTo = new java.util.HashMap<>();
+    /** Anti-spam : dernier clic sur l'objet du hub, dernières invitations envoyées au hub. */
+    private final Map<UUID, Long> lastToggle = new java.util.HashMap<>();
+    private final Map<UUID, Long> lastInvite = new java.util.HashMap<>();
+    private long lastInviteAny;
     /** Éliminés qui regardent la fin en spectateur. */
     private final Set<UUID> spectators = new HashSet<>();
     private BukkitTask task;
@@ -285,6 +289,10 @@ public final class SnowBattle implements Listener, TabExecutor {
     public void action(Player p, String what) {
         if (what.equals("quitter")) leave(p);
         else if (what.equals("jouer")) {
+            // Un clic par seconde au plus (pas d'entrée-sortie de la file en rafale)
+            long now = System.currentTimeMillis();
+            Long last = lastToggle.put(p.getUniqueId(), now);
+            if (last != null && now - last < 1000) return;
             if (queue.contains(p.getUniqueId())) leave(p);
             else join(p);
         }
@@ -329,8 +337,12 @@ public final class SnowBattle implements Listener, TabExecutor {
                 Player o = Bukkit.getPlayer(u);
                 if (o != null && !o.equals(p)) msg(o, "<white>" + p.getName() + "</white> <gray>rejoint la bataille (" + queue.size() + " dans la file).");
             }
-            // Les autres joueurs du hub sont prévenus (une fois par partie à venir)
-            if (queue.size() == 1 && !running()) {
+            // Les autres joueurs du hub sont prévenus (pas plus d'une fois toutes les 30 s, 2 min pour le même joueur)
+            long now = System.currentTimeMillis();
+            Long mine = lastInvite.get(p.getUniqueId());
+            if (queue.size() == 1 && !running() && now - lastInviteAny > 30_000L && (mine == null || now - mine > 120_000L)) {
+                lastInviteAny = now;
+                lastInvite.put(p.getUniqueId(), now);
                 for (Player o : Bukkit.getOnlinePlayers()) {
                     if (!o.equals(p) && worlds.isHub(o.getWorld())) {
                         o.sendMessage(MM.deserialize(P + "<white>" + p.getName() + "</white> <gray>attend des adversaires pour une bataille de boules de neige : "
