@@ -59,6 +59,12 @@ titles:
   roi-de-la-neige:
     display: "<#9fd3ff>Roi de la neige"
     description: "Gagner 5 batailles de boules de neige à l'arène de Noël"
+  bonhomme-de-neige:
+    display: "<white>Bonhomme de neige"
+    description: "Jouer 10 batailles de boules de neige à l'arène de Noël"
+  legende-des-neiges:
+    display: "<gradient:#9fd3ff:#ffffff>Légende des neiges</gradient>"
+    description: "Gagner 25 batailles de boules de neige à l'arène de Noël"
   lyonnais:
     display: "<#e8c872>Lyonnais"
     description: "Terminer les premiers pas"

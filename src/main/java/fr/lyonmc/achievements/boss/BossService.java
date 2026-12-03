@@ -244,9 +244,12 @@ public final class BossService implements Listener {
     private final List<Entity> guardians = new ArrayList<>();
     /** Dernier coup porté par le boss à un joueur (pour savoir s'il est coincé). */
     private long lastBossHit;
-    /** Heure de fuite (prolongée tant que les joueurs se battent), prolongations déjà données, avertissements envoyés. */
+    /**
+     * Fin du temps normal (30 min). Après, le boss reste tant qu'on le frappe et part après « attente-sans-degats-minutes »
+     * sans dégâts. Avertissements envoyés, prolongation annoncée, avertissement « part dans 1 minute » envoyé.
+     */
     private long deadline;
-    private int extensions;
+    private boolean overtime, idleWarned;
     private final Set<Integer> warned = new HashSet<>();
     /** Dernier coup d'un joueur (boss, gardien ou sbire), dernier joueur près du boss, début du bouclier. */
     private long lastPlayerHit;
@@ -341,7 +344,8 @@ public final class BossService implements Listener {
         lastPlayerHit = startedAt;
         lastNearby = startedAt;
         deadline = startedAt + Math.max(5, cfg().getLong("duration-minutes", 30)) * 60_000L;
-        extensions = 0;
+        overtime = false;
+        idleWarned = false;
         warned.clear();
         tickCount = 0;
         bar = BossBar.bossBar(name, 1f, BossBar.Color.RED, BossBar.Overlay.NOTCHED_10);
@@ -382,35 +386,48 @@ public final class BossService implements Listener {
         }
         tickCount++;
         long now = System.currentTimeMillis();
+        long maxMin = cfg().getLong("duree-max-minutes", 120);
+        if (maxMin > 0 && now - startedAt >= Math.max(maxMin * 60_000L, deadline - startedAt + idleMillis())) {
+            plugin.getLogger().info("Boss : durée maximale atteinte (" + summary() + ").");
+            flee();
+            return;
+        }
         if (now >= deadline) {
-            int maxExt = Math.max(0, cfg().getInt("prolongations", 3));
-            long extMin = Math.max(1, cfg().getLong("prolongation-minutes", 5));
-            // Les joueurs se battent encore : le combat continue (le boss ne part pas en plein combat)
-            if (now - lastPlayerHit < 60_000L && extensions < maxExt) {
-                extensions++;
-                deadline = now + extMin * 60_000L;
-                warned.clear();
-                warned.add((int) Math.min(5, extMin));
+            if (!overtime) {
+                overtime = true;
                 Bukkit.broadcast(plugin.text().parse("<dark_gray>[<red>Boss</red>]</dark_gray> ").append(plugin.text().parse(bossName()))
-                        .append(plugin.text().parse(" <gray>tient encore debout : le combat continue <white>" + extMin + " minutes</white> de plus !"
-                                + " <dark_gray>(prolongation " + extensions + "/" + maxExt + ")")));
-                plugin.getLogger().info("Boss : prolongation " + extensions + "/" + maxExt + " (" + summary() + ").");
-            } else {
-                int pct = (int) Math.ceil(hp * 100 / Math.max(1, maxHp));
-                plugin.getLogger().info("Boss : enfui après " + (now - startedAt) / 60_000L + " min (" + summary() + ").");
-                end(false, "<gray>Le boss s'est enfui avec <white>" + pct + " %</white> de sa vie... Il reviendra au prochain rendez-vous <dark_gray>(/boss)</dark_gray>.");
+                        .append(plugin.text().parse(" <gray>tient encore debout ! Il reste <white>tant que vous le frappez</white>"
+                                + " : s'il ne reçoit plus de coups pendant <white>" + idleMillis() / 60_000L + " minutes</white>, il s'en va.")));
+                plugin.getLogger().info("Boss : temps normal écoulé, il reste tant qu'on le frappe (" + summary() + ").");
+            }
+            long quietLeft = idleLeft(now);
+            if (quietLeft <= 0) {
+                plugin.getLogger().info("Boss : enfui après " + (now - startedAt) / 60_000L + " min, sans dégâts depuis "
+                        + idleMillis() / 60_000L + " min (" + summary() + ").");
+                flee();
                 return;
             }
-        }
-        // Avertissements avant la fuite
-        long left = deadline - now;
-        for (int m : new int[]{5, 1}) {
-            if (left <= m * 60_000L && warned.add(m)) {
-                Component msg = plugin.text().parse(bossName()).append(plugin.text().parse(" <red>s'enfuit dans " + m + " minute" + (m > 1 ? "s" : "")
-                        + "</red> <gray>si vous ne l'achevez pas !"));
-                for (Player p : around(64)) {
+            if (quietLeft > 60_000L) idleWarned = false;
+            else if (!idleWarned) {
+                idleWarned = true;
+                Component msg = plugin.text().parse(bossName()).append(plugin.text().parse(" <red>part dans 1 minute</red> <gray>si personne ne le frappe !"));
+                for (Player p : around(96)) {
                     p.sendMessage(plugin.text().parse("<dark_gray>[<red>Boss</red>]</dark_gray> ").append(msg));
                     p.playSound(p.getLocation(), Sound.BLOCK_NOTE_BLOCK_BELL, 1f, 0.6f);
+                }
+            }
+        } else {
+            // Avertissements avant la fin du temps normal
+            long left = deadline - now;
+            for (int m : new int[]{5, 1}) {
+                if (left <= m * 60_000L && warned.add(m)) {
+                    Component msg = plugin.text().parse("<gray>Plus que <white>" + m + " minute" + (m > 1 ? "s" : "") + "</white> de temps normal contre ")
+                            .append(plugin.text().parse(bossName()))
+                            .append(plugin.text().parse("<gray>. Ensuite, il ne reste que si vous continuez à le frapper !"));
+                    for (Player p : around(64)) {
+                        p.sendMessage(plugin.text().parse("<dark_gray>[<red>Boss</red>]</dark_gray> ").append(msg));
+                        p.playSound(p.getLocation(), Sound.BLOCK_NOTE_BLOCK_BELL, 1f, 0.6f);
+                    }
                 }
             }
         }
@@ -608,11 +625,34 @@ public final class BossService implements Listener {
         return maxHp;
     }
 
-    /** « · fuite dans 4:12 » dans la barre, pendant les 5 dernières minutes. */
+    private long idleMillis() {
+        return Math.max(1, cfg().getLong("attente-sans-degats-minutes", 5)) * 60_000L;
+    }
+
+    /** Temps avant le départ si personne ne frappe (compté à partir de la fin du temps normal ou du dernier coup). */
+    private long idleLeft(long now) {
+        return idleMillis() - (now - Math.max(lastPlayerHit, deadline));
+    }
+
+    private void flee() {
+        int pct = (int) Math.ceil(hp * 100 / Math.max(1, maxHp));
+        end(false, "<gray>Le boss est parti avec <white>" + pct + " %</white> de sa vie... Il reviendra au prochain rendez-vous <dark_gray>(/boss)</dark_gray>.");
+    }
+
+    /**
+     * Dans la barre : « fin du temps dans 4:12 » pendant les 5 dernières minutes du temps normal, puis
+     * « frappez-le ! » tant qu'on se bat, ou « part dans 3:40 » quand personne ne le frappe depuis 15 secondes.
+     */
     private String timeLeft() {
-        long left = Math.max(0, deadline - System.currentTimeMillis()) / 1000;
-        if (left > 300) return "";
-        return " <dark_gray>·</dark_gray> <red>fuite dans " + left / 60 + ":" + String.format("%02d", left % 60) + "</red>";
+        long now = System.currentTimeMillis();
+        if (now < deadline) {
+            long left = (deadline - now) / 1000;
+            if (left > 300) return "";
+            return " <dark_gray>·</dark_gray> <gold>fin du temps dans " + left / 60 + ":" + String.format("%02d", left % 60) + "</gold>";
+        }
+        long left = Math.max(0, idleLeft(now)) / 1000;
+        if (now - Math.max(lastPlayerHit, deadline) < 15_000L) return " <dark_gray>·</dark_gray> <yellow>prolongation : frappez-le !</yellow>";
+        return " <dark_gray>·</dark_gray> <red>part dans " + left / 60 + ":" + String.format("%02d", left % 60) + "</red>";
     }
 
     /**

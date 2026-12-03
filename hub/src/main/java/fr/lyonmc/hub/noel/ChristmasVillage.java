@@ -100,6 +100,22 @@ public final class ChristmasVillage implements CommandExecutor, Listener {
             plugin.saveConfig();
             plugin.getLogger().info("Bataille de boules de neige : arène plus grande (rayon 20, 5 étages).");
         }
+        // 1.9.8 : nouveaux réglages de la bataille (récompenses, défi du jour, boule géante, annonces), avec leurs explications
+        if (cfg.getDefaults() instanceof YamlConfiguration def && cfg.isConfigurationSection("noel.bataille")
+                && def.getConfigurationSection("noel.bataille") != null) {
+            List<String> added = new java.util.ArrayList<>();
+            for (String k : def.getConfigurationSection("noel.bataille").getKeys(false)) {
+                String path = "noel.bataille." + k;
+                if (cfg.isSet(path)) continue;
+                cfg.set(path, def.get(path));
+                cfg.setComments(path, def.getComments(path));
+                added.add(k);
+            }
+            if (!added.isEmpty()) {
+                plugin.saveConfig();
+                plugin.getLogger().info("Bataille de boules de neige : nouveaux réglages ajoutés à config.yml (" + String.join(", ", added) + ").");
+            }
+        }
         if (!cfg.isSet("noel") || cfg.isSet("noel.monde")) return;
         cfg.set("noel.monde", "noel");
         cfg.setComments("noel.monde", List.of("Monde à part pour le village et la bataille (monde vide créé par /lyonhub noel installer)"));

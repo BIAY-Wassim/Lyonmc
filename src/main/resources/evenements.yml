@@ -75,13 +75,15 @@ boss:
     - "WEDNESDAY 21:00"
     - "SATURDAY 21:00"
   warnings-minutes: [15, 5, 1]
-  # Durée du combat avant que le boss s'enfuie (barre de vie : « fuite dans » pendant les 5 dernières minutes).
-  # Si les joueurs le frappent encore à la fin, le combat continue : « prolongations » fois « prolongation-minutes ».
+  # Durée normale du combat. Après ce temps, le boss reste tant que les joueurs le frappent (lui ou ses gardiens).
   duration-minutes: 30
-  prolongations: 3
-  prolongation-minutes: 5
+  # Après la durée normale : le boss part s'il n'a reçu aucun dégât pendant ce nombre de minutes
+  # (la barre de vie affiche « part dans m:ss si personne ne le frappe »).
+  attente-sans-degats-minutes: 5
+  # Sécurité : le combat s'arrête quoi qu'il arrive au bout de ce nombre de minutes (0 = jamais).
+  duree-max-minutes: 120
   # Version des réglages (mises à jour automatiques, ne pas modifier)
-  reglages-version: 2
+  reglages-version: 3
   # Pourcentage minimum des dégâts pour être récompensé
   min-damage-percent: 2
   rewards:

@@ -174,31 +174,37 @@ public final class Configs {
 
     /**
      * 7.3.6 : boss plus juste pour les petits groupes (4 joueurs ne doivent plus le voir s'enfuir) :
-     * moins de vie par joueur, moins de gardiens, 30 minutes, prolongations tant qu'on se bat, bouclier limité.
+     * moins de vie par joueur, moins de gardiens, 30 minutes, bouclier limité.
      * Seules les valeurs encore à leur ancien réglage d'origine sont changées.
      */
     private void rebalanceBoss() {
         org.bukkit.configuration.Configuration def = events.getDefaults();
-        if (!(def instanceof YamlConfiguration y) || events.getConfigurationSection("boss") == null || events.isSet("boss.reglages-version")) return;
-        Object[][] changes = {{"vie-par-joueur", 2000, 1400}, {"gardiens-par-joueur", 2, 1}, {"gardiens-max", 12, 8}, {"duration-minutes", 20, 30}};
-        for (Object[] c : changes) {
-            String path = "boss." + c[0];
-            if (events.isSet(path) && events.getDouble(path) == ((Integer) c[1]).doubleValue()) {
-                events.set(path, c[2]);
-                if (y.getComments(path) != null && !y.getComments(path).isEmpty()) events.setComments(path, y.getComments(path));
+        if (!(def instanceof YamlConfiguration y) || events.getConfigurationSection("boss") == null) return;
+        int version = events.getInt("boss.reglages-version", 0);
+        if (version >= 3) return;
+        if (version < 2) {
+            Object[][] changes = {{"vie-par-joueur", 2000, 1400}, {"gardiens-par-joueur", 2, 1}, {"gardiens-max", 12, 8}, {"duration-minutes", 20, 30}};
+            for (Object[] c : changes) {
+                String path = "boss." + c[0];
+                if (events.isSet(path) && events.getDouble(path) == ((Integer) c[1]).doubleValue()) events.set(path, c[2]);
             }
         }
-        for (String k : new String[]{"bouclier-max-secondes", "prolongations", "prolongation-minutes"}) {
+        // 7.3.7 : plus de prolongations comptées. Après la durée normale, le boss reste tant qu'on le frappe
+        // et part après « attente-sans-degats-minutes » sans dégâts.
+        events.set("boss.prolongations", null);
+        events.set("boss.prolongation-minutes", null);
+        for (String k : new String[]{"bouclier-max-secondes", "attente-sans-degats-minutes", "duree-max-minutes"}) {
             String path = "boss." + k;
             if (events.isSet(path)) continue;
             events.set(path, y.get(path));
             events.setComments(path, y.getComments(path));
         }
-        events.set("boss.reglages-version", 2);
+        events.setComments("boss.duration-minutes", y.getComments("boss.duration-minutes"));
+        events.set("boss.reglages-version", 3);
         events.setComments("boss.reglages-version", y.getComments("boss.reglages-version"));
         try {
             events.save(new File(plugin.getDataFolder(), "evenements.yml"));
-            plugin.getLogger().info("Boss mondial : réglages ajustés (moins de vie par joueur, moins de gardiens, 30 min et prolongations).");
+            plugin.getLogger().info("Boss mondial : après 30 min, il reste tant qu'on le frappe et part après 5 min sans dégâts.");
         } catch (IOException e) {
             plugin.getLogger().log(Level.WARNING, "Impossible de mettre à jour evenements.yml", e);
         }
