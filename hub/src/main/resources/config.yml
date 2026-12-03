@@ -126,16 +126,16 @@ noel:
     etages: 5
     ecart: 7
     relief: 2
-    # Plaques de glace glissantes sur les étages du bas
+    # Plaques de glace glissantes sur les étages de neige
     glace: true
     joueurs-min: 2
     joueurs-max: 12
     # Attente avant le début, une fois assez de joueurs dans la file
     attente-secondes: 20
     # Au bout de ce temps, la neige fond toute seule (pour que la partie se termine)
-    fonte-apres-secondes: 75
-    fonte-duree-secondes: 90
-    duree-max-secondes: 300
+    fonte-apres-secondes: 150
+    fonte-duree-secondes: 120
+    duree-max-secondes: 420
     # Récompense du gagnant (commandes console, %player% = pseudo), pour ses N premières victoires du jour
     recompense-victoire:
       - "eco give %player% 100"
@@ -144,42 +144,3 @@ noel:
     # Titre au bout de N victoires
     titre-victoires: 5
     titre-commande: "lmc titre %player% roi-de-la-neige"
-    titre-message: "<gray>Nouveau titre débloqué : <#9fd3ff>Roi de la neige</#9fd3ff> ! <dark_gray>(/titres)"
-    # Pour chaque partie jouée (au moins 2 joueurs), les N premières parties du jour
-    recompense-participation:
-      - "eco give %player% 20"
-    parties-payees-par-jour: 10
-    message-participation: "<gray>Partie jouée : <white>+20 pièces</white>"
-    # Bonus de la première victoire du jour
-    recompense-premiere-victoire:
-      - "eco give %player% 150"
-    message-premiere-victoire: "<#ffd86b>Première victoire du jour : <white>+150 pièces</white> en plus !"
-    # Défi du jour : jouer N parties dans la journée (0 = pas de défi)
-    defi-parties: 3
-    recompense-defi:
-      - "eco give %player% 100"
-    message-defi: "<#7bd88f>Défi du jour réussi : <white>+100 pièces</white> !"
-    # Les parties plus courtes que ça ne rapportent pas de pièces de participation ni de bonus
-    recompenses-min-secondes: 20
-    # Paliers : une commande (un titre...) quand un joueur atteint N parties ou N victoires au total
-    paliers:
-      - type: parties
-        nombre: 10
-        commande: "lmc titre %player% bonhomme-de-neige"
-        message: "<gray>Nouveau titre débloqué : <white>Bonhomme de neige</white> ! <dark_gray>(/titres)"
-      - type: victoires
-        nombre: 25
-        commande: "lmc titre %player% legende-des-neiges"
-        message: "<gray>Nouveau titre débloqué : <#9fd3ff>Légende des neiges</#9fd3ff> ! <dark_gray>(/titres)"
-    # Boule de neige géante (gros trou dans la neige) donnée à tous toutes les N secondes de partie (0 = jamais)
-    boule-geante-secondes: 20
-    boule-geante-rayon: 2
-    # Une partie va commencer : tout le serveur est prévenu (au plus une fois toutes les N secondes)
-    annonce-depart: true
-    annonce-cooldown-secondes: 120
-    # Quand un joueur attend des adversaires : les joueurs en survie sont aussi invités (au plus une fois toutes les N secondes)
-    invitations-survie: true
-    invitation-survie-secondes: 300
-    # Rappel à tous les joueurs connectés quand personne ne joue (0 = jamais), s'il y a au moins 2 joueurs en ligne
-    rappel-minutes: 20
-    message-rappel: "<gray>Une bataille de boules de neige ? <white>Des pièces à chaque partie</white>, un bonus pour la première victoire du jour et un défi du jour :"

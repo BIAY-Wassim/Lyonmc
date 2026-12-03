@@ -7,15 +7,24 @@ import org.bukkit.block.Block;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 /**
- * L'arène de la bataille de boules de neige : des étages ronds en neige, avec du relief, empilés les uns
- * au-dessus des autres (comme le mini-jeu Tumble des consoles). Un mur invisible fait le tour, avec une bande
- * rouge et blanche (sucre d'orge) au niveau de chaque étage. Elle est refaite, avec un nouveau relief, à chaque partie.
+ * L'arène de la bataille de boules de neige : des étages ronds, avec du relief, empilés les uns au-dessus des autres
+ * (comme le mini-jeu Tumble des consoles). Chaque étage a un thème de Noël (neige et glace, sucre d'orge, sapin avec
+ * ses boules, paquet cadeau, flocon). Un mur invisible fait le tour, avec une bande rouge et blanche au niveau de chaque
+ * étage. Elle est refaite, avec un nouveau relief et des thèmes mélangés, à chaque partie.
  */
 final class SnowArena {
+
+    /** Les blocs des étages (ceux que les boules de neige cassent et qui fondent). */
+    static final Set<Material> FLOOR = EnumSet.of(Material.SNOW_BLOCK, Material.ICE, Material.RED_WOOL, Material.WHITE_WOOL,
+            Material.GREEN_WOOL, Material.LIME_WOOL, Material.YELLOW_WOOL, Material.LIGHT_BLUE_WOOL);
+
+    private enum Theme { NEIGE, SUCRE_D_ORGE, SAPIN, CADEAU, FLOCON }
 
     final World world;
     final int cx, cy, cz, radius, floors, gap, relief;
@@ -70,8 +79,7 @@ final class SnowArena {
 
     /** Ce que les boules de neige cassent : un bloc des étages, dans l'arène. */
     boolean breakable(Block b) {
-        Material m = b.getType();
-        if (m != Material.SNOW_BLOCK && m != Material.ICE) return false;
+        if (!FLOOR.contains(b.getType())) return false;
         return b.getWorld().equals(world) && dist(b.getX(), b.getZ()) <= radius + 0.5 && b.getY() >= minY() && b.getY() <= maxY();
     }
 
@@ -101,10 +109,14 @@ final class SnowArena {
                 }
             }
         }
-        // 2. Les étages, chacun avec son propre relief
+        // 2. Les étages, chacun avec son propre relief et son thème de Noël (dans un ordre différent à chaque partie)
         int size = radius * 2 + 1;
+        List<Theme> themes = new ArrayList<>(List.of(Theme.values()));
+        Collections.shuffle(themes, r);
+        double rot = r.nextDouble() * Math.PI / 3;
         for (int f = 0; f < floors; f++) {
             int base = cy - f * gap;
+            Theme theme = themes.get(f % themes.size());
             double p1 = r.nextDouble() * Math.PI * 2, p2 = r.nextDouble() * Math.PI * 2, p3 = r.nextDouble() * Math.PI * 2, p4 = r.nextDouble() * Math.PI * 2;
             double f1 = 0.34 + r.nextDouble() * 0.14, f2 = 0.30 + r.nextDouble() * 0.14;
             double q1 = r.nextDouble() * Math.PI * 2, q2 = r.nextDouble() * Math.PI * 2;
@@ -119,8 +131,8 @@ final class SnowArena {
                             + 0.3 * Math.sin((x + z) * 0.27 + p3)
                             + 0.2 * Math.cos((x - z) * 0.31 + p4);
                     h[i][j] = (int) Math.max(-relief, Math.min(relief, Math.round(n * relief * 1.25)));
-                    // Plaques de glace (glissantes) sur les étages du bas
-                    icy[i][j] = ice && f > 0 && Math.sin(x * 0.21 + q1) * Math.cos(z * 0.23 + q2) > 0.72;
+                    // Plaques de glace (glissantes) sur les étages de neige
+                    icy[i][j] = ice && theme == Theme.NEIGE && Math.sin(x * 0.21 + q1) * Math.cos(z * 0.23 + q2) > 0.72;
                 }
             }
             if (f == 0) topFloor = new int[size][size];
@@ -136,7 +148,7 @@ final class SnowArena {
                     }
                     low = Math.max(low, h[i][j] - 2);
                     int x = cx - radius + i, z = cz - radius + j;
-                    Material m = icy[i][j] ? Material.ICE : Material.SNOW_BLOCK;
+                    Material m = icy[i][j] ? Material.ICE : block(theme, x - cx, z - cz, rot, r);
                     for (int y = base + low; y <= base + h[i][j]; y++) {
                         world.getBlockAt(x, y, z).setType(m, false);
                         placed.add(new int[]{x, y, z});
@@ -161,6 +173,46 @@ final class SnowArena {
                 }
             }
         }
+    }
+
+    /** Le bloc d'un étage selon son thème, à la position (dx, dz) par rapport au centre. */
+    private Material block(Theme theme, int dx, int dz, double rot, Random r) {
+        double d = Math.sqrt(dx * dx + dz * dz);
+        return switch (theme) {
+            case NEIGE -> Material.SNOW_BLOCK;
+            // Rayures rouges et blanches en biais
+            case SUCRE_D_ORGE -> Math.floorMod(dx + dz, 6) < 3 ? Material.RED_WOOL : Material.WHITE_WOOL;
+            // Sapin vert avec des boules rouges et dorées, et une guirlande blanche en spirale
+            case SAPIN -> {
+                double a = Math.atan2(dz, dx) + rot;
+                double spiral = Math.floorMod((long) Math.floor(d * 0.9 - a * 3 / Math.PI), 6L);
+                if (d > 2 && spiral == 0) yield Material.WHITE_WOOL;
+                double p = r.nextDouble();
+                yield p < 0.06 ? Material.RED_WOOL : p < 0.10 ? Material.YELLOW_WOOL : p < 0.35 ? Material.LIME_WOOL : Material.GREEN_WOOL;
+            }
+            // Paquet cadeau rouge, avec un ruban doré en croix et un bord blanc
+            case CADEAU -> {
+                if (Math.abs(dx) <= 1 || Math.abs(dz) <= 1) yield Material.YELLOW_WOOL;
+                if (d > radius - 1.5) yield Material.WHITE_WOOL;
+                yield Material.RED_WOOL;
+            }
+            // Grand flocon blanc à six branches sur fond bleu glacier
+            case FLOCON -> {
+                if (d < 2.5) yield Material.SNOW_BLOCK;
+                double a = Math.atan2(dz, dx) + rot;
+                for (int k = 0; k < 6; k++) {
+                    double t = a - k * Math.PI / 3;
+                    double along = d * Math.cos(t), across = Math.abs(d * Math.sin(t));
+                    if (along > 0 && across < 0.8) yield Material.SNOW_BLOCK;
+                    // Petites branches en V sur chaque bras
+                    for (double at : new double[]{radius * 0.45, radius * 0.7}) {
+                        double u = along - at;
+                        if (u > 0 && u < radius * 0.22 && Math.abs(across - u * 1.2) < 0.75) yield Material.SNOW_BLOCK;
+                    }
+                }
+                yield Material.LIGHT_BLUE_WOOL;
+            }
+        };
     }
 
     /** Retire toute l'arène (étages et mur). */
@@ -205,7 +257,7 @@ final class SnowArena {
         while (count > 0 && meltIndex < placed.size()) {
             int[] p = placed.get(meltIndex++);
             Block b = world.getBlockAt(p[0], p[1], p[2]);
-            if (b.getType() == Material.SNOW_BLOCK || b.getType() == Material.ICE) {
+            if (FLOOR.contains(b.getType())) {
                 b.setType(Material.AIR, false);
                 last = b;
                 count--;

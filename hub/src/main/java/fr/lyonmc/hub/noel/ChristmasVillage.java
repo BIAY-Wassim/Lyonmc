@@ -100,20 +100,31 @@ public final class ChristmasVillage implements CommandExecutor, Listener {
             plugin.saveConfig();
             plugin.getLogger().info("Bataille de boules de neige : arène plus grande (rayon 20, 5 étages).");
         }
-        // 1.9.8 : nouveaux réglages de la bataille (récompenses, défi du jour, boule géante, annonces), avec leurs explications
-        if (cfg.getDefaults() instanceof YamlConfiguration def && cfg.isConfigurationSection("noel.bataille")
-                && def.getConfigurationSection("noel.bataille") != null) {
-            List<String> added = new java.util.ArrayList<>();
-            for (String k : def.getConfigurationSection("noel.bataille").getKeys(false)) {
-                String path = "noel.bataille." + k;
-                if (cfg.isSet(path)) continue;
-                cfg.set(path, def.get(path));
-                cfg.setComments(path, def.getComments(path));
-                added.add(k);
+        // 1.9.9 : on retire les réglages de la 1.9.8 (pièces par partie, défi du jour, boule géante, annonces)
+        // et la neige fond plus tard
+        if (cfg.isConfigurationSection("noel.bataille")) {
+            boolean changed = false;
+            for (String k : new String[]{"titre-message", "recompense-participation", "parties-payees-par-jour", "message-participation",
+                    "recompense-premiere-victoire", "message-premiere-victoire", "defi-parties", "recompense-defi", "message-defi",
+                    "recompenses-min-secondes", "paliers", "boule-geante-secondes", "boule-geante-rayon", "annonce-depart",
+                    "annonce-cooldown-secondes", "invitations-survie", "invitation-survie-secondes", "rappel-minutes", "message-rappel"}) {
+                if (cfg.isSet("noel.bataille." + k)) {
+                    cfg.set("noel.bataille." + k, null);
+                    changed = true;
+                }
             }
-            if (!added.isEmpty()) {
+            int[][] later = {{75, 150}, {90, 120}, {300, 420}};
+            String[] keys = {"fonte-apres-secondes", "fonte-duree-secondes", "duree-max-secondes"};
+            for (int i = 0; i < keys.length; i++) {
+                String path = "noel.bataille." + keys[i];
+                if (cfg.isSet(path) && cfg.getInt(path) == later[i][0]) {
+                    cfg.set(path, later[i][1]);
+                    changed = true;
+                }
+            }
+            if (changed) {
                 plugin.saveConfig();
-                plugin.getLogger().info("Bataille de boules de neige : nouveaux réglages ajoutés à config.yml (" + String.join(", ", added) + ").");
+                plugin.getLogger().info("Bataille de boules de neige : la neige fond plus tard (après 2 min 30), étages aux couleurs de Noël.");
             }
         }
         if (!cfg.isSet("noel") || cfg.isSet("noel.monde")) return;
