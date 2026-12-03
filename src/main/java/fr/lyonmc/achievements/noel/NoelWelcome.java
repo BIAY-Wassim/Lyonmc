@@ -89,7 +89,7 @@ public final class NoelWelcome implements Listener {
         } else if (plugin.configs().noel().getBoolean("tresor.enabled", true)) {
             out.add("   <#ffd86b>✦</#ffd86b> <white>Chasse au trésor</white> <gray>: un coffre caché tous les 5 jours " + cmd("/tresor", "La chasse au trésor"));
         }
-        if (has("noel")) out.add("   <#9fd3ff>☃</#9fd3ff> <white>Arène de Noël</white> <gray>: bataille de boules de neige " + cmd("/noel", "Aller à l'arène de Noël"));
+        if (has("noel")) out.add("   <#9fd3ff>☃</#9fd3ff> <white>Bataille de boules de neige</white> <gray>: des pièces à chaque partie " + cmd("/bataille", "Rejoindre la prochaine partie"));
         if (plugin.configs().noel().getBoolean("boss.enabled", true)) {
             out.add("   <#ff9f9f>☠</#ff9f9f> <white>Boss de Noël</white> <gray>: le " + noel.bossDayText() + " " + cmd("/boss", "Le boss mondial"));
         }

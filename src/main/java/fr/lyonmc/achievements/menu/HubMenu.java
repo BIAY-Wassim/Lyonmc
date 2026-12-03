@@ -409,6 +409,8 @@ public final class HubMenu {
                 Items.line("La bataille de boules de neige :"),
                 Items.line("casse la neige sous les pieds des autres,"),
                 Items.line("le dernier debout gagne"),
+                Items.line("Des pièces à chaque partie, un défi"),
+                Items.line("du jour et des titres à débloquer"),
                 Items.dark("Commandes : /noel, /bataille")), false, run("bataille")));
         String date = noel.cfg().getString("boss.date", "12-24"), heure = noel.cfg().getString("boss.heure", "21:00");
         String[] d = date.split("-");

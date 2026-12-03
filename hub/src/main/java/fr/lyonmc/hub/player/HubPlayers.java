@@ -455,7 +455,8 @@ public final class HubPlayers implements Listener {
             int slot = plugin.getConfig().getInt("noel.objet-hub.case", 1);
             if (slot >= 0 && slot < 36) placeHubItem(p, slot, hubItem(Material.SNOWBALL, "<#9fd3ff><bold>Arène de Noël</bold> <gray>(clic droit)",
                     List.of("<gray>Bataille de boules de neige :", "<gray>entre dans la file (re-clic : la quitter),",
-                            "<gray>téléportation dès qu'il y a assez de joueurs"), "bataille:jouer"));
+                            "<gray>téléportation dès qu'il y a assez de joueurs", "",
+                            "<#ffd86b>Des pièces à chaque partie, un défi", "<#ffd86b>du jour et des titres à débloquer"), "bataille:jouer"));
         }
         p.getInventory().setHeldItemSlot(Math.max(0, Math.min(8, plugin.getConfig().getInt("case-en-main", 4))));
     }
