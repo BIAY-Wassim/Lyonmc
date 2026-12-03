@@ -13,7 +13,6 @@ import org.bukkit.FireworkEffect;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
@@ -39,7 +38,6 @@ import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.FireworkMeta;
 import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
@@ -108,11 +106,6 @@ public final class SnowBattle implements Listener, TabExecutor {
     private long startedAt;
     private long goAt;
     private int meltDebt;
-    /** Boule de neige géante (fait un gros trou) : prochaine distribution. */
-    private final NamespacedKey giantKey;
-    private long nextGiant;
-    /** Annonces à tout le serveur : départ d'une partie, invitation en survie, rappel régulier. */
-    private long lastStartAnnounce, lastInviteSurvival, lastReminder;
 
     SnowBattle(JavaPlugin plugin, HubWorlds worlds, HubPlayers players, ChristmasVillage village) {
         this.plugin = plugin;
@@ -121,9 +114,6 @@ public final class SnowBattle implements Listener, TabExecutor {
         this.village = village;
         this.statsFile = new File(plugin.getDataFolder(), "bataille.yml");
         this.stats = YamlConfiguration.loadConfiguration(statsFile);
-        this.giantKey = new NamespacedKey(plugin, "boule-geante");
-        this.lastReminder = System.currentTimeMillis();
-        Bukkit.getScheduler().runTaskTimer(plugin, this::remind, 1200L, 1200L);
     }
 
     private ConfigurationSection cfg() {
@@ -343,8 +333,6 @@ public final class SnowBattle implements Listener, TabExecutor {
                     : "Tu seras téléporté dans l'arène dès qu'il y a <white>" + min + "</white> joueurs (" + queue.size() + "/" + min + ").";
             msg(p, "<gray>Tu es dans la file de la bataille de boules de neige. " + when
                     + " <dark_gray>[<click:run_command:'/bataille quitter'><hover:show_text:'<gray>Quitter la file'><red>quitter</red></hover></click>]");
-            int defi = num("defi-parties", 3), done = today(p.getUniqueId(), "parties");
-            if (defi > 0 && done < defi) msg(p, "<gray>Défi du jour : <white>" + done + "/" + defi + "</white> parties jouées.");
             for (UUID u : queue) {
                 Player o = Bukkit.getPlayer(u);
                 if (o != null && !o.equals(p)) msg(o, "<white>" + p.getName() + "</white> <gray>rejoint la bataille (" + queue.size() + " dans la file).");
@@ -355,14 +343,11 @@ public final class SnowBattle implements Listener, TabExecutor {
             if (queue.size() == 1 && !running() && now - lastInviteAny > 30_000L && (mine == null || now - mine > 120_000L)) {
                 lastInviteAny = now;
                 lastInvite.put(p.getUniqueId(), now);
-                // En survie aussi (moins souvent) : un clic téléporte au hub et met dans la file
-                boolean survival = cfg() == null || cfg().getBoolean("invitations-survie", true);
-                if (survival && now - lastInviteSurvival > num("invitation-survie-secondes", 300) * 1000L) lastInviteSurvival = now;
-                else survival = false;
                 for (Player o : Bukkit.getOnlinePlayers()) {
-                    if (o.equals(p) || !worlds.isHub(o.getWorld()) && !survival) continue;
-                    o.sendMessage(MM.deserialize(P + "<white>" + p.getName() + "</white> <gray>attend des adversaires pour une bataille de boules de neige"
-                            + (worlds.isHub(o.getWorld()) ? "" : " au hub") + " : " + JOIN));
+                    if (!o.equals(p) && worlds.isHub(o.getWorld())) {
+                        o.sendMessage(MM.deserialize(P + "<white>" + p.getName() + "</white> <gray>attend des adversaires pour une bataille de boules de neige : "
+                                + "<click:run_command:'/bataille'><hover:show_text:'<gray>Rejoindre'><white><u>/bataille</u></white></hover></click>"));
+                    }
                 }
             }
         } else {
@@ -370,43 +355,6 @@ public final class SnowBattle implements Listener, TabExecutor {
         }
         if (state == State.IDLE && queue.size() >= min) startCountdown(num("attente-secondes", 20));
         else if (state == State.COUNTDOWN && queue.size() >= num("joueurs-max", 12) && countdown > 5) countdown = 5;
-    }
-
-    private static final String JOIN = "<click:run_command:'/bataille'><hover:show_text:'<gray>Rejoindre la prochaine partie'>"
-            + "<#7bd88f><u>Jouer</u></#7bd88f></hover></click>";
-
-    /** Une partie va commencer : tout le serveur est prévenu (au plus une fois toutes les « annonce-cooldown-secondes »). */
-    private void announceStart() {
-        ConfigurationSection c = cfg();
-        if (c != null && !c.getBoolean("annonce-depart", true)) return;
-        long now = System.currentTimeMillis();
-        if (now - lastStartAnnounce < num("annonce-cooldown-secondes", 120) * 1000L) return;
-        lastStartAnnounce = now;
-        for (Player o : Bukkit.getOnlinePlayers()) {
-            if (queue.contains(o.getUniqueId()) || alive.contains(o.getUniqueId())) continue;
-            o.sendMessage(MM.deserialize(P + "<gray>Une bataille de boules de neige commence dans <white>" + countdown + " s</white> ("
-                    + queue.size() + " joueurs), il reste de la place : " + JOIN));
-        }
-    }
-
-    /** Rappel régulier à tous les joueurs connectés, quand personne ne joue. */
-    private void remind() {
-        int every = num("rappel-minutes", 20);
-        long now = System.currentTimeMillis();
-        if (every <= 0 || !enabled() || state != State.IDLE || now - lastReminder < every * 60_000L) return;
-        if (Bukkit.getOnlinePlayers().size() < Math.max(2, num("joueurs-min", 2))) return;
-        lastReminder = now;
-        String text;
-        if (!queue.isEmpty()) {
-            Player first = Bukkit.getPlayer(queue.iterator().next());
-            text = "<white>" + (first == null ? "Un joueur" : first.getName()) + "</white> <gray>attend des adversaires pour une bataille de boules de neige :";
-        } else {
-            text = cfg() == null ? "" : cfg().getString("message-rappel", "");
-            if (text == null || text.isBlank()) return;
-        }
-        for (Player o : Bukkit.getOnlinePlayers()) {
-            if (!queue.contains(o.getUniqueId()) && !players.building(o)) o.sendMessage(MM.deserialize(P + text + " " + JOIN));
-        }
     }
 
     public void leave(Player p) {
@@ -435,12 +383,10 @@ public final class SnowBattle implements Listener, TabExecutor {
 
     private void startCountdown(int seconds) {
         if (arena() == null) return;
-        boolean fresh = state == State.IDLE;
         state = State.COUNTDOWN;
         countdown = Math.max(1, seconds);
         if (!arenaReady) rebuild();
         ensureTask();
-        if (fresh && !forced) announceStart();
     }
 
     private long ticks;
@@ -534,7 +480,6 @@ public final class SnowBattle implements Listener, TabExecutor {
         }
         startedAt = System.currentTimeMillis();
         goAt = startedAt + 3000;
-        nextGiant = goAt + Math.max(5, num("boule-geante-secondes", 20)) * 1000L;
         meltDebt = 0;
         kitGiven = false;
         state = State.RUNNING;
@@ -581,47 +526,28 @@ public final class SnowBattle implements Listener, TabExecutor {
             if (!l.getWorld().equals(a.world) || l.getY() < a.eliminationY() || !a.contains(l, 3)) eliminate(p, "est tombé");
         }
         if (state != State.RUNNING) return;
-        // Boule de neige géante pour tout le monde, régulièrement
-        int giantEvery = num("boule-geante-secondes", 20);
-        if (giantEvery > 0 && kitGiven && now >= nextGiant) {
-            nextGiant = now + Math.max(5, giantEvery) * 1000L;
-            for (UUID u : alive) {
-                Player p = Bukkit.getPlayer(u);
-                if (p == null) continue;
-                ItemStack cur = p.getInventory().getItem(1);
-                if (cur != null && !cur.getType().isAir()) continue; // il a encore la sienne
-                p.getInventory().setItem(1, giantBall());
-                p.showTitle(Title.title(Component.empty(), MM.deserialize("<#ff9f9f>Boule de neige géante ! <gray>(case 2)"),
-                        Title.Times.times(java.time.Duration.ZERO, java.time.Duration.ofMillis(1200), java.time.Duration.ofMillis(200))));
-                p.playSound(p.getLocation(), Sound.BLOCK_NOTE_BLOCK_CHIME, 0.8f, 1.2f);
-            }
-        }
         // Chaque seconde : boules de neige rechargées et infos
         if (ticks % 4 == 0 && kitGiven) {
-            int fonteApres = num("fonte-apres-secondes", 75);
+            int fonteApres = num("fonte-apres-secondes", 150);
             for (UUID u : alive) {
                 Player p = Bukkit.getPlayer(u);
                 if (p == null) continue;
                 refill(p);
                 String melt = elapsed >= fonteApres ? " · <#ff9f9f>la neige fond !" : "";
-                String giant = "";
-                if (giantEvery > 0 && !isGiant(p.getInventory().getItem(1))) {
-                    giant = " · <#ff9f9f>géante dans " + Math.max(0, (nextGiant - now + 999) / 1000) + " s";
-                }
-                p.sendActionBar(MM.deserialize("<#9fd3ff>❄ <white>" + alive.size() + "</white> <gray>encore debout · " + time(elapsed) + melt + giant));
+                p.sendActionBar(MM.deserialize("<#9fd3ff>❄ <white>" + alive.size() + "</white> <gray>encore debout · " + time(elapsed) + melt));
             }
         }
         // La neige fond (pour finir les parties trop longues)
-        int fonteApres = num("fonte-apres-secondes", 75);
+        int fonteApres = num("fonte-apres-secondes", 150);
         if (elapsed >= fonteApres && a.total() > 0) {
-            int duration = Math.max(10, num("fonte-duree-secondes", 90));
+            int duration = Math.max(10, num("fonte-duree-secondes", 120));
             meltDebt += a.total();
             int per = meltDebt / (duration * 4);
             meltDebt -= per * duration * 4;
             Block b = a.melt(per);
             if (b != null && ticks % 4 == 0) a.world.playSound(b.getLocation(), Sound.BLOCK_SNOW_BREAK, 0.6f, 0.8f);
         }
-        if (elapsed >= num("duree-max-secondes", 300)) end(null, true);
+        if (elapsed >= num("duree-max-secondes", 420)) end(null, true);
     }
 
     private static String time(long s) {
@@ -646,50 +572,6 @@ public final class SnowBattle implements Listener, TabExecutor {
             return;
         }
         p.getInventory().setItem(0, snowballs());
-    }
-
-    private ItemStack giantBall() {
-        ItemStack it = new ItemStack(Material.SNOWBALL, 1);
-        ItemMeta meta = it.getItemMeta();
-        meta.displayName(MM.deserialize("<#ff9f9f><bold>Boule de neige géante</bold> <gray>(clic droit)").decoration(TextDecoration.ITALIC, false));
-        meta.lore(List.of(MM.deserialize("<gray>Fait un gros trou dans la neige").decoration(TextDecoration.ITALIC, false),
-                MM.deserialize("<gray>et repousse ceux qui sont autour !").decoration(TextDecoration.ITALIC, false)));
-        meta.setEnchantmentGlintOverride(true);
-        meta.getPersistentDataContainer().set(giantKey, PersistentDataType.BYTE, (byte) 1);
-        it.setItemMeta(meta);
-        return players.gameItem(it);
-    }
-
-    private boolean isGiant(ItemStack it) {
-        return it != null && it.hasItemMeta() && it.getItemMeta().getPersistentDataContainer().has(giantKey, PersistentDataType.BYTE);
-    }
-
-    /** La boule géante éclate : un trou rond dans la neige, les joueurs autour sont repoussés. */
-    private void blast(Location c, Player shooter) {
-        SnowArena a = arena;
-        int r = Math.max(1, Math.min(3, num("boule-geante-rayon", 2)));
-        int bx = c.getBlockX(), by = c.getBlockY(), bz = c.getBlockZ();
-        for (int dx = -r; dx <= r; dx++) {
-            for (int dz = -r; dz <= r; dz++) {
-                if (dx * dx + dz * dz > r * r + 1) continue;
-                for (int dy = -1; dy <= 1; dy++) {
-                    Block b = a.world.getBlockAt(bx + dx, by + dy, bz + dz);
-                    if (a.breakable(b)) b.setType(Material.AIR, false);
-                }
-            }
-        }
-        a.world.spawnParticle(Particle.EXPLOSION, c, 1);
-        a.world.spawnParticle(Particle.BLOCK, c, 50, r * 0.6, 0.5, r * 0.6, Material.SNOW_BLOCK.createBlockData());
-        a.world.playSound(c, Sound.ENTITY_GENERIC_EXPLODE, 0.7f, 1.5f);
-        a.world.playSound(c, Sound.BLOCK_SNOW_BREAK, 1f, 0.7f);
-        double reach = (r + 1.5) * (r + 1.5);
-        for (UUID u : alive) {
-            Player o = Bukkit.getPlayer(u);
-            if (o == null || o.equals(shooter) || !o.getWorld().equals(a.world) || o.getLocation().distanceSquared(c) > reach) continue;
-            Vector dir = o.getLocation().toVector().subtract(c.toVector()).setY(0);
-            if (dir.lengthSquared() < 1.0E-4) dir = new Vector(random.nextDouble() - 0.5, 0, random.nextDouble() - 0.5);
-            o.setVelocity(dir.normalize().multiply(0.7).setY(0.45));
-        }
     }
 
     private void eliminate(Player p, String why) {
@@ -790,16 +672,11 @@ public final class SnowBattle implements Listener, TabExecutor {
                 wp.playSound(wp.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 0.8f, 1.2f);
                 firework(wp.getLocation());
             }
-            if (real) reward(winner, winnerName, wins, seconds);
+            if (real) reward(winner, winnerName, wins);
         } else {
             for (UUID u : names.keySet()) {
                 Player p = Bukkit.getPlayer(u);
                 if (p != null) msg(p, timeUp ? "<gray>Temps écoulé : personne ne gagne cette fois." : "<gray>Partie terminée.");
-            }
-        }
-        if (real) {
-            for (Map.Entry<UUID, String> e : names.entrySet()) {
-                participation(e.getKey(), e.getValue(), seconds);
             }
         }
         saveStats();
@@ -842,15 +719,9 @@ public final class SnowBattle implements Listener, TabExecutor {
         }, 80L);
     }
 
-    private void reward(UUID winner, String name, int wins, long seconds) {
+    private void reward(UUID winner, String name, int wins) {
         ConfigurationSection c = cfg();
         if (c == null) return;
-        // Première victoire du jour : un bonus (seulement pour une vraie partie)
-        if (seconds >= num("recompenses-min-secondes", 20) && bump(winner, "victoires") == 1) {
-            run(c.getStringList("recompense-premiere-victoire"), name);
-            tell(winner, c.getString("message-premiere-victoire", ""));
-        }
-        milestones(winner, name, "victoires", wins);
         String day = LocalDate.now().toString();
         int paid = stats.getInt("payees." + day + "." + winner);
         int cap = c.getInt("victoires-payees-par-jour", 5);
@@ -868,91 +739,7 @@ public final class SnowBattle implements Listener, TabExecutor {
         if (wins == c.getInt("titre-victoires", 5)) {
             String cmd = c.getString("titre-commande", "");
             if (cmd != null && !cmd.isBlank()) Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd.replace("%player%", name));
-            tell(winner, c.getString("titre-message", ""));
         }
-    }
-
-    /**
-     * Pour chaque joueur d'une vraie partie : des pièces pour les « parties-payees-par-jour » premières parties du jour,
-     * le défi du jour (« defi-parties » parties) et les paliers (titres). Les parties trop courtes ne comptent pas
-     * pour les pièces (« recompenses-min-secondes »).
-     */
-    private void participation(UUID u, String name, long seconds) {
-        ConfigurationSection c = cfg();
-        Player p = Bukkit.getPlayer(u);
-        if (c == null) return;
-        milestones(u, name, "parties", stats.getInt("joueurs." + u + ".parties"));
-        if (p == null || seconds < num("recompenses-min-secondes", 20)) return;
-        int games = bump(u, "parties");
-        List<String> notes = new ArrayList<>();
-        int cap = c.getInt("parties-payees-par-jour", 10);
-        if (cap <= 0 || games <= cap) {
-            run(c.getStringList("recompense-participation"), name);
-            String m = c.getString("message-participation", "");
-            if (m != null && !m.isBlank()) notes.add(m);
-        }
-        int defi = c.getInt("defi-parties", 3);
-        if (defi > 0 && games == defi) {
-            run(c.getStringList("recompense-defi"), name);
-            String m = c.getString("message-defi", "");
-            if (m != null && !m.isBlank()) notes.add(m);
-        } else if (defi > 0 && games < defi) {
-            notes.add("<gray>Défi du jour : <white>" + games + "/" + defi + "</white> parties");
-        }
-        if (!notes.isEmpty()) p.sendMessage(MM.deserialize(P + String.join(" <dark_gray>·</dark_gray> ", notes)));
-    }
-
-    /** Paliers de la config : une commande (un titre...) quand un joueur atteint N parties ou N victoires. */
-    private void milestones(UUID u, String name, String type, int value) {
-        ConfigurationSection c = cfg();
-        if (c == null) return;
-        for (Map<?, ?> m : c.getMapList("paliers")) {
-            if (!type.equals(String.valueOf(m.get("type")))) continue;
-            int n;
-            try {
-                n = Integer.parseInt(String.valueOf(m.get("nombre")));
-            } catch (NumberFormatException e) {
-                continue;
-            }
-            // Donné une seule fois, aussi à ceux qui avaient déjà dépassé le palier avant la mise à jour
-            String id = type + "-" + n, path = "joueurs." + u + ".paliers";
-            List<String> done = new ArrayList<>(stats.getStringList(path));
-            if (value < n || done.contains(id)) continue;
-            done.add(id);
-            stats.set(path, done);
-            Object cmd = m.get("commande");
-            if (cmd != null && !cmd.toString().isBlank()) Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd.toString().replace("%player%", name));
-            Object msg = m.get("message");
-            if (msg != null) tell(u, msg.toString());
-        }
-    }
-
-    private void run(List<String> commands, String name) {
-        for (String cmd : commands) if (cmd != null && !cmd.isBlank()) Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd.replace("%player%", name));
-    }
-
-    private void tell(UUID u, String mini) {
-        Player p = Bukkit.getPlayer(u);
-        if (p != null && mini != null && !mini.isBlank()) p.sendMessage(MM.deserialize(P + mini));
-    }
-
-    /** Compteurs du jour (parties, victoires), remis à zéro chaque jour. */
-    private int today(UUID u, String what) {
-        rollDay();
-        return stats.getInt("jour." + u + "." + what);
-    }
-
-    private int bump(UUID u, String what) {
-        int v = today(u, what) + 1;
-        stats.set("jour." + u + "." + what, v);
-        return v;
-    }
-
-    private void rollDay() {
-        String d = LocalDate.now().toString();
-        if (d.equals(stats.getString("jour.date"))) return;
-        stats.set("jour", null);
-        stats.set("jour.date", d);
     }
 
     private void firework(Location l) {
@@ -1020,15 +807,11 @@ public final class SnowBattle implements Listener, TabExecutor {
         if (!(e.getEntity() instanceof Snowball ball) || !(ball.getShooter() instanceof Player shooter)) return;
         if (state != State.RUNNING || !alive.contains(shooter.getUniqueId()) || arena == null) return;
         Block b = e.getHitBlock();
-        if (isGiant(ball.getItem())) {
-            Location c = b != null ? b.getLocation() : e.getHitEntity() != null ? e.getHitEntity().getLocation().subtract(0, 1, 0) : ball.getLocation();
-            blast(c, shooter);
-            return;
-        }
         if (b != null && arena.breakable(b)) {
+            var data = b.getBlockData();
             b.setType(Material.AIR, false);
-            b.getWorld().spawnParticle(Particle.BLOCK, b.getLocation().add(0.5, 0.5, 0.5), 14, 0.3, 0.3, 0.3, Material.SNOW_BLOCK.createBlockData());
-            b.getWorld().playSound(b.getLocation(), Sound.BLOCK_SNOW_BREAK, 0.9f, 1.1f);
+            b.getWorld().spawnParticle(Particle.BLOCK, b.getLocation().add(0.5, 0.5, 0.5), 14, 0.3, 0.3, 0.3, data);
+            b.getWorld().playSound(b.getLocation(), data.getSoundGroup().getBreakSound(), 0.9f, 1.1f);
         }
         if (e.getHitEntity() instanceof Player victim && alive.contains(victim.getUniqueId()) && !victim.equals(shooter)) {
             Vector dir = ball.getVelocity().setY(0);
@@ -1124,7 +907,6 @@ public final class SnowBattle implements Listener, TabExecutor {
                 "<#9fd3ff>Bataille de boules de neige" + (games > 0 ? " <dark_gray>· " + games + " partie" + (games > 1 ? "s" : "") : ""),
                 status,
                 record,
-                "<#ffd86b>Des pièces à chaque partie <dark_gray>·</dark_gray> défi du jour",
                 "<#7bd88f><bold>▶ Clic pour jouer");
     }
 
