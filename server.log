@@ -1,0 +1,1030 @@
+[19:21:29] [ServerMain/INFO]: [bootstrap] Running Java 21 (OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS; Eclipse Adoptium Temurin-21.0.13.1+2) on Linux 7.0.0-1020-azure (amd64)
+[19:21:29] [ServerMain/INFO]: [bootstrap] Loading Purpur 1.21.8-2497-HEAD@a49cdb9 (2025-09-19T01:51:04Z) for Minecraft 1.21.8
+[19:21:29] [ServerMain/INFO]: [PluginInitializerManager] Initializing plugins...
+[19:21:30] [Paper Plugin Remapper Thread - 1/INFO]: [ReobfServer] Remapping server...
+[19:21:37] [Paper Plugin Remapper Thread - 1/INFO]: [ReobfServer] Done remapping server in 6853ms.
+[19:21:37] [Paper Plugin Remapper Thread - 2/INFO]: [PluginRemapper] Remapping plugin 'plugins/LyonAchievements-7.3.8.jar'...
+[19:21:37] [Paper Plugin Remapper Thread - 2/INFO]: [PluginRemapper] Done remapping plugin 'plugins/LyonAchievements-7.3.8.jar' in 225ms.
+[19:21:37] [ServerMain/INFO]: [PluginInitializerManager] Initialized 5 plugins
+[19:21:37] [ServerMain/INFO]: [PluginInitializerManager] Bukkit plugins (5):
+ - COMMUNAUTE (1.4.1), HUB (1.9.9), LyonAchievements (7.3.8), ViaBackwards (5.12.4-SNAPSHOT), ViaVersion (5.12.4-SNAPSHOT)
+[19:21:42] [ServerMain/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[19:21:42] [ServerMain/INFO]: Found new data pack file/bukkit, loading it automatically
+[19:21:42] [ServerMain/INFO]: Found new data pack paper, loading it automatically
+[19:21:43] [ServerMain/INFO]: No existing world data, creating new world
+[19:21:43] [ServerMain/ERROR]: No key layers in MapLike[{}]
+[19:21:44] [ServerMain/INFO]: Loaded 1407 recipes
+[19:21:44] [ServerMain/INFO]: Loaded 1520 advancements
+[19:21:44] [ServerMain/INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[19:21:45] [ServerMain/INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 477.7ms
+[19:21:45] [Server thread/INFO]: Starting minecraft server version 1.21.8
+[19:21:45] [Server thread/INFO]: Loading properties
+[19:21:45] [Server thread/INFO]: This server is running Purpur version 1.21.8-2497-HEAD@a49cdb9 (2025-09-19T01:51:04Z) (Implementing API version 1.21.8-R0.1-SNAPSHOT)
+[19:21:45] [Server thread/INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[19:21:45] [Server thread/INFO]: Server Ping Player Sample Count: 12
+[19:21:45] [Server thread/INFO]: Using 4 threads for Netty based IO
+[19:21:46] [Server thread/INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[19:21:46] [Server thread/INFO]: [ChunkTaskScheduler] Chunk system is using population gen parallelism: true
+[19:21:46] [Server thread/INFO]: Default game type: SURVIVAL
+[19:21:46] [Server thread/INFO]: Generating keypair
+[19:21:46] [Server thread/INFO]: Starting Minecraft server on *:25565
+[19:21:46] [Server thread/INFO]: Using epoll channel type
+[19:21:46] [Server thread/INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+[19:21:46] [Server thread/INFO]: Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
+[19:21:47] [Server thread/INFO]: [HUB] Loading server plugin HUB v1.9.9
+[19:21:47] [Server thread/INFO]: [ViaVersion] Loading server plugin ViaVersion v5.12.4-SNAPSHOT
+[19:21:47] [Server thread/INFO]: [ViaVersion] ViaVersion 5.12.4-SNAPSHOT is now loaded. Registering protocol transformers and injecting...
+[19:21:49] [Server thread/INFO]: [ViaBackwards] Loading translations...
+[19:21:49] [Server thread/INFO]: [ViaBackwards] Registering protocols...
+[19:21:49] [Server thread/INFO]: [LyonAchievements] Loading server plugin LyonAchievements v7.3.8
+[19:21:49] [Server thread/INFO]: [ViaBackwards] Loading server plugin ViaBackwards v5.12.4-SNAPSHOT
+[19:21:49] [Server thread/INFO]: [COMMUNAUTE] Loading server plugin COMMUNAUTE v1.4.1
+[19:21:49] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[19:21:49] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[19:21:49] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[19:21:49] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[19:21:49] [Server thread/INFO]: Preparing level "world"
+[19:21:49] [Server thread/ERROR]: No key layers in MapLike[{}]
+[19:21:50] [Server thread/ERROR]: No key layers in MapLike[{}]
+[19:21:52] [Server thread/ERROR]: No key layers in MapLike[{}]
+[19:21:52] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[19:21:52] [Server thread/INFO]: Preparing spawn area: 2%
+[19:21:52] [Server thread/INFO]: Time elapsed: 406 ms
+[19:21:52] [Server thread/INFO]: Preparing start region for dimension minecraft:the_nether
+[19:21:52] [Server thread/INFO]: Preparing spawn area: 2%
+[19:21:53] [Server thread/INFO]: Preparing spawn area: 2%
+[19:21:54] [Server thread/INFO]: Preparing spawn area: 4%
+[19:21:54] [Server thread/INFO]: Preparing spawn area: 28%
+[19:21:54] [Server thread/INFO]: Preparing spawn area: 61%
+[19:21:55] [Server thread/INFO]: Time elapsed: 2386 ms
+[19:21:55] [Server thread/INFO]: Preparing start region for dimension minecraft:the_end
+[19:21:55] [Server thread/INFO]: Preparing spawn area: 2%
+[19:21:55] [Server thread/INFO]: Preparing spawn area: 51%
+[19:21:55] [Server thread/INFO]: Time elapsed: 607 ms
+[19:21:55] [Server thread/INFO]: [HUB] Enabling HUB v1.9.9
+[19:21:56] [Server thread/INFO]: [HUB] HUB activé : 0 PNJ.
+[19:21:56] [Server thread/INFO]: [ViaVersion] Enabling ViaVersion v5.12.4-SNAPSHOT
+[19:21:56] [Server thread/INFO]: [ViaVersion] ViaVersion detected server version: 1.21.7-1.21.8 (772)
+[19:21:56] [Server thread/WARN]: [ViaVersion] Please update your Java runtime to at least Java 25 (your version is 21).
+[19:21:56] [Server thread/WARN]: [ViaVersion] At some point in the future, ViaVersion will no longer be compatible with this version of Java.
+[19:21:56] [Server thread/INFO]: [ViaVersion] The Vanilla protocol of Minecraft 1.20.5-1.21.4 is easily exploitable. If you don't need to support these versions, consider adding them to block-versions in the ViaVersion config: "1.20.5-1.20.6", "1.21-1.21.1", "1.21.2-1.21.3", "1.21.4"
+[19:21:56] [Server thread/INFO]: [LyonAchievements] Enabling LyonAchievements v7.3.8
+[19:21:56] [Server thread/INFO]: [LyonAchievements] Nouveaux réglages ajoutés à config.yml : resource-world.
+[19:21:56] [Server thread/INFO]: [LyonAchievements] Boss mondial : nouveaux réglages ajoutés à evenements.yml (vie, phases, gardiens, XP).
+[19:21:56] [Server thread/INFO]: [LyonAchievements] Boss mondial : réglages ajoutés à evenements.yml (difficulté selon les joueurs, stuff protégé dans l'arène).
+[19:21:56] [Server thread/INFO]: [LyonAchievements] 22 succès LyonMC ajoutés.
+[19:21:56] [Server thread/INFO]: [LyonAchievements] 47 missions chargées.
+[19:22:06] [Server thread/INFO]: Preparing start region for dimension minecraft:ressources
+[19:22:06] [Server thread/INFO]: Preparing spawn area: 100%
+[19:22:06] [Server thread/INFO]: Time elapsed: 2 ms
+[19:22:06] [Server thread/INFO]: [LyonAchievements] LyonAchievements activé : 146 succès, 26 paliers, 44 titres.
+[19:22:06] [Server thread/INFO]: [ViaBackwards] Enabling ViaBackwards v5.12.4-SNAPSHOT
+[19:22:06] [Server thread/INFO]: [COMMUNAUTE] Enabling COMMUNAUTE v1.4.1
+[19:22:06] [Server thread/INFO]: [COMMUNAUTE] NuVotifier n'est pas installé : les votes ne seront pas reçus automatiquement.
+[19:22:06] [Server thread/INFO]: [COMMUNAUTE] Votes vérifiés directement auprès de : serveurs-minecraft.org, site-ip-test
+[19:22:06] [Server thread/INFO]: [COMMUNAUTE] Votes attendus par NuVotifier pour : site-test
+[19:22:06] [Server thread/INFO]: [COMMUNAUTE] Site : connexion et suggestions prêtes sur http://127.0.0.1:8135/api/ (Apache y relaie lyonmc.fr/api/).
+[19:22:06] [Server thread/INFO]: [COMMUNAUTE] COMMUNAUTE activé : 0 joueurs connus.
+[19:22:07] [Server thread/INFO]: [spark] Starting background profiler...
+[19:22:08] [Server thread/INFO]: Done preparing level "world" (18.658s)
+[19:22:08] [Server thread/INFO]: Running delayed init tasks
+[19:22:08] [Server thread/INFO]: Done (39.783s)! For help, type "help"
+[19:22:08] [Server thread/INFO]: *************************************************************************************
+[19:22:08] [Server thread/INFO]: This is the first time you're starting this server.
+[19:22:08] [Server thread/INFO]: It's recommended you read our 'Getting Started' documentation for guidance.
+[19:22:08] [Server thread/INFO]: View this and more helpful information here: https://docs.papermc.io/paper/next-steps
+[19:22:08] [Server thread/INFO]: *************************************************************************************
+[19:22:08] [Server thread/INFO]: [LyonAchievements] Import terminé : 0 fichiers de succès analysés.
+[19:22:08] [Craft Scheduler Thread - 2 - ViaVersion/INFO]: [ViaVersion] Finished mapping loading, shutting down loader executor.
+[19:22:08] [Server thread/INFO]: [ViaVersion] You are running a development version of the plugin, please report any bugs to GitHub.
+[19:22:11] [User Authenticator #0/INFO]: UUID of player Testeur is d23bae5a-87b5-33af-b008-ff3dacc1166f
+[19:22:11] [User Authenticator #1/INFO]: UUID of player Acheteur is b9d3004b-5a28-3a2f-b5fa-06f61fe6a2dd
+[19:22:12] [Server thread/INFO]: [+] Testeur
+[19:22:12] [Server thread/INFO]: Testeur[/127.0.0.1:55178] logged in with entity id 33 at ([world]0.5, -60.0, 6.5)
+[19:22:12] [Server thread/INFO]: ✦ Bienvenue à Testeur sur lyonmc.fr !
+[19:22:12] [Server thread/INFO]: ★ Testeur a obtenu Getting an Upgrade 1/146
+[19:22:12] [Server thread/INFO]: [+] Acheteur
+[19:22:12] [Server thread/INFO]: Acheteur[/127.0.0.1:55188] logged in with entity id 34 at ([world]-8.5, -60.0, -6.5)
+[19:22:12] [Server thread/INFO]: ✦ Bienvenue à Acheteur sur lyonmc.fr !
+[19:22:13] [Server thread/INFO]: ✦ Nouvel objectif de la semaine : Miner 20 000 blocs à la mine (/objectif)
+[19:22:14] [Server thread/INFO]: ★ Acheteur a obtenu Getting an Upgrade 2/146
+[19:22:18] [ForkJoinPool.commonPool-worker-1/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:22:19] [ForkJoinPool.commonPool-worker-1/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:22:19] [Server thread/INFO]: 
+[19:22:20] [ForkJoinPool.commonPool-worker-1/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Acheteur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:22:22] [ForkJoinPool.commonPool-worker-1/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Acheteur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:22:23] [Server thread/INFO]: 
+[19:22:23] [Server thread/INFO]: ✦ VOTE PARTY ! Le serveur a atteint son objectif de votes : cadeau pour tous les joueurs connectés !
+[19:22:23] [Server thread/INFO]: ✦ HEURE BONUS ! Pièces x2 et points de saison x2 jusqu'à 20h52.
+[19:22:23] [Server thread/INFO]: ★ · Vote simulé pour Acheteur.
+[19:22:24] [Server thread/INFO]: 
+[19:22:24] [Server thread/INFO]: ★ · Vote simulé pour Acheteur.
+[19:22:25] [Server thread/INFO]: Gamerule doMobSpawning is now set to: false
+[19:22:26] [Server thread/INFO]: Killed 54 entities
+[19:22:27] [Server thread/INFO]: Gamerule keepInventory is now set to: true
+[19:22:28] [Server thread/INFO]: Made Testeur a server operator
+[19:22:29] [Server thread/INFO]: Made Acheteur a server operator
+[19:22:30] [Server thread/INFO]: ★ Testeur a obtenu Diamonds! 3/146
+[19:22:30] [Server thread/INFO]: Gave 5 [Diamond] to Testeur
+[19:22:31] [Server thread/INFO]: ★ · Nouveau solde de Testeur : 50 560 ⛁
+[19:22:32] [Server thread/INFO]: ★ · Nouveau solde de Acheteur : 3 830 ⛁
+[19:22:33] [Server thread/INFO]: ★ Testeur a obtenu Fortune 5/146
+[19:22:33] [Server thread/INFO]: ★ Testeur a obtenu Stone Age 5/146
+[19:22:33] [Server thread/INFO]: Granted the advancement [Stone Age] to Testeur
+[19:22:34] [Server thread/INFO]: ★ Testeur a obtenu Monster Hunter 6/146
+[19:22:34] [Server thread/INFO]: Granted the advancement [Monster Hunter] to Testeur
+[19:22:35] [Server thread/INFO]: ★ Acheteur a obtenu Premier salaire 3/146
+[19:22:35] [Server thread/INFO]: ✦ Acheteur a gagné un concours !
+[19:22:35] [Server thread/INFO]: ★ · Lot concours donné à Acheteur.
+[19:22:36] [Server thread/INFO]: ★ · Lot inconnu : inconnu. Lots de recompenses.yml : soutien, concours
+[19:22:37] [Server thread/INFO]: Testeur issued server command: /suggestion
+[19:22:37] [Server thread/INFO]: Acheteur issued server command: /parrain Testeur
+[19:22:38] [Server thread/INFO]: [LyonAchievements] Chasse au trésor n°1 : coffre en -33 -60 -19 (world).
+[19:22:38] [Server thread/INFO]: ★ · ✦ Un trésor de Noël est caché dans le monde ! Réussis les quêtes pour savoir où : /tresor
+[19:22:38] [Server thread/INFO]:  
+[19:22:38] [Server thread/INFO]:   ❄ L'événement de Noël commence sur LyonMC ! ❄
+[19:22:38] [Server thread/INFO]:    ❄ Calendrier de l'Avent : ta case n°5 t'attend /calendrier
+[19:22:38] [Server thread/INFO]:    ✦ Chasse au trésor : un coffre est caché, les quêtes disent où /tresor
+[19:22:38] [Server thread/INFO]:    ☃ Arène de Noël : bataille de boules de neige /noel
+[19:22:38] [Server thread/INFO]:    ☠ Boss de Noël : le 26 décembre à 21 h /boss
+[19:22:38] [Server thread/INFO]:    Tout est aussi dans /menu
+[19:22:38] [Server thread/INFO]:  
+[19:22:38] [Server thread/INFO]: [LyonAchievements] Noël : annonce du début de l'événement envoyée.
+[19:22:40] [COMMUNAUTE-site/INFO]: [COMMUNAUTE] Site : Testeur s'est connecté au site.
+[19:22:40] [Async Chat Thread - #0/INFO]: [Not Secure] ✧ Novice Acheteur › bonjour tout le monde
+[19:22:40] [COMMUNAUTE-site/INFO]: [COMMUNAUTE] Suggestion n°1 de Testeur : Un /market avec des parcelles à louer
+[19:22:41] [COMMUNAUTE-site/INFO]: [COMMUNAUTE] Suggestion n°1 : statut acceptee, réponse de Testeur (par Testeur)
+[19:22:41] [Server thread/INFO]: Testeur issued server command: /ami ajouter Acheteur
+[19:22:43] [Async Chat Thread - #0/INFO]: [Not Secure] ♛ Novice Testeur › salut tout le monde
+[19:22:45] [Async Chat Thread - #0/INFO]: [Not Secure] ♛ Novice Testeur › Acheteur regarde mon [Stone Sword] !
+[19:22:47] [Server thread/INFO]: Testeur issued server command: /menu
+[19:22:48] [Server thread/INFO]: Acheteur issued server command: /ami accepter
+[19:22:50] [Server thread/INFO]: Acheteur issued server command: /msg Testeur coucou
+[19:22:50] [Server thread/INFO]: [COMMUNAUTE] [MP] Acheteur -> Testeur : coucou
+[19:22:52] [Server thread/INFO]: Acheteur issued server command: /ami
+[19:22:55] [Server thread/INFO]: Testeur issued server command: /menu
+[19:22:57] [Server thread/INFO]: Made Acheteur no longer a server operator
+[19:22:59] [Server thread/INFO]: [Not Secure] [Server] test-filtre
+[19:23:00] [Async Chat Thread - #0/INFO]: [Not Secure] ✧ Novice Acheteur › salut tout le monde comment ca va
+[19:23:01] [Server thread/INFO]: Acheteur issued server command: /suggestion
+[19:23:01] [Server thread/INFO]: Testeur issued server command: /calendrier
+[19:23:02] [Async Chat Thread - #0/INFO]: [Not Secure] ✧ Novice Acheteur › spam numero 0
+[19:23:02] [Async Chat Thread - #0/INFO]: [Not Secure] ✧ Novice Acheteur › spam numero 1
+[19:23:04] [COMMUNAUTE-site/INFO]: [COMMUNAUTE] Site : Acheteur s'est connecté au site.
+[19:23:04] [COMMUNAUTE-site/INFO]: [COMMUNAUTE] Suggestion n°2 de Acheteur : Des courses d'élytres le vendredi
+[19:23:04] [COMMUNAUTE-site/INFO]: [COMMUNAUTE] Suggestion n°2 supprimée par Acheteur.
+[19:23:04] [Server thread/INFO]: ★ Testeur a obtenu Premier salaire 7/146
+[19:23:04] [Server thread/INFO]: [LyonAchievements] Calendrier : Testeur ouvre la case 1 (1/24).
+[19:23:07] [Server thread/INFO]: [LyonAchievements] Calendrier : Testeur ouvre la case 5 (2/24).
+[19:23:12] [Server thread/INFO]: Testeur issued server command: /calendrier
+[19:23:13] [Server thread/INFO]: ✦ Testeur a fait venir Acheteur sur LyonMC. Merci ! (/parrain)
+[19:23:13] [Server thread/INFO]: [COMMUNAUTE] [Sanction] Mute Acheteur (2 min) : test du mute (par CONSOLE)
+[19:23:14] [Server thread/INFO]: [Not Secure] [Server] test-muet
+[19:23:16] [Server thread/INFO]: Acheteur issued server command: /msg Testeur message pendant le mute
+[19:23:18] [Server thread/INFO]: Testeur issued server command: /tresor admin nouveau
+[19:23:18] [Server thread/INFO]: [LyonAchievements] Chasse au trésor n°2 : coffre en -41 -60 40 (world).
+[19:23:18] [Server thread/INFO]: ★ · ✦ Un trésor de Noël est caché dans le monde ! Réussis les quêtes pour savoir où : /tresor
+[19:23:20] [Server thread/INFO]: ★ · Acheteur peut de nouveau parler.
+[19:23:21] [Server thread/INFO]: [COMMUNAUTE] [Sanction] Avertissement Acheteur : test d'avertissement (par CONSOLE)
+[19:23:22] [Server thread/INFO]:   ⚑ Sanctions de Acheteur (2)
+[19:23:22] [Server thread/INFO]:   03/12/2026 20:23 | Mute 2 min | test du mute | par CONSOLE
+[19:23:22] [Server thread/INFO]:   03/12/2026 20:23 | Avertissement | test d'avertissement | par CONSOLE
+[19:23:23] [Server thread/INFO]: Made Acheteur a server operator
+[19:23:26] [Server thread/INFO]: Testeur issued server command: /tresor admin ou
+[19:23:28] [Server thread/INFO]: Testeur issued server command: /tresor
+[19:23:30] [Server thread/INFO]: Testeur issued server command: /tp Testeur -40.5 -60 42.5
+[19:23:30] [Server thread/INFO]: [Testeur: Teleported Testeur to -40.500000, -60.000000, 42.500000]
+[19:23:34] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:23:34] [Server thread/INFO]: ★ · ✦ Testeur a trouvé le trésor de Noël n°2 en premier ! Les autres peuvent encore trouver le leur : /tresor
+[19:23:34] [Server thread/INFO]: [LyonAchievements] Chasse au trésor n°2 : Testeur trouve le coffre (1e).
+[19:23:40] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:23:41] [Server thread/INFO]: Testeur issued server command: /money
+[19:23:42] [Server thread/INFO]: Testeur issued server command: /spawn
+[19:23:42] [Server thread/WARN]: Testeur moved too quickly! 46.011301670498746,-0.9140114523432956,-32.05061904678701
+[19:23:42] [Server thread/WARN]: Testeur moved too quickly! 46.011301670498746,-0.9140114523432956,-32.05061904678701
+[19:23:42] [Server thread/WARN]: Testeur moved too quickly! 46.011301670498746,-0.9140114523432956,-32.05061904678701
+[19:23:42] [Server thread/WARN]: Testeur moved too quickly! 46.011301670498746,-0.9140114523432956,-32.05061904678701
+[19:23:42] [Server thread/WARN]: Testeur moved too quickly! 46.011301670498746,-0.9140114523432956,-32.05061904678701
+[19:23:45] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:23:46] [Server thread/INFO]: Testeur issued server command: /premierspas
+[19:23:49] [Server thread/INFO]: Testeur issued server command: /vote
+[19:23:51] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:23:51] [Server thread/INFO]: Testeur issued server command: /vote verifier
+[19:23:52] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:23:53] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:23:57] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:24:03] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:24:03] [Server thread/INFO]: Testeur issued server command: /vote verifier
+[19:24:04] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:24:05] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:24:09] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:24:09] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:24:10] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:24:14] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:24:15] [Server thread/INFO]: Testeur issued server command: /objectif
+[19:24:18] [Server thread/INFO]: Testeur issued server command: /bienvenue
+[19:24:18] [Server thread/INFO]: ✦ Testeur souhaite la bienvenue à Acheteur !
+[19:24:20] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:24:20] [Server thread/INFO]: Testeur issued server command: /parrain
+[19:24:23] [Server thread/INFO]: Testeur issued server command: /aide
+[19:24:25] [Server thread/INFO]: Acheteur was slain by Slime
+[19:24:26] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:24:29] [Server thread/INFO]: Testeur issued server command: /help
+[19:24:32] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:24:32] [Server thread/INFO]: Testeur issued server command: /regles
+[19:24:34] [Server thread/INFO]: Testeur issued server command: /aide faq
+[19:24:36] [Server thread/INFO]: Testeur issued server command: /metiers
+[19:24:38] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:24:39] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:24:40] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:24:42] [Server thread/INFO]: Testeur issued server command: /metiers top
+[19:24:43] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:24:45] [Server thread/INFO]: Testeur issued server command: /msg Acheteur salut toi
+[19:24:45] [Server thread/INFO]: [COMMUNAUTE] [MP] Testeur -> Acheteur : salut toi
+[19:24:48] [Server thread/INFO]: Testeur issued server command: /r merci !
+[19:24:48] [Server thread/INFO]: [COMMUNAUTE] [MP] Testeur -> Acheteur : merci !
+[19:24:49] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:24:50] [Server thread/INFO]: Testeur issued server command: /report Acheteur test de signalement
+[19:24:50] [Server thread/INFO]: [COMMUNAUTE] [Signalement #1] Testeur -> Acheteur : test de signalement
+[19:24:53] [Server thread/INFO]: Testeur issued server command: /signalements
+[19:24:55] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:24:55] [Server thread/INFO]: Testeur issued server command: /astuces
+[19:24:58] [Server thread/INFO]: Testeur issued server command: /astuces
+[19:25:00] [Server thread/INFO]: Testeur issued server command: /ignorer
+[19:25:01] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:25:03] [Server thread/INFO]: Testeur issued server command: /lmc donner Testeur soutien
+[19:25:03] [Server thread/INFO]: ♥ Testeur soutient le serveur, merci à lui !
+[19:25:06] [Server thread/INFO]: Testeur issued server command: /lmc actu Test du site | Ceci est une actualité de test.
+[19:25:06] [Server thread/INFO]: ✦ Nouvelle actualité : Test du site (lyonmc.fr/actualites)
+[19:25:07] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:25:08] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:25:09] [Server thread/INFO]: Testeur issued server command: /ami
+[19:25:10] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:25:12] [Server thread/INFO]: Testeur issued server command: /menu
+[19:25:12] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:25:17] [Server thread/INFO]: Testeur issued server command: /menu
+[19:25:18] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:25:24] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:25:26] [Server thread/INFO]: Testeur issued server command: /succes
+[19:25:28] [Server thread/INFO]: Testeur issued server command: /succes menu
+[19:25:30] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:25:34] [Server thread/INFO]: Testeur issued server command: /classement
+[19:25:36] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:25:37] [Server thread/INFO]: Testeur issued server command: /titres
+[19:25:39] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:25:40] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:25:41] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:25:43] [Server thread/INFO]: Testeur issued server command: /cosmetiques
+[19:25:46] [Server thread/INFO]: Testeur issued server command: /boutique
+[19:25:47] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:25:53] [Server thread/INFO]: Acheteur issued server command: /hdv
+[19:25:55] [Server thread/INFO]: Testeur issued server command: /cosmetiques
+[19:26:00] [Server thread/INFO]: Acheteur issued server command: /equipe rejoindre Testeurs
+[19:26:00] [Server thread/INFO]: Testeur issued server command: /parcours
+[19:26:03] [Server thread/INFO]: Acheteur issued server command: /equipe rejoindre Testeurs
+[19:26:04] [Server thread/INFO]: Testeur issued server command: /saison
+[19:26:06] [Server thread/INFO]: Acheteur issued server command: /equipe rejoindre Testeurs
+[19:26:07] [Server thread/INFO]: Testeur issued server command: /sethome base
+[19:26:08] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:26:09] [Server thread/INFO]: Acheteur issued server command: /equipe rejoindre Testeurs
+[19:26:10] [Server thread/INFO]: Testeur issued server command: /homes
+[19:26:10] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:26:12] [Server thread/INFO]: Acheteur issued server command: /equipe rejoindre Testeurs
+[19:26:13] [Server thread/INFO]: Testeur issued server command: /home base
+[19:26:15] [Server thread/INFO]: Acheteur issued server command: /equipe rejoindre Testeurs
+[19:26:18] [Server thread/INFO]: Acheteur issued server command: /tpa Testeur
+[19:26:18] [Server thread/INFO]: Testeur issued server command: /setspawn
+[19:26:20] [Server thread/INFO]: Testeur issued server command: /spawn
+[19:26:26] [Server thread/INFO]: Testeur issued server command: /hdv vendre 100 2
+[19:26:26] [Server thread/INFO]: [HDV] Testeur vend 1× Stone Sword pour 100 ⛁ (/hdv)
+[19:26:28] [Server thread/INFO]: Testeur issued server command: /hdv
+[19:26:30] [Server thread/INFO]: Acheteur issued server command: /pay Testeur 500
+[19:26:32] [Server thread/INFO]: Testeur issued server command: /equipe creer Testeurs TST
+[19:26:32] [Server thread/INFO]: ★ Testeur a obtenu Esprit d'équipe 8/146
+[19:26:32] [Server thread/INFO]: ✦ Testeur a fondé l'équipe [TST] Testeurs
+[19:26:32] [Server thread/INFO]: Acheteur issued server command: /money
+[19:26:34] [Server thread/INFO]: Testeur issued server command: /equipe inviter Acheteur
+[19:26:35] [Server thread/INFO]: Acheteur issued server command: /equipe info
+[19:26:38] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:26:40] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:26:49] [Server thread/INFO]: Testeur issued server command: /tpaccept
+[19:26:55] [Server thread/INFO]: Testeur issued server command: /lmc holo creer podium
+[19:26:58] [Server thread/INFO]: Testeur issued server command: /lmc holo creer saison classement-saison
+[19:27:00] [Server thread/INFO]: Testeur issued server command: /lmc holo creer serveur
+[19:27:02] [Server thread/INFO]: Testeur issued server command: /lmc holo creer bienvenue
+[19:27:03] [Server thread/INFO]: Testeur issued server command: /lmc holo creer fortune
+[19:27:05] [Server thread/INFO]: Testeur issued server command: /lmc holo creer missions
+[19:27:06] [Server thread/INFO]: Testeur issued server command: /lmc holo creer grades
+[19:27:08] [Server thread/INFO]: Testeur issued server command: /lmc holo liste
+[19:27:08] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:27:10] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:27:10] [Server thread/INFO]: Testeur issued server command: /hub
+[19:27:15] [Server thread/INFO]: Testeur issued server command: /lobby
+[19:27:20] [Server thread/INFO]: Testeur issued server command: /titres
+[19:27:23] [Server thread/INFO]: Testeur issued server command: /gamemode creative
+[19:27:23] [Server thread/INFO]: [Testeur: Set own game mode to Creative Mode]
+[19:27:26] [Server thread/INFO]: Testeur issued server command: /boss arene
+[19:27:28] [Server thread/INFO]: Testeur issued server command: /boss lancer noel
+[19:27:28] [Server thread/INFO]: [LyonAchievements] Boss : 1 joueur(s) près de l'arène, 2 connecté(s) -> 1,00 combattant(s), 5400 PV, attaque x1,00
+[19:27:28] [Server thread/INFO]: [Boss] Le Père Fouettard est apparu ! Rejoins le combat : /boss
+[19:27:32] [Server thread/INFO]: Testeur issued server command: /gamerule keepInventory false
+[19:27:32] [Server thread/INFO]: [Testeur: Gamerule keepInventory is now set to: false]
+[19:27:33] [Server thread/INFO]: Testeur issued server command: /gamemode survival
+[19:27:33] [Server thread/INFO]: [Testeur: Set own game mode to Survival Mode]
+[19:27:34] [Server thread/INFO]: Testeur issued server command: /give Testeur emerald 7
+[19:27:34] [Server thread/INFO]: [Testeur: Gave 7 [Emerald] to Testeur]
+[19:27:38] [Server thread/INFO]: [LyonAchievements] Boss : 2 joueur(s) dans l'arène, 2 connecté(s) -> 2,00 combattant(s), vie max visée 6800, attaque x1,06
+[19:27:38] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:27:40] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:27:40] [Server thread/INFO]: Testeur issued server command: /kill Testeur
+[19:27:40] [Server thread/INFO]: [LyonAchievements] Boss : Testeur est mort dans l'arène (mort n°1) : stuff gardé, -100 pièces.
+[19:27:40] [Server thread/INFO]: Testeur was killed
+[19:27:40] [Server thread/INFO]: [Testeur: Killed Testeur]
+[19:27:45] [Server thread/INFO]: Testeur issued server command: /kill Testeur
+[19:27:45] [Server thread/INFO]: [LyonAchievements] Boss : Testeur est mort dans l'arène (mort n°2) : stuff gardé, -100 pièces, lenteur 10 s.
+[19:27:45] [Server thread/INFO]: Testeur was killed
+[19:27:45] [Server thread/INFO]: [Testeur: Killed Testeur]
+[19:27:49] [Server thread/INFO]: Testeur issued server command: /money
+[19:27:51] [Server thread/INFO]: Testeur issued server command: /gamerule keepInventory true
+[19:27:51] [Server thread/INFO]: [Testeur: Gamerule keepInventory is now set to: true]
+[19:27:52] [Server thread/INFO]: Testeur issued server command: /gamemode creative
+[19:27:52] [Server thread/INFO]: [Testeur: Set own game mode to Creative Mode]
+[19:27:53] [Server thread/INFO]: [LyonAchievements] Boss : 1 joueur(s) dans l'arène, 2 connecté(s) -> 1,00 combattant(s), vie max visée 5400, attaque x1,00
+[19:27:53] [Server thread/INFO]: Testeur issued server command: /tp Testeur @e[type=wither_skeleton,sort=nearest,limit=1]
+[19:27:53] [Server thread/INFO]: [Testeur: Teleported Testeur to Le Père Fouettard]
+[19:27:54] [Server thread/INFO]: Testeur issued server command: /item replace entity Testeur weapon.mainhand with minecraft:netherite_sword[enchantments={sharpness:255}]
+[19:27:54] [Server thread/INFO]: [Testeur: Replaced a slot on Testeur with [Netherite Sword]]
+[19:27:56] [Server thread/INFO]: Testeur issued server command: /effect give Testeur strength 600 40 true
+[19:27:56] [Server thread/INFO]: [Testeur: Applied effect Strength to Testeur]
+[19:27:57] [Server thread/INFO]: Testeur issued server command: /tp Testeur @e[type=wither_skeleton,sort=nearest,limit=1]
+[19:27:57] [Server thread/INFO]: [Testeur: Teleported Testeur to Le Père Fouettard]
+[19:27:59] [Server thread/INFO]: Testeur issued server command: /tp Testeur @e[type=wither_skeleton,sort=nearest,limit=1]
+[19:27:59] [Server thread/INFO]: [Testeur: Teleported Testeur to Le Père Fouettard]
+[19:28:02] [Server thread/INFO]: Testeur issued server command: /tp Testeur @e[type=wither_skeleton,sort=nearest,limit=1]
+[19:28:02] [Server thread/INFO]: [Testeur: Teleported Testeur to Le Père Fouettard]
+[19:28:04] [Server thread/INFO]: [Boss] Le Père Fouettard passe en phase 2 et s'entoure de ses gardiens !
+[19:28:05] [Server thread/INFO]: Testeur issued server command: /tp Testeur @e[type=wither_skeleton,sort=nearest,limit=1]
+[19:28:05] [Server thread/INFO]: [Testeur: Teleported Testeur to Le Père Fouettard]
+[19:28:08] [Server thread/INFO]: Named entity WitherSkeleton['Gardien du Colosse'/254, uuid='679e5238-40da-44fa-b2d5-05166efdabe8', l='ServerLevel[world]', x=-8.11, y=-60.00, z=-6.36, cpos=[-1, -1], tl=76, v=true] died: Gardien du Colosse was slain by Testeur
+[19:28:08] [Server thread/INFO]: Named entity WitherSkeleton['Gardien du Colosse'/253, uuid='edf6cbbc-7f94-4b3a-9d5c-c54ae87f74d0', l='ServerLevel[world]', x=-6.41, y=-60.00, z=-7.32, cpos=[-1, -1], tl=76, v=true] died: Gardien du Colosse was slain by Testeur
+[19:28:08] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:28:09] [Server thread/INFO]: Testeur issued server command: /tp Testeur @e[type=wither_skeleton,sort=nearest,limit=1]
+[19:28:09] [Server thread/INFO]: [Testeur: Teleported Testeur to Le Père Fouettard]
+[19:28:10] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:28:12] [Server thread/INFO]: Testeur issued server command: /tp Testeur @e[type=wither_skeleton,sort=nearest,limit=1]
+[19:28:12] [Server thread/INFO]: [Testeur: Teleported Testeur to Le Père Fouettard]
+[19:28:14] [Server thread/INFO]: [Boss] Le Père Fouettard passe en phase 3 et s'entoure de ses gardiens !
+[19:28:15] [Server thread/INFO]: Testeur issued server command: /tp Testeur @e[type=wither_skeleton,sort=nearest,limit=1]
+[19:28:15] [Server thread/INFO]: [Testeur: Teleported Testeur to Le Père Fouettard]
+[19:28:17] [Server thread/INFO]: Testeur issued server command: /tp Testeur @e[type=wither_skeleton,sort=nearest,limit=1]
+[19:28:17] [Server thread/INFO]: [Testeur: Teleported Testeur to Le Père Fouettard]
+[19:28:19] [Server thread/INFO]: Named entity WitherSkeleton['Gardien du Colosse'/298, uuid='b668ccac-6806-4daa-9605-162a4f8219fc', l='ServerLevel[world]', x=-7.46, y=-60.00, z=-5.89, cpos=[-1, -1], tl=103, v=true] died: Gardien du Colosse was slain by Testeur
+[19:28:19] [Server thread/INFO]: Named entity WitherSkeleton['Gardien du Colosse'/299, uuid='80af4ea3-ccb4-4fed-9b3f-51985a581b2d', l='ServerLevel[world]', x=-7.91, y=-60.00, z=-6.98, cpos=[-1, -1], tl=103, v=true] died: Gardien du Colosse was slain by Testeur
+[19:28:21] [Server thread/INFO]: Testeur issued server command: /tp Testeur @e[type=wither_skeleton,sort=nearest,limit=1]
+[19:28:21] [Server thread/INFO]: [Testeur: Teleported Testeur to Le Père Fouettard]
+[19:28:24] [Server thread/INFO]: Testeur issued server command: /tp Testeur @e[type=wither_skeleton,sort=nearest,limit=1]
+[19:28:24] [Server thread/INFO]: [Testeur: Teleported Testeur to Le Père Fouettard]
+[19:28:26] [Server thread/INFO]: Testeur issued server command: /tp Testeur @e[type=wither_skeleton,sort=nearest,limit=1]
+[19:28:26] [Server thread/INFO]: [Testeur: Teleported Testeur to Le Père Fouettard]
+[19:28:28] [Server thread/INFO]: [LyonAchievements] Boss de Noël vaincu : cadeaux lâchés.
+[19:28:28] [Server thread/INFO]: 
+[19:28:28] [Server thread/INFO]: [Boss] Le Père Fouettard a été vaincu !
+[19:28:28] [Server thread/INFO]:   ♛ 1 Testeur 100 % des dégâts
+[19:28:28] [Server thread/INFO]: ★ Testeur a obtenu Chasseur de Colosse 10/146
+[19:28:28] [Server thread/INFO]: ✦ Testeur a relevé le défi Coup de grâce 11/146
+[19:28:28] [Server thread/INFO]:   Coup de grâce : Testeur
+[19:28:28] [Server thread/INFO]: Named entity WitherSkeleton['Le Père Fouettard'/227, uuid='ab6d9f2d-33ea-4cca-8566-5bbc278ec670', l='ServerLevel[world]', x=-8.50, y=-60.00, z=-5.47, cpos=[-1, -1], tl=1193, v=true] died: Le Père Fouettard was slain by Testeur
+[19:28:30] [Server thread/INFO]: Testeur issued server command: /tp Testeur @e[type=wither_skeleton,sort=nearest,limit=1]
+[19:28:33] [Server thread/INFO]: Testeur issued server command: /gamemode survival
+[19:28:33] [Server thread/INFO]: [Testeur: Set own game mode to Survival Mode]
+[19:28:35] [Server thread/INFO]: Testeur issued server command: /give Testeur dragon_egg
+[19:28:35] [Server thread/INFO]: ★ Testeur a obtenu The Next Generation 12/146
+[19:28:35] [Server thread/INFO]: [Testeur: Gave 1 [Dragon Egg] to Testeur]
+[19:28:38] [Server thread/INFO]: [LyonAchievements] Œuf de dragon de Testeur rendu : portail pas chargé, il sera posé plus tard.
+[19:28:39] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:28:40] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:28:42] [Server thread/INFO]: Testeur issued server command: /summon wolf ~2 ~ ~ {Tags:["testloup"],NoAI:1b}
+[19:28:42] [Server thread/INFO]: [Testeur: Summoned new Wolf]
+[19:28:44] [Server thread/INFO]: Testeur issued server command: /data modify entity @e[type=wolf,tag=testloup,limit=1] Owner set from entity Testeur UUID
+[19:28:44] [Server thread/INFO]: [Testeur: Modified entity data of Wolf]
+[19:28:45] [Server thread/INFO]: Testeur issued server command: /item replace entity @e[type=wolf,tag=testloup,limit=1] armor.body with minecraft:wolf_armor
+[19:28:45] [Server thread/INFO]: [Testeur: Replaced a slot on Wolf with [Wolf Armor]]
+[19:28:47] [Server thread/INFO]: Testeur issued server command: /give Testeur shears
+[19:28:47] [Server thread/INFO]: [Testeur: Gave 1 [Shears] to Testeur]
+[19:28:49] [Server thread/INFO]: ★ Testeur a obtenu Shear Brilliance 13/146
+[19:28:49] [Server thread/INFO]: [LyonAchievements] Succès « Shear Brilliance » donné à Testeur (armure de loup retirée avec des cisailles).
+[19:28:52] [Server thread/INFO]: Testeur issued server command: /money
+[19:28:54] [Server thread/INFO]: Testeur issued server command: /parcours
+[19:28:58] [Server thread/INFO]: Testeur issued server command: /rtp
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:28:58] [Server thread/WARN]: Testeur moved too quickly! -1460.4976617282027,0.0,-1147.0608426775523
+[19:29:09] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:29:10] [Server thread/INFO]: Testeur issued server command: /ressources
+[19:29:10] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:29:24] [Server thread/INFO]: Testeur issued server command: /give Testeur iron_pickaxe
+[19:29:24] [Server thread/INFO]: ★ Testeur a obtenu Isn't It Iron Pick 14/146
+[19:29:24] [Server thread/INFO]: [Testeur: Gave 1 [Iron Pickaxe] to Testeur]
+[19:29:26] [Server thread/INFO]: Testeur issued server command: /lmc metier Testeur mineur 1
+[19:29:29] [Server thread/INFO]: Testeur issued server command: /setblock ~1 ~ ~ minecraft:diamond_ore
+[19:29:29] [Server thread/INFO]: [Testeur: Changed the block at 1820, 114, 318]
+[19:29:35] [Server thread/INFO]: Testeur issued server command: /setblock ~1 ~ ~ minecraft:diamond_ore
+[19:29:35] [Server thread/INFO]: [Testeur: Changed the block at 1820, 114, 318]
+[19:29:38] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:29:40] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:29:42] [Server thread/INFO]: Testeur issued server command: /setblock ~1 ~ ~ minecraft:diamond_ore
+[19:29:42] [Server thread/INFO]: [Testeur: Changed the block at 1820, 114, 318]
+[19:29:49] [Server thread/INFO]: Testeur issued server command: /setblock ~1 ~ ~ minecraft:diamond_ore
+[19:29:49] [Server thread/INFO]: [Testeur: Changed the block at 1820, 114, 318]
+[19:29:56] [Server thread/INFO]: Testeur issued server command: /money
+[19:29:58] [Server thread/INFO]: Testeur issued server command: /back
+[19:30:04] [Server thread/INFO]: Testeur issued server command: /lmc saison fin
+[19:30:04] [Server thread/INFO]: ✦ Testeur a relevé le défi Sur le podium 15/146
+[19:30:04] [Server thread/INFO]: ✦ Acheteur a relevé le défi Sur le podium 5/146
+[19:30:04] [Server thread/INFO]: 
+[19:30:04] [Server thread/INFO]: ✦ Fin de la Saison 1 · Décembre ✦
+[19:30:04] [Server thread/INFO]:   ♛ 1 Testeur 1 565 pts
+[19:30:04] [Server thread/INFO]:   ✧ 2 Acheteur 245 pts
+[19:30:04] [Server thread/INFO]: La Saison 2 · Décembre commence. Bonne chance à tous !
+[19:30:04] [Server thread/INFO]: ✦ Testeur est maintenant Aventurier !
+[19:30:08] [Server thread/INFO]: Testeur issued server command: /saison
+[19:30:08] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:30:10] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:30:12] [Server thread/INFO]: Testeur issued server command: /lyonhub monde
+[19:30:12] [Server thread/INFO]: Preparing start region for dimension minecraft:hub
+[19:30:12] [Server thread/INFO]: Preparing spawn area: 0%
+[19:30:12] [Server thread/INFO]: Preparing spawn area: 0%
+[19:30:13] [Server thread/INFO]: Preparing spawn area: 0%
+[19:30:13] [Server thread/INFO]: Preparing spawn area: 0%
+[19:30:14] [Server thread/INFO]: Preparing spawn area: 0%
+[19:30:14] [Server thread/INFO]: Preparing spawn area: 18%
+[19:30:15] [Server thread/INFO]: Preparing spawn area: 18%
+[19:30:15] [Server thread/INFO]: Preparing spawn area: 51%
+[19:30:16] [Server thread/INFO]: Preparing spawn area: 51%
+[19:30:16] [Server thread/INFO]: Time elapsed: 4228 ms
+[19:30:16] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 4230ms or 84 ticks behind
+[19:30:20] [Server thread/INFO]: Testeur issued server command: /setspawn
+[19:30:22] [Server thread/INFO]: Testeur issued server command: /lyonhub coller
+[19:30:25] [Server thread/INFO]: Testeur issued server command: /lyonhub coller test-hub
+[19:30:27] [Server thread/INFO]: Testeur issued server command: /lyonhub coller test-hub confirmer
+[19:30:29] [Server thread/INFO]: [HUB] Schematic test-hub collé : 447894 blocs.
+[19:30:43] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:30:44] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:30:49] [Server thread/INFO]: Acheteur was slain by Slime
+[19:30:57] [Server thread/INFO]: Testeur issued server command: /lmc holo creer serveur hub-serveur
+[19:31:00] [Server thread/INFO]: Testeur issued server command: /tp Testeur 0.5 65 12 180 0
+[19:31:00] [Server thread/INFO]: [Testeur: Teleported Testeur to 0.500000, 65.000000, 12.500000]
+[19:31:02] [Server thread/INFO]: Testeur issued server command: /lmc holo creer ecran
+[19:31:06] [Server thread/INFO]: Testeur issued server command: /tp Testeur 0.5 65 -3 0 0
+[19:31:06] [Server thread/INFO]: [Testeur: Teleported Testeur to 0.500000, 65.000000, -2.500000]
+[19:31:08] [Server thread/INFO]: Testeur issued server command: /lyonhub podium succes 1
+[19:31:10] [Server thread/INFO]: Testeur issued server command: /lyonhub podium succes 2
+[19:31:13] [Server thread/INFO]: Testeur issued server command: /tp Testeur 3.5 65 -3 0 0
+[19:31:13] [Server thread/INFO]: [Testeur: Teleported Testeur to 3.500000, 65.000000, -2.500000]
+[19:31:13] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:31:14] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:31:15] [Server thread/INFO]: Testeur issued server command: /lyonhub pnj jouer Acheteur menu
+[19:31:17] [Server thread/INFO]: Testeur issued server command: /lyonhub texte jouer <green>Jouer|<gray>clic droit
+[19:31:20] [Server thread/INFO]: Testeur issued server command: /lyonhub liste
+[19:31:22] [Server thread/INFO]: Testeur issued server command: /tp Testeur 1.5 65 2 180 0
+[19:31:22] [Server thread/INFO]: [Testeur: Teleported Testeur to 1.500000, 65.000000, 2.500000]
+[19:31:31] [Server thread/INFO]: Testeur issued server command: /tp Testeur 12.5 65 0.5
+[19:31:31] [Server thread/INFO]: [Testeur: Teleported Testeur to 12.500000, 65.000000, 0.500000]
+[19:31:33] [Server thread/INFO]: Testeur issued server command: /lyonhub parkour depart
+[19:31:35] [Server thread/INFO]: Testeur issued server command: /tp Testeur 14.5 65 0.5
+[19:31:35] [Server thread/INFO]: [Testeur: Teleported Testeur to 14.500000, 65.000000, 0.500000]
+[19:31:37] [Server thread/INFO]: Testeur issued server command: /lyonhub parkour etape
+[19:31:39] [Server thread/INFO]: Testeur issued server command: /tp Testeur 16.5 65 0.5
+[19:31:39] [Server thread/INFO]: [Testeur: Teleported Testeur to 16.500000, 65.000000, 0.500000]
+[19:31:41] [Server thread/INFO]: Testeur issued server command: /lyonhub parkour arrivee
+[19:31:43] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:31:43] [Server thread/INFO]: Testeur issued server command: /tp Testeur 18.5 65 3.5
+[19:31:43] [Server thread/INFO]: [Testeur: Teleported Testeur to 18.500000, 65.000000, 3.500000]
+[19:31:44] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:31:45] [Server thread/INFO]: Testeur issued server command: /lyonhub parkour classement
+[19:31:47] [Server thread/INFO]: Testeur issued server command: /tp Testeur 9.5 65 0.5 -90 0
+[19:31:47] [Server thread/INFO]: [Testeur: Teleported Testeur to 9.500000, 65.000000, 0.500000]
+[19:31:52] [Server thread/INFO]: ✦ Testeur bat le record du parkour du hub en 0,95 s !
+[19:31:52] [Server thread/INFO]: ★ · Nouveau solde de Testeur : 86 910 ⛁
+[19:31:52] [Server thread/INFO]: ★ · Titre acrobate donné à Testeur.
+[19:31:55] [Server thread/INFO]: Testeur issued server command: /parkour top
+[19:31:57] [Server thread/INFO]: Testeur issued server command: /give Testeur diamond 3
+[19:31:57] [Server thread/INFO]: [Testeur: Gave 3 [Diamond] to Testeur]
+[19:32:00] [Server thread/INFO]: Testeur issued server command: /hdv vendre 100
+[19:32:02] [Server thread/INFO]: Testeur issued server command: /missions
+[19:32:09] [Server thread/INFO]: Testeur issued server command: /lyonhub installer
+[19:32:11] [Server thread/INFO]: Testeur issued server command: /lyonhub installer confirmer
+[19:32:13] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:32:14] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:32:16] [Server thread/INFO]: Testeur issued server command: /lyonhub installer recoller
+[19:32:26] [Server thread/INFO]: [HUB] Schematic hub-medieval collé : 1296536 blocs.
+[19:32:43] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:32:44] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:33:13] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:33:14] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:33:43] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:33:44] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:34:13] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:34:14] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:34:16] [Server thread/INFO]: Testeur issued server command: /tp Testeur 30 70 30
+[19:34:16] [Server thread/INFO]: [Testeur: Teleported Testeur to 30.500000, 70.000000, 30.500000]
+[19:34:19] [Server thread/INFO]: Testeur issued server command: /lyonhub installer confirmer
+[19:34:34] [Server thread/INFO]: Testeur issued server command: /lyonhub liste
+[19:34:36] [Server thread/INFO]: Testeur issued server command: /lmc holo liste
+[19:34:39] [Server thread/INFO]: Testeur issued server command: /parkour
+[19:34:43] [Server thread/INFO]: Testeur issued server command: /noel
+[19:34:43] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:34:44] [Server thread/INFO]: Testeur issued server command: /lyonhub noel installer
+[19:34:44] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:34:46] [Server thread/INFO]: Testeur issued server command: /lyonhub noel installer confirmer Acheteur
+[19:34:46] [Server thread/INFO]: Preparing start region for dimension minecraft:noel
+[19:34:46] [Server thread/INFO]: Preparing spawn area: 0%
+[19:34:46] [Server thread/INFO]: Preparing spawn area: 0%
+[19:34:47] [Server thread/INFO]: Preparing spawn area: 0%
+[19:34:47] [Server thread/INFO]: Preparing spawn area: 0%
+[19:34:48] [Server thread/INFO]: Preparing spawn area: 4%
+[19:34:48] [Server thread/INFO]: Preparing spawn area: 18%
+[19:34:49] [Server thread/INFO]: Preparing spawn area: 51%
+[19:34:49] [Server thread/INFO]: Preparing spawn area: 51%
+[19:34:50] [Server thread/INFO]: Time elapsed: 3944 ms
+[19:34:54] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 8015ms or 160 ticks behind
+[19:34:54] [Server thread/INFO]: [HUB] Schematic happychristmas collé : 93890 blocs, 2 têtes décorées.
+[19:34:54] [Server thread/INFO]: [HUB] Bataille de boules de neige : ancienne arène retirée (noel;66;62;0;14;3;7;2), nouvelle : noel;92;78;0;20;5;7;2
+[19:34:54] [Server thread/INFO]: [HUB] Village de Noël installé dans le monde noel. Arène : 92 78 0
+[19:35:16] [Server thread/INFO]: Testeur issued server command: /noel
+[19:35:20] [Server thread/INFO]: Testeur issued server command: /lyonhub noel
+[19:35:21] [Server thread/INFO]: Testeur issued server command: /bataille
+[19:35:21] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:35:22] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:35:24] [Server thread/INFO]: Testeur issued server command: /bataille ajouter Acheteur
+[19:35:30] [Server thread/INFO]: Testeur issued server command: /bataille lancer
+[19:35:35] [Server thread/INFO]: [HUB] Bataille de boules de neige : partie lancée avec 2 joueur(s) (Testeur, Acheteur).
+[19:35:35] [Server thread/WARN]: Testeur moved too quickly! 81.0,15.0,-5.0
+[19:35:35] [Server thread/WARN]: Testeur moved too quickly! 81.0,15.0,-5.0
+[19:35:35] [Server thread/WARN]: Testeur moved too quickly! 81.0,15.0,-5.0
+[19:35:35] [Server thread/WARN]: Testeur moved too quickly! 81.0,15.0,-5.0
+[19:35:35] [Server thread/WARN]: Testeur moved too quickly! 81.0,15.0,-5.0
+[19:35:35] [Server thread/WARN]: Testeur moved too quickly! 81.0,15.0,-5.0
+[19:35:35] [Server thread/WARN]: Testeur moved too quickly! 81.0,15.0,-5.0
+[19:35:35] [Server thread/WARN]: Testeur moved too quickly! 81.0,15.0,-5.0
+[19:35:43] [Server thread/INFO]: ❄ · Acheteur gagne la bataille de boules de neige de l'arène de Noël ! (1 adversaire, 0:07)
+[19:35:43] [Server thread/INFO]: ★ · Nouveau solde de Acheteur : 21 140 ⛁
+[19:35:43] [Server thread/INFO]: [HUB] Bataille de boules de neige : Acheteur gagne (2 joueurs, 7 s).
+[19:35:43] [Server thread/WARN]: Testeur moved too quickly! 11.0,46.51493181546989,-20.0
+[19:35:43] [Server thread/WARN]: Testeur moved too quickly! 11.0,46.51493181546989,-20.0
+[19:35:43] [Server thread/WARN]: Testeur moved too quickly! 11.0,46.51493181546989,-20.0
+[19:35:43] [Server thread/WARN]: Testeur moved too quickly! 11.0,46.51493181546989,-20.0
+[19:35:43] [Server thread/WARN]: Testeur moved too quickly! 11.0,46.51493181546989,-20.0
+[19:35:51] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:35:52] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:36:20] [Server thread/INFO]: Testeur issued server command: /bataille top
+[19:36:21] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:36:22] [Server thread/INFO]: Testeur issued server command: /hub
+[19:36:22] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:36:27] [Server thread/INFO]: Testeur issued server command: /tp Testeur 6.5 65 6.5 180 0
+[19:36:27] [Server thread/INFO]: [Testeur: Teleported Testeur to 6.500000, 65.000000, 6.500000]
+[19:36:28] [Server thread/INFO]: Testeur issued server command: /lyonhub noel pnj-hub
+[19:36:30] [Server thread/INFO]: Testeur issued server command: /tp Testeur 6.5 65 3.5 0 0
+[19:36:30] [Server thread/INFO]: [Testeur: Teleported Testeur to 6.500000, 65.000000, 3.500000]
+[19:36:40] [Server thread/INFO]: Testeur issued server command: /bataille quitter
+[19:36:42] [Server thread/INFO]: Testeur issued server command: /hub
+[19:36:47] [Server thread/INFO]: Testeur issued server command: /tp Testeur 0.5 65 0.5 180 0
+[19:36:47] [Server thread/INFO]: [Testeur: Teleported Testeur to 0.500000, 65.000000, 0.500000]
+[19:36:49] [Server thread/INFO]: Testeur issued server command: /advancement grant Testeur only minecraft:adventure/sleep_in_bed
+[19:36:49] [Server thread/INFO]: [Testeur: Granted the advancement [Sweet Dreams] to Testeur]
+[19:36:51] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:36:52] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:37:00] [Server thread/INFO]: Testeur issued server command: /ressources
+[19:37:14] [Server thread/INFO]: Testeur issued server command: /survie
+[19:37:20] [Server thread/INFO]: Testeur issued server command: /advancement grant Testeur only minecraft:adventure/sleep_in_bed
+[19:37:20] [Server thread/INFO]: ★ Testeur a obtenu Sweet Dreams 16/146
+[19:37:20] [Server thread/INFO]: [Testeur: Granted the advancement [Sweet Dreams] to Testeur]
+[19:37:21] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:37:22] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:37:51] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:37:52] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:38:13] [Server thread/INFO]: Granted 16 advancements to Acheteur
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Who is Cutting Onions? 17/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu You've Got a Friend in Me 18/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi With Our Powers Combined! 19/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Oh Shiny 20/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Country Lode, Take Me Home 21/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Good as New 22/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Suit Up 23/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi Smithing with Style 24/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Very Very Frightening 25/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Hot Stuff 26/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Stay Hydrated! 27/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Minecraft: Trial(s) Edition 28/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Whatever Floats Your Goat! 29/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Free the End 30/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Surge Protector 31/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi A Furious Cocktail 32/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Best Friends Forever 33/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Careful Restoration 34/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Glow and Behold! 35/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Bring Home the Beacon 36/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Not Today, Thank You 37/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a atteint 25 % des succès !
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu When the Squad Hops into Town 38/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi The Whole Pack 39/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Local Brewery 40/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi It Spreads 41/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Fishy Business 42/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi Hot Tourist Destinations 43/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Caves & Cliffs 44/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi Over-Overkill 45/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu This Boat Has Legs 46/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi Sniper Duel 47/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi Great View From Up Here 49/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi How Did We Get Here? 50/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi Bullseye 51/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Spooky Scary Skeleton 52/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi Two by Two 53/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi Two Birds, One Arrow 54/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu We Need to Go Deeper 55/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Who's the Pillager Now? 56/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Light as a Rabbit 57/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Tactical Fishing 58/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Respecting the Remnants 59/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Zombie Doctor 60/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Little Sniffs 61/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu The City at the End of the Game 62/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Ice Bucket Challenge 63/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Remote Getaway 64/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Into Fire 65/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu War Pigs 66/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Take Aim 67/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Total Beelocation 68/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Lighten Up 69/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi Arbalistic 70/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Under Lock and Key 71/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu The End... Again... 72/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Acquire Hardware 73/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a atteint 50 % des succès !
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Not Quite "Nine" Lives 74/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Revaulting 75/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Cover Me with Diamonds 76/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Sky's the Limit 77/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Bukkit Bukkit 78/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Wax Off 79/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Hired Help 80/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Sneak 100 81/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi Return to Sender 82/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu You Need a Mint 83/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi Monsters Hunted 84/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Heart Transplanter 85/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Enchanter 86/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Smells Interesting 87/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Voluntary Exile 88/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Eye Spy 89/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Is It a Bird? 91/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi Serious Dedication 92/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Postmortal 93/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Isn't It Scute? 94/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Planting the Past 95/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi Adventuring Time 96/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu A Seedy Place 97/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Those Were the Days 98/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu The Cutest Predator 99/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Birthday Song 100/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Is It a Plane? 101/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Feels Like Home 102/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Star Trader 103/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Wax On 104/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Sound of Music 105/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi Hero of the Village 106/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Hidden in the Depths 107/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Beaconator 108/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Withering Heights 109/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi A Balanced Diet 110/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a atteint 75 % des succès !
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi Subspace Bubble 111/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu The Power of Books 112/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Bee Our Guest 114/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu What a Deal! 115/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Is It a Balloon? 116/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Crafting a New Look 117/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi Uneasy Alliance 118/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu The Healing Power of Friendship! 119/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu A Terrible Fortress 120/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu A Throwaway Joke 121/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Crafters Crafting Crafters 122/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Sticky Situation 124/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Ol' Betsy 125/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi Cover Me in Debris 126/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu The End? 127/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu The Parrots and the Bats 128/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi Blowback 129/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi A Complete Catalogue 130/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Who Needs Rockets? 131/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Au travail 132/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a atteint 90 % des succès !
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Routine 133/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Régulier 134/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi Machine 135/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Semaine chargée 136/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi Infatigable 137/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Fidèle 138/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Commerçant 139/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Avec style 140/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Collectionneur 141/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Marathonien 142/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Exterminateur 143/146
+[19:38:18] [Server thread/INFO]: ★ Testeur a obtenu Mineur acharné 144/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi Survivant 145/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a relevé le défi Pilier du serveur 146/146
+[19:38:18] [Server thread/INFO]: ✦ Testeur a obtenu l'intégralité des succès du serveur ! ✦
+[19:38:18] [Server thread/INFO]: Granted 1542 advancements to Testeur
+[19:38:18] [Server thread/INFO]: ✦ Testeur a débloqué le palier Vétéran !
+[19:38:18] [Server thread/INFO]: ✦ Testeur a débloqué le palier Maître !
+[19:38:18] [Server thread/INFO]: ✦ Testeur a débloqué le palier Grand Maître !
+[19:38:18] [Server thread/INFO]: ✦ Testeur a débloqué le palier Invincible !
+[19:38:18] [Server thread/INFO]: ✦ Testeur a débloqué le palier Légende !
+[19:38:18] [Server thread/INFO]: ✦ Testeur est maintenant Légende !
+[19:38:21] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:38:22] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:38:38] [Server thread/INFO]: [Not Secure] [Server] test-chat-grade
+[19:38:38] [Async Chat Thread - #2/INFO]: [Not Secure] ✧ Novice [Finaliste] Acheteur › mon grade est visible ?
+[19:38:39] [Server thread/INFO]: Testeur issued server command: /titres
+[19:38:41] [Server thread/INFO]: Acheteur issued server command: /titres
+[19:38:46] [Server thread/INFO]: Acheteur lost connection: Disconnected
+[19:38:46] [Server thread/INFO]: [-] Acheteur
+[19:38:47] [Async Chat Thread - #2/INFO]: [Not Secure] ♛ Aventurier [TST] [Noctambule] Testeur › je suis légende ?
+[19:38:51] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] serveurs-minecraft.org pour Testeur : code 200 → NOT_VOTED ({
+    "ip": "127.0.0.1",
+    "duration": 60,
+    "votes": "0"
+})
+[19:38:51] [Server thread/INFO]: Testeur lost connection: Disconnected
+[19:38:52] [Server thread/INFO]: [-] Testeur
+[19:38:52] [ForkJoinPool.commonPool-worker-2/INFO]: [COMMUNAUTE] [Votes] site-ip-test pour Testeur : code 200 → VOTED ({"ip": "test", "duration": 600, "votes": "1", "lastVoteDate": "2026-10-26 19:00:00"})
+[19:39:08] [Server thread/INFO]: 
+[19:39:08] [Server thread/INFO]: Les plus riches   page 1/1
+[19:39:08] [Server thread/INFO]:   1   Testeur   197 570 ⛁
+[19:39:08] [Server thread/INFO]:   2   Acheteur   21 140 ⛁
+[19:39:12] [Server thread/INFO]: [LyonAchievements] 47 missions chargées.
+[19:39:12] [Server thread/INFO]: ★ · Configuration rechargée (config.yml, missions.yml, recompenses.yml, evenements.yml).
+[19:39:24] [Server thread/INFO]: Stopping the server
+[19:39:24] [Server thread/INFO]: Stopping server
+[19:39:24] [Server thread/INFO]: [COMMUNAUTE] Disabling COMMUNAUTE v1.4.1
+[19:39:24] [Server thread/INFO]: [ViaBackwards] Disabling ViaBackwards v5.12.4-SNAPSHOT
+[19:39:24] [Server thread/INFO]: [LyonAchievements] Disabling LyonAchievements v7.3.8
+[19:39:24] [Server thread/INFO]: [ViaVersion] Disabling ViaVersion v5.12.4-SNAPSHOT
+[19:39:24] [Server thread/INFO]: [ViaVersion] ViaVersion has been disabled; uninjected the platform and shut down the scheduler.
+[19:39:24] [Server thread/INFO]: [HUB] Disabling HUB v1.9.9
+[19:39:24] [Server thread/INFO]: Saving players
+[19:39:24] [Server thread/INFO]: Saving worlds
+[19:39:24] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[19:39:24] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world'
+[19:39:24] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'world'
+[19:39:24] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world'
+[19:39:24] [Server thread/INFO]: [ChunkHolderManager] Saved 582 block chunks, 2 entity chunks, 0 poi chunks in world 'world' in 0.17s
+[19:39:24] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world'
+[19:39:24] [Server thread/INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world'
+[19:39:24] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world_nether]'/minecraft:the_nether
+[19:39:24] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_nether'
+[19:39:24] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'world_nether'
+[19:39:24] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_nether'
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Saved 792 block chunks, 6 entity chunks, 0 poi chunks in world 'world_nether' in 0.23s
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_nether'
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_nether'
+[19:39:25] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world_the_end]'/minecraft:the_end
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_the_end'
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'world_the_end'
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_the_end'
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Saved 792 block chunks, 10 entity chunks, 0 poi chunks in world 'world_the_end' in 0.18s
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_the_end'
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_the_end'
+[19:39:25] [Server thread/INFO]: Saving chunks for level 'ServerLevel[ressources]'/minecraft:ressources
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'ressources'
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'ressources'
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'ressources'
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'ressources' in 0.00s
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'ressources'
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'ressources'
+[19:39:25] [Server thread/INFO]: Saving chunks for level 'ServerLevel[hub]'/minecraft:hub
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'hub'
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'hub'
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'hub'
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Saved 485 block chunks, 0 entity chunks, 0 poi chunks in world 'hub' in 0.18s
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'hub'
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'hub'
+[19:39:25] [Server thread/INFO]: Saving chunks for level 'ServerLevel[noel]'/minecraft:noel
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'noel'
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Halted chunk system for world 'noel'
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Saving all chunkholders for world 'noel'
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Saved 841 block chunks, 283 entity chunks, 0 poi chunks in world 'noel' in 0.29s
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'noel'
+[19:39:25] [Server thread/INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'noel'
+[19:39:25] [Server thread/INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[19:39:25] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:39:25] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:39:25] [Server thread/INFO]: ThreadedAnvilChunkStorage (ressources): All chunks are saved
+[19:39:25] [Server thread/INFO]: ThreadedAnvilChunkStorage (hub): All chunks are saved
+[19:39:25] [Server thread/INFO]: ThreadedAnvilChunkStorage (noel): All chunks are saved
+[19:39:25] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+[19:39:25] [Server thread/INFO]: Waiting for all RegionFile I/O tasks to complete...
+[19:39:25] [Server thread/INFO]: All RegionFile I/O tasks to complete
+[19:39:25] [Server thread/INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+[19:39:25] [Server thread/INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...

@@ -1,0 +1,29 @@
+{
+  "maj": "2026-12-03T19:35:47.359309996Z",
+  "ouverte": true,
+  "enCours": false,
+  "joueursMin": 2,
+  "etages": 5,
+  "parties": 1,
+  "top": [
+    {
+      "pseudo": "Acheteur",
+      "victoires": 1,
+      "parties": 1
+    },
+    {
+      "pseudo": "Testeur",
+      "victoires": 0,
+      "parties": 1
+    }
+  ],
+  "derniere": {
+    "gagnant": "Acheteur",
+    "joueurs": [
+      "Testeur",
+      "Acheteur"
+    ],
+    "date": "2026-12-03T19:35:43.294785985Z",
+    "secondes": 7
+  }
+}
