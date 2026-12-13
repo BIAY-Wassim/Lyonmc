@@ -452,19 +452,20 @@ jobs:
             let sh2 = bot.inventory.items().find(i => i.name === 'golden_shovel'); if (sh2) await bot.equip(sh2, 'hand')
             const pierre = bot.blockAt(new V(293, 100, 293))
             if (pierre) { await bot.dig(pierre, true).catch(er => log('TERRITOIRE DIGERR', er.message)); await sleep(1500) }
-            log('TERRITOIRE pelle creuse', bot.blockAt(new V(293, 100, 293)).name === 'stone' ? 'non (ok)' : 'oui (PROBLÈME)')
+            await cmd('/execute if block 293 100 293 minecraft:stone run say pelle-ne-creuse-pas', 1500)
             await cmd('/territoire pelle', 1500)
             await cmd('/setblock 296 101 296 minecraft:chest', 1500)
-            await bot.unequip('hand').catch(() => {}); await sleep(800)
+            await cmd('/give Testeur dirt 1', 1500)
+            const terre = bot.inventory.items().find(i => i.name === 'dirt'); if (terre) await bot.equip(terre, 'hand'); await sleep(800)
             try {
               const cb = bot.blockAt(new V(296, 101, 296)); const win = await bot.openContainer(cb); await sleep(800)
               const from = win.slots.findIndex((it, i) => i >= win.inventoryStart && it && it.name === 'golden_shovel')
+              log('TERRITOIRE coffre ouvert, pelle en', from)
               if (from >= 0) { await bot.clickWindow(from, 0, 0).catch(() => {}); await sleep(600); await bot.clickWindow(0, 0, 0).catch(() => {}); await sleep(1000) }
               bot.closeWindow(win); await sleep(1500)
-              const w2 = await bot.openContainer(cb); await sleep(800)
-              log('TERRITOIRE coffre', JSON.stringify(w2.containerItems().map(i => i.name)), 'inventaire', bot.inventory.items().some(i => i.name === 'golden_shovel') ? 'pelle gardée (ok)' : 'pelle partie')
-              bot.closeWindow(w2); await sleep(800)
             } catch (er) { log('TERRITOIRE COFFRE ERR', er.message) }
+            await cmd('/data get block 296 101 296 Items', 1500)
+            log('TERRITOIRE apres coffre', bot.inventory.items().some(i => i.name === 'golden_shovel') ? 'pelle gardée (ok)' : 'pelle partie')
             const avant = Object.values(bot.entities).filter(e => e.name === 'item' && e.position.distanceTo(bot.entity.position) < 6).length
             sh2 = bot.inventory.items().find(i => i.name === 'golden_shovel'); if (sh2) await bot.toss(sh2.type, null, sh2.count).catch(() => {})
             await sleep(2500)
