@@ -52,11 +52,11 @@ final class TerritoryMenus {
 
         inv.setItem(4, Items.item(Material.BOOK, title("Comment ça marche"), List.of(
                 Items.line("1. Il faut une équipe (/equipe)"),
-                Items.line("2. Pelle en or : clic droit sur un coin"),
-                Items.line("   de ton terrain, puis sur le coin opposé"),
-                Items.line("3. La zone s'affiche en particules,"),
-                Items.line("   avec son prix (selon la surface)"),
-                Items.line("4. Clic droit pour valider, puis Payer"),
+                Items.line("2. Prends la pelle de territoire (en bas)"),
+                Items.line("3. Clic droit sur un coin de ton terrain,"),
+                Items.line("   puis sur le coin opposé"),
+                Items.line("4. La zone s'affiche en particules, avec"),
+                Items.line("   son prix : clic droit, puis Payer"),
                 Items.EMPTY,
                 Items.line("Toute ton équipe peut y construire."),
                 Items.line("Les autres joueurs ne peuvent rien y"),
@@ -106,7 +106,7 @@ final class TerritoryMenus {
             }
             if (list.isEmpty()) {
                 inv.setItem(22, Items.item(Material.MAP, Component.text("Pas encore de territoire", Text.WHITE), List.of(
-                        Items.line("Prends la pelle en or et fais"),
+                        Items.line("Prends la pelle de territoire et fais"),
                         Items.line("clic droit sur un coin de ton terrain."),
                         Items.EMPTY,
                         Items.line("Tu verras la zone et son prix"),
@@ -114,10 +114,13 @@ final class TerritoryMenus {
             }
         }
 
-        inv.setItem(48, Items.item(Material.GOLDEN_SHOVEL, Component.text("Recevoir une pelle en or", GOLD), List.of(
+        inv.setItem(48, Items.item(Material.GOLDEN_SHOVEL, Component.text("Recevoir la pelle de territoire", GOLD), List.of(
                 Items.line("La pelle pour choisir ton terrain."),
+                Items.line("Une pelle en or normale reste"),
+                Items.line("un outil normal : seule celle-ci"),
+                Items.line("sert à protéger un terrain."),
                 Items.EMPTY,
-                Items.action("Clic : la recevoir", accent)), false));
+                Items.action("Clic : la recevoir", accent)), true));
         holder.action(48, pl -> {
             pl.closeInventory();
             service.giveShovel(pl, false);

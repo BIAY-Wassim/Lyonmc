@@ -169,7 +169,7 @@ public final class TeamCommand implements TabExecutor, Listener {
                     Items.line("Jouez à plusieurs : chat d'équipe,"),
                     Items.line("home commun, tag devant le pseudo,"),
                     Items.line("classement des équipes et territoires"),
-                    Items.line("protégés (pelle en or)."),
+                    Items.line("protégés (pelle de territoire)."),
                     Items.EMPTY,
                     Items.kv("Créer une équipe", plugin.economy().format(teams().createCost())),
                     Items.dark("/equipe creer <nom> <tag>")), false));
@@ -233,7 +233,7 @@ public final class TeamCommand implements TabExecutor, Listener {
             if (plugin.territories() != null && plugin.territories().enabled()) {
                 inv.setItem(47, Items.item(Material.GOLDEN_SHOVEL, Component.text("Territoires", Text.WHITE), List.of(
                         Items.line("Protéger un terrain pour l'équipe"),
-                        Items.line("avec la pelle en or, et ses règles."),
+                        Items.line("avec la pelle de territoire, et ses règles."),
                         Items.EMPTY, Items.action("Clic : ouvrir", accent)), false));
                 holder.action(47, pl -> pl.performCommand("territoire liste"));
             }

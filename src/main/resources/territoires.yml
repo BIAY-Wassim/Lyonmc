@@ -1,6 +1,6 @@
 # ───────────────────────── Territoires d'équipe ─────────────────────────
-# La pelle en or protège un terrain pour toute une équipe : clic droit sur deux coins opposés, le prix s'affiche,
-# puis on confirme. GriefPrevention doit être installé : c'est lui qui empêche de casser, voler ou faire exploser.
+# La pelle de territoire (une pelle en or spéciale, donnée par /territoire ; une pelle en or normale reste un outil
+# normal) protège un terrain pour toute une équipe : clic droit sur deux coins opposés, le prix s'affiche, puis on confirme. GriefPrevention doit être installé : c'est lui qui empêche de casser, voler ou faire exploser.
 # Les anciennes protections GriefPrevention restent comme elles sont.
 actif: true
 
@@ -44,7 +44,7 @@ dynmap-calque: "Territoires"
 # true = calque caché au départ (le visiteur le coche dans la liste des calques)
 dynmap-cache-par-defaut: false
 
-# La pelle en or sert aux territoires. L'outil de GriefPrevention devient cet objet (introuvable en survie) :
+# L'outil de GriefPrevention (la pelle en or) devient cet objet, introuvable en survie :
 # un admin peut le prendre (/give @s structure_void) pour les zones admin (/adminclaims).
 outil-admin: STRUCTURE_VOID
 # Couper les petites protections gratuites que GriefPrevention fait autour du premier coffre d'un nouveau joueur
