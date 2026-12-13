@@ -1,9 +1,10 @@
 Plugins du serveur LyonMC (par wassdead), pour Purpur / Paper 1.21.8.
 
-- **LyonAchievements-7.4.2.jar** : succès, grades, missions, métiers, saisons, économie, hologrammes, menus, chat, site.
+- **LyonAchievements-7.4.3.jar** : succès, grades, missions, métiers, saisons, économie, hologrammes, menus, chat, site.
   Nouveau, les **territoires d'équipe** (GriefPrevention doit être installé, réglages dans `plugins/LyonAchievements/territoires.yml`) :
   il faut une équipe ; la **pelle de territoire** (une pelle en or spéciale, dans `/territoire` ; une pelle en or normale reste
-  un outil normal) : clic droit sur un coin, on vise le coin opposé et la zone s'affiche **en particules**
+  un outil normal ; elle ne creuse pas, ne se range pas, ne se vend pas et disparaît si on la jette, une seule à la fois) :
+  clic droit sur un coin, on vise le coin opposé et la zone s'affiche **en particules**
   avec sa **taille et son prix en direct** (prix selon la surface, plus cher quand l'équipe a déjà beaucoup de terrain),
   puis une fenêtre **Payer / Choisir un autre coin / Annuler**. Toute l'équipe peut construire dessus. `/territoire` :
   les **règles pour les visiteurs** (portes, coffres, construire, explosions), **agrandir**, voir les limites, supprimer
