@@ -1,6 +1,13 @@
 Plugins du serveur LyonMC (par wassdead), pour Purpur / Paper 1.21.8.
 
-- **LyonAchievements-7.3.8.jar** : succès, grades, missions, métiers, saisons, économie, hologrammes, menus, chat, site.
+- **LyonAchievements-7.4.0.jar** : succès, grades, missions, métiers, saisons, économie, hologrammes, menus, chat, site.
+  Nouveau, les **territoires d'équipe** (GriefPrevention doit être installé, réglages dans `plugins/LyonAchievements/territoires.yml`) :
+  il faut une équipe ; **pelle en or** : clic droit sur un coin, on vise le coin opposé et la zone s'affiche **en particules**
+  avec sa **taille et son prix en direct** (prix selon la surface, plus cher quand l'équipe a déjà beaucoup de terrain),
+  puis une fenêtre **Payer / Choisir un autre coin / Annuler**. Toute l'équipe peut construire dessus. `/territoire` :
+  les **règles pour les visiteurs** (portes, coffres, construire, explosions), **agrandir**, voir les limites, supprimer
+  (50 % rendus). Pelle en main, on voit les terrains autour ; en entrant sur un territoire, son équipe et ses règles s'affichent.
+  Les anciennes protections GriefPrevention restent comme elles sont.
   Nouveau, **Noël** (du 1er décembre au 6 janvier, réglages dans `plugins/LyonAchievements/noel.yml`) :
   **calendrier de l'Avent** (`/calendrier`, une case par jour, gros cadeau le 24, cases ratées rattrapables jusqu'au 24,
   titre Lutin 2026 pour les 24 cases), **chasse au trésor** (`/tresor`, un coffre caché tous les 5 jours pas trop loin du spawn,
@@ -15,8 +22,8 @@ Plugins du serveur LyonMC (par wassdead), pour Purpur / Paper 1.21.8.
   on attend au hub et tout le monde est téléporté dans l'arène dès qu'il y a 2 joueurs, avec les chiffres en direct au-dessus (`/noel`, `/hub`, `/bataille`, `/bataille top`).
   Chaque étage a un thème de Noël (neige et glace, sucre d'orge, sapin, paquet cadeau, flocon), mélangés à chaque partie,
   et la neige ne commence à fondre qu'après 2 min 30.
-- **COMMUNAUTE-1.4.1.jar** : premiers pas, centre d'aide, règlement, astuces, votes, parrainage, fidélité, amis, messages privés,
-  signalements, modération, page Suggestions du site. (Pas de changement.)
+- **COMMUNAUTE-1.4.2.jar** : premiers pas, centre d'aide, règlement, astuces, votes, parrainage, fidélité, amis, messages privés,
+  signalements, modération, page Suggestions du site. Textes d'aide sur la protection mis à jour (équipe, pelle en or, prix).
 - **lyonmc-site.zip** : le site lyonmc.fr en mode Noël (nouveau logo, neige, page **/noel**), page Joueurs corrigée.
 
 Mise à jour : télécharger les nouveaux .jar dans `plugins/`, supprimer les anciens, puis `stop` (le serveur redémarre tout seul).
