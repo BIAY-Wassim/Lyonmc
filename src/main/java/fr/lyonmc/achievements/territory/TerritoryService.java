@@ -974,6 +974,33 @@ public final class TerritoryService implements Listener {
         }
     }
 
+    /** Quand GriefPrevention refuse de casser ou poser chez une équipe : rappel en français, en bas de l'écran. */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onBreakDenied(org.bukkit.event.block.BlockBreakEvent e) {
+        if (e.isCancelled()) denied(e.getPlayer(), e.getBlock().getLocation());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onPlaceDenied(org.bukkit.event.block.BlockPlaceEvent e) {
+        if (e.isCancelled()) denied(e.getPlayer(), e.getBlock().getLocation());
+    }
+
+    private final Map<UUID, Long> lastDenied = new HashMap<>();
+
+    private void denied(Player p, Location l) {
+        if (!enabled()) return;
+        long now = System.currentTimeMillis();
+        Long last = lastDenied.get(p.getUniqueId());
+        if (last != null && now - last < 2000) return;
+        GpBridge.Info c = gp.at(l);
+        Territory t = c == null ? null : territories.get(c.id());
+        Team team = t == null ? null : teamOf(t);
+        if (team == null || team.members.contains(p.getUniqueId())) return;
+        lastDenied.put(p.getUniqueId(), now);
+        p.sendActionBar(plugin.text().parse("<#ff6b6b>⛨</#ff6b6b> <gray>Territoire de <" + team.color + ">[" + team.tag + "] " + team.name
+                + "</" + team.color + "> <gray>: tu ne peux pas construire ici"));
+    }
+
     @EventHandler
     public void onQuit(PlayerQuitEvent e) {
         UUID u = e.getPlayer().getUniqueId();
@@ -981,6 +1008,7 @@ public final class TerritoryService implements Listener {
         views.remove(u);
         inside.remove(u);
         lastClick.remove(u);
+        lastDenied.remove(u);
     }
 
     // ───────────────────────────── Commandes de GriefPrevention ─────────────────────────────
