@@ -52,6 +52,9 @@ jobs:
           if [ -z "$GP" ]; then GP=https://github.com/GriefPrevention/GriefPrevention/releases/download/16.18/GriefPrevention.jar; fi
           echo "GriefPrevention : $GP $(cat gp-version.txt 2>/dev/null)"; curl -sL -o srv/plugins/GriefPrevention.jar "$GP"; ls -la srv/plugins/GriefPrevention.jar
           mkdir -p srv/plugins/GriefPreventionData && printf 'GriefPrevention:\n  Spam:\n    Enabled: false\n' > srv/plugins/GriefPreventionData/config.yml
+          # Dynmap (calque des territoires)
+          DM=$(curl -s "https://api.modrinth.com/v2/project/dynmap/version" | python3 -c "import sys,json;v=[x for x in json.load(sys.stdin) if ('paper' in x['loaders'] or 'bukkit' in x['loaders'] or 'spigot' in x['loaders']) and '1.21.8' in x['game_versions']];print(v[0]['version_number'], file=sys.stderr);print(v[0]['files'][0]['url'])" 2>dm-version.txt || true)
+          echo "Dynmap : $DM $(cat dm-version.txt 2>/dev/null)"; if [ -n "$DM" ]; then curl -sL -o srv/plugins/dynmap.jar "$DM"; ls -la srv/plugins/dynmap.jar; fi
           for P in viaversion viabackwards; do
             V=$(curl -s "https://api.modrinth.com/v2/project/$P/version?loaders=%5B%22paper%22%5D" | python3 -c "import sys,json;print(json.load(sys.stdin)[0]['files'][0]['url'])")
             curl -sL -o srv/plugins/$P.jar "$V"
@@ -504,6 +507,7 @@ jobs:
           echo "=== CONSOLE ==="; tail -60 srv/console.log || true; ls -la srv srv/logs || true
           echo "=== BOT ==="; cat bot.log bot2.log | head -300
           echo "=== Territoires ==="; grep -nE "TERRITOIRE|CASSE|erritoire|GriefPrevention|permission|Visiteur" bot.log bot3.log srv/logs/latest.log | head -80 || true
+          echo "=== Dynmap ==="; grep -n "dynmap\|Dynmap" srv/logs/latest.log | head -20 || true; ls srv/plugins/dynmap/web/tiles/_markers_/ 2>/dev/null; head -c 3000 srv/plugins/dynmap/web/tiles/_markers_/marker_world.json 2>/dev/null || true
           cd srv
           echo "=== LyonAchievements ==="; grep -n "LyonAchievements" logs/latest.log | head -60
           echo "=== Nouveautés ==="; grep -nE "vote|Vérification|installé|HUB FAIT|PARKOUR DEPART|Métier|Mineur|Parkour|parkour|Signalement|MP\]|ami|Lot|lot|Astuce|Centre|Règlement" ../bot.log ../bot2.log logs/latest.log | head -80 || true
@@ -525,6 +529,7 @@ jobs:
           cp srv/logs/latest.log /tmp/logs/server.log 2>/dev/null || true
           mkdir -p /tmp/logs/data && cp srv/siteweb/data/*.json /tmp/logs/data/ 2>/dev/null || true
           cp srv/plugins/COMMUNAUTE/suggestions.yml /tmp/logs/data/ 2>/dev/null || true
+          cp srv/plugins/dynmap/web/tiles/_markers_/marker_world.json /tmp/logs/data/ 2>/dev/null || true
           cp target/LyonAchievements-*.jar hub/build/libs/HUB-*.jar communaute/build/libs/COMMUNAUTE-*.jar /tmp/logs/ 2>/dev/null || true
           git config user.name "ci"
           git config user.email "ci@users.noreply.github.com"

@@ -38,6 +38,12 @@ mondes-interdits: []
 # Message en bas de l'écran quand on entre sur un territoire ou qu'on en sort
 messages-entree: true
 
+# Dynmap : un calque avec chaque territoire dessiné dans la couleur de son équipe (nom, taille et règles au clic)
+dynmap: true
+dynmap-calque: "Territoires"
+# true = calque caché au départ (le visiteur le coche dans la liste des calques)
+dynmap-cache-par-defaut: false
+
 # La pelle en or sert aux territoires. L'outil de GriefPrevention devient cet objet (introuvable en survie) :
 # un admin peut le prendre (/give @s structure_void) pour les zones admin (/adminclaims).
 outil-admin: STRUCTURE_VOID
