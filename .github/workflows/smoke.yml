@@ -447,7 +447,29 @@ jobs:
             log('TERRITOIRE agrandir', bot.currentWindow ? JSON.stringify(bot.currentWindow.title) : 'aucune')
             await click(29, 3000)
             await cmd('/territoire liste', 2500); await close()
-            const sh2 = bot.inventory.items().find(i => i.name === 'golden_shovel'); if (sh2) await bot.toss(sh2.type, null, sh2.count).catch(() => {})
+            // La pelle de territoire n'est pas un outil : elle ne creuse pas, ne va pas dans un coffre, disparaît si on la jette
+            bot.chat('/tp Testeur 294.5 101 294.5'); await sleep(2500)
+            let sh2 = bot.inventory.items().find(i => i.name === 'golden_shovel'); if (sh2) await bot.equip(sh2, 'hand')
+            const pierre = bot.blockAt(new V(293, 100, 293))
+            if (pierre) { await bot.dig(pierre, true).catch(er => log('TERRITOIRE DIGERR', er.message)); await sleep(1500) }
+            log('TERRITOIRE pelle creuse', bot.blockAt(new V(293, 100, 293)).name === 'stone' ? 'non (ok)' : 'oui (PROBLÈME)')
+            await cmd('/territoire pelle', 1500)
+            await cmd('/setblock 296 101 296 minecraft:chest', 1500)
+            await bot.unequip('hand').catch(() => {}); await sleep(800)
+            try {
+              const cb = bot.blockAt(new V(296, 101, 296)); const win = await bot.openContainer(cb); await sleep(800)
+              const from = win.slots.findIndex((it, i) => i >= win.inventoryStart && it && it.name === 'golden_shovel')
+              if (from >= 0) { await bot.clickWindow(from, 0, 0).catch(() => {}); await sleep(600); await bot.clickWindow(0, 0, 0).catch(() => {}); await sleep(1000) }
+              bot.closeWindow(win); await sleep(1500)
+              const w2 = await bot.openContainer(cb); await sleep(800)
+              log('TERRITOIRE coffre', JSON.stringify(w2.containerItems().map(i => i.name)), 'inventaire', bot.inventory.items().some(i => i.name === 'golden_shovel') ? 'pelle gardée (ok)' : 'pelle partie')
+              bot.closeWindow(w2); await sleep(800)
+            } catch (er) { log('TERRITOIRE COFFRE ERR', er.message) }
+            const avant = Object.values(bot.entities).filter(e => e.name === 'item' && e.position.distanceTo(bot.entity.position) < 6).length
+            sh2 = bot.inventory.items().find(i => i.name === 'golden_shovel'); if (sh2) await bot.toss(sh2.type, null, sh2.count).catch(() => {})
+            await sleep(2500)
+            const apres = Object.values(bot.entities).filter(e => e.name === 'item' && e.position.distanceTo(bot.entity.position) < 6).length
+            log('TERRITOIRE jetee', 'objets au sol avant', avant, 'après', apres, 'inventaire', bot.inventory.items().some(i => i.name === 'golden_shovel') ? 'encore là' : 'partie')
           }
           async function visiteur() {
             const V = require('vec3')
