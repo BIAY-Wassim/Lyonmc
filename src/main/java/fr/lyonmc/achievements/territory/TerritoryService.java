@@ -106,7 +106,8 @@ public final class TerritoryService implements Listener {
     private final Map<UUID, Long> shovelGiven = new HashMap<>();
     private final Set<UUID> hinted = new HashSet<>();
     final TerritoryMenus menus;
-    private boolean syncQueued, dirty;
+    private final DynmapLayer map;
+    private boolean syncQueued, dirty, mapDirty = true;
     private BukkitTask task;
     private int ticks;
 
@@ -116,6 +117,7 @@ public final class TerritoryService implements Listener {
         this.configFile = new File(plugin.getDataFolder(), "territoires.yml");
         this.dataFile = new File(plugin.getDataFolder(), "territoires-donnees.yml");
         this.menus = new TerritoryMenus(plugin, this);
+        this.map = new DynmapLayer(plugin.getLogger());
     }
 
     // ───────────────────────────── Démarrage ─────────────────────────────
@@ -143,13 +145,31 @@ public final class TerritoryService implements Listener {
     public void reload() {
         loadConfig();
         if (gp.ready()) gp.takeOver(tool(), cfg.getBoolean("pas-de-protection-coffre", true));
+        mapDirty = true;
     }
 
     private void loadConfig() {
         if (!configFile.exists()) plugin.saveResource("territoires.yml", false);
         cfg = YamlConfiguration.loadConfiguration(configFile);
         var in = plugin.getResource("territoires.yml");
-        if (in != null) cfg.setDefaults(YamlConfiguration.loadConfiguration(new InputStreamReader(in, StandardCharsets.UTF_8)));
+        if (in == null) return;
+        YamlConfiguration def = YamlConfiguration.loadConfiguration(new InputStreamReader(in, StandardCharsets.UTF_8));
+        cfg.setDefaults(def);
+        // Nouveaux réglages (avec leurs explications) ajoutés au fichier
+        boolean added = false;
+        for (String k : def.getKeys(false)) {
+            if (cfg.isSet(k)) continue;
+            cfg.set(k, def.get(k));
+            cfg.setComments(k, def.getComments(k));
+            added = true;
+        }
+        if (added) {
+            try {
+                cfg.save(configFile);
+            } catch (IOException e) {
+                plugin.getLogger().log(Level.WARNING, "Impossible de compléter territoires.yml", e);
+            }
+        }
     }
 
     YamlConfiguration cfg() {
@@ -211,6 +231,7 @@ public final class TerritoryService implements Listener {
     /** Appelé quand une équipe change (membre en plus ou en moins, chef, dissolution). */
     public void teamsChanged() {
         syncQueued = true;
+        mapDirty = true;
     }
 
     Team team(UUID u) {
@@ -266,6 +287,7 @@ public final class TerritoryService implements Listener {
     }
 
     void sync(Territory t, GpBridge.Info c) {
+        mapDirty = true;
         Team team = teamOf(t);
         boolean changed = false;
         Set<UUID> want = new HashSet<>();
@@ -646,6 +668,7 @@ public final class TerritoryService implements Listener {
             return;
         }
         t.paid += cost;
+        mapDirty = true;
         save();
         selections.remove(p.getUniqueId());
         views.put(p.getUniqueId(), new View(t.id, System.currentTimeMillis() + 15_000L));
@@ -682,6 +705,7 @@ public final class TerritoryService implements Listener {
             return;
         }
         boolean[] r = rules(c);
+        mapDirty = true;
         if (rule == 3) {
             gp.explosions(c, !r[3]);
         } else {
@@ -713,6 +737,7 @@ public final class TerritoryService implements Listener {
         long refund = refund(t);
         if (c != null) gp.delete(c);
         territories.remove(t.id);
+        mapDirty = true;
         save();
         if (refund > 0) plugin.economy().deposit(t.creator, plugin.teams().memberName(t.creator), refund, false);
         p.playSound(p.getLocation(), Sound.BLOCK_ANVIL_LAND, 0.4f, 1.6f);
@@ -725,6 +750,55 @@ public final class TerritoryService implements Listener {
 
     long refund(Territory t) {
         return t.paid * Math.max(0, Math.min(100, cfg.getInt("remboursement-pourcent", 50))) / 100;
+    }
+
+    // ───────────────────────────── Dynmap ─────────────────────────────
+
+    /** Toutes les 5 secondes : calque Dynmap à jour si quelque chose a changé (et toutes les 5 minutes de toute façon). */
+    private void tickMap() {
+        if (!cfg.getBoolean("dynmap", true)) return;
+        if (!map.ready()) {
+            if (ticks % 300 != 25 && ticks > 100) return; // nouvel essai toutes les 30 secondes
+            if (!map.connect(cfg.getString("dynmap-calque", "Territoires"), cfg.getBoolean("dynmap-cache-par-defaut", false))) return;
+            mapDirty = true;
+        }
+        if (!mapDirty && ticks % 3000 != 25) return;
+        mapDirty = false;
+        List<DynmapLayer.Area> list = new ArrayList<>();
+        for (Territory t : territories.values()) {
+            GpBridge.Info c = gp.byId(t.id);
+            Team team = teamOf(t);
+            if (c == null || team == null) continue;
+            int color;
+            try {
+                color = Integer.parseInt(team.color.replace("#", ""), 16);
+            } catch (NumberFormatException e) {
+                color = 0xE8C872;
+            }
+            boolean[] r = rules(c);
+            String visitors = r[2] ? "tout permis" : r[1] ? "portes et coffres" : r[0] ? "portes seulement" : "rien toucher";
+            String name = esc("[" + team.tag + "] " + team.name);
+            String html = "<div style=\"font:13px sans-serif;line-height:1.5\"><b style=\"color:" + esc(team.color) + "\">" + name + "</b><br>"
+                    + "Territoire d'équipe · " + team.members.size() + " membre" + (team.members.size() > 1 ? "s" : "") + "<br>"
+                    + "Taille : " + c.width() + " × " + c.length() + " (" + fmt(c.area()) + " blocs)<br>"
+                    + "Visiteurs : " + visitors + (r[3] ? " · explosions permises" : "") + "</div>";
+            list.add(new DynmapLayer.Area("t" + t.id, c.world().getName(), c.minX(), c.minZ(), c.maxX(), c.maxZ(),
+                    "[" + team.tag + "] " + team.name, html, color));
+        }
+        int shown = map.update(list);
+        if (ticks < 2000 || shown != lastShown) plugin.getLogger().info("Territoires : " + shown + " territoire(s) sur la Dynmap.");
+        lastShown = shown;
+    }
+
+    private int lastShown = -1;
+
+    private static String esc(String s) {
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
+    }
+
+    /** Une équipe a changé (couleur, membres...) : la carte aussi. */
+    void mapChanged() {
+        mapDirty = true;
     }
 
     // ───────────────────────────── Affichage ─────────────────────────────
@@ -775,6 +849,7 @@ public final class TerritoryService implements Listener {
             if (gp.ready()) gp.takeOver(tool(), cfg.getBoolean("pas-de-protection-coffre", true));
         }
         if (dirty && ticks % 50 == 0) save();
+        if (ticks % 50 == 25 && enabled()) tickMap();
         if (!enabled()) return;
         long now = System.currentTimeMillis();
         boolean borders = ticks % 4 == 0, slow = ticks % 10 == 0;
