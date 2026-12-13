@@ -53,16 +53,18 @@ jobs:
           echo "GriefPrevention : $GP $(cat gp-version.txt 2>/dev/null)"; curl -sL -o srv/plugins/GriefPrevention.jar "$GP"; ls -la srv/plugins/GriefPrevention.jar
           mkdir -p srv/plugins/GriefPreventionData && printf 'GriefPrevention:\n  Spam:\n    Enabled: false\n' > srv/plugins/GriefPreventionData/config.yml
           # Dynmap (calque des territoires)
-          curl -s "https://api.modrinth.com/v2/project/dynmap/version" > dm.json || true
+          curl -s https://api.github.com/repos/webbukkit/dynmap/releases > dm.json || true
           DM=$(python3 - <<'PY' 2>dm-version.txt
           import json, sys
-          vs = json.load(open('dm.json'))
-          ok = [v for v in vs if set(v['loaders']) & {'bukkit', 'spigot', 'paper'}]
-          best = [v for v in ok if '1.21.8' in v['game_versions']] or ok
-          v = best[0]
-          files = [f for f in v['files'] if any(k in f['filename'].lower() for k in ('spigot', 'bukkit', 'paper'))] or v['files']
-          print(v['version_number'], v['game_versions'][-5:], [f['filename'] for f in v['files']], file=sys.stderr)
-          print(files[0]['url'])
+          rs = json.load(open('dm.json'))
+          for r in rs:
+              jars = [a for a in r.get('assets', []) if 'spigot' in a['name'].lower() and a['name'].endswith('.jar')]
+              if jars:
+                  print(r['tag_name'], jars[0]['name'], file=sys.stderr)
+                  print(jars[0]['browser_download_url'])
+                  break
+          else:
+              print('aucune version', [r.get('tag_name') for r in rs][:5] if isinstance(rs, list) else rs, file=sys.stderr)
           PY
           ) || true
           echo "Dynmap : $DM $(cat dm-version.txt 2>/dev/null)"; if [ -n "$DM" ]; then curl -sL -o srv/plugins/dynmap.jar "$DM"; ls -la srv/plugins/dynmap.jar; fi
