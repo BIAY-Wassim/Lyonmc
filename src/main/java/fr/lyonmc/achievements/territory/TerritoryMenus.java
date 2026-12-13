@@ -241,7 +241,8 @@ final class TerritoryMenus {
         inv.setItem(39, Items.item(Material.NAME_TAG, Component.text("Un ami hors de l'équipe ?", Text.WHITE), List.of(
                 Items.line("Pour qu'un joueur précis puisse"),
                 Items.line("construire ici sans être dans l'équipe,"),
-                Items.line("tiens-toi dans le territoire et tape :"),
+                Items.line(c.ownerName() + " (propriétaire du terrain) se met"),
+                Items.line("dans le territoire et tape :"),
                 Items.EMPTY,
                 Component.text("/trust <pseudo>", Text.WHITE),
                 Items.dark("/untrust <pseudo> pour retirer")), false));
