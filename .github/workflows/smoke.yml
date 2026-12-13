@@ -53,7 +53,18 @@ jobs:
           echo "GriefPrevention : $GP $(cat gp-version.txt 2>/dev/null)"; curl -sL -o srv/plugins/GriefPrevention.jar "$GP"; ls -la srv/plugins/GriefPrevention.jar
           mkdir -p srv/plugins/GriefPreventionData && printf 'GriefPrevention:\n  Spam:\n    Enabled: false\n' > srv/plugins/GriefPreventionData/config.yml
           # Dynmap (calque des territoires)
-          DM=$(curl -s "https://api.modrinth.com/v2/project/dynmap/version" | python3 -c "import sys,json;v=[x for x in json.load(sys.stdin) if ('paper' in x['loaders'] or 'bukkit' in x['loaders'] or 'spigot' in x['loaders']) and '1.21.8' in x['game_versions']];print(v[0]['version_number'], file=sys.stderr);print(v[0]['files'][0]['url'])" 2>dm-version.txt || true)
+          curl -s "https://api.modrinth.com/v2/project/dynmap/version" > dm.json || true
+          DM=$(python3 - <<'PY' 2>dm-version.txt
+          import json, sys
+          vs = json.load(open('dm.json'))
+          ok = [v for v in vs if set(v['loaders']) & {'bukkit', 'spigot', 'paper'}]
+          best = [v for v in ok if '1.21.8' in v['game_versions']] or ok
+          v = best[0]
+          files = [f for f in v['files'] if any(k in f['filename'].lower() for k in ('spigot', 'bukkit', 'paper'))] or v['files']
+          print(v['version_number'], v['game_versions'][-5:], [f['filename'] for f in v['files']], file=sys.stderr)
+          print(files[0]['url'])
+          PY
+          ) || true
           echo "Dynmap : $DM $(cat dm-version.txt 2>/dev/null)"; if [ -n "$DM" ]; then curl -sL -o srv/plugins/dynmap.jar "$DM"; ls -la srv/plugins/dynmap.jar; fi
           for P in viaversion viabackwards; do
             V=$(curl -s "https://api.modrinth.com/v2/project/$P/version?loaders=%5B%22paper%22%5D" | python3 -c "import sys,json;print(json.load(sys.stdin)[0]['files'][0]['url'])")
@@ -530,6 +541,7 @@ jobs:
           mkdir -p /tmp/logs/data && cp srv/siteweb/data/*.json /tmp/logs/data/ 2>/dev/null || true
           cp srv/plugins/COMMUNAUTE/suggestions.yml /tmp/logs/data/ 2>/dev/null || true
           cp srv/plugins/dynmap/web/tiles/_markers_/marker_world.json /tmp/logs/data/ 2>/dev/null || true
+          cp dm-version.txt /tmp/logs/data/dm-version.yml 2>/dev/null || true
           cp target/LyonAchievements-*.jar hub/build/libs/HUB-*.jar communaute/build/libs/COMMUNAUTE-*.jar /tmp/logs/ 2>/dev/null || true
           git config user.name "ci"
           git config user.email "ci@users.noreply.github.com"
