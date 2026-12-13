@@ -1,0 +1,44 @@
+name: API GriefPrevention
+on:
+  push:
+    branches: [outils-gp]
+permissions:
+  contents: write
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Signatures
+        run: |
+          set +e
+          mkdir -p out gp
+          curl -s https://api.github.com/repos/GriefPrevention/GriefPrevention/releases > out/releases.json
+          python3 - <<'PY' > out/versions.txt
+          import json
+          try:
+              for r in json.load(open('out/releases.json'))[:8]:
+                  print(r.get('tag_name'), r.get('published_at'), r.get('prerelease'), [a['browser_download_url'] for a in r.get('assets', [])])
+          except Exception as e:
+              print('erreur', e, open('out/releases.json').read()[:500])
+          PY
+          URL=$(python3 -c "import json;rs=json.load(open('out/releases.json'));print([a['browser_download_url'] for r in rs if not r.get('prerelease') for a in r['assets'] if a['name'].endswith('.jar')][0])")
+          echo "URL=$URL" >> out/versions.txt
+          curl -sL -o gp/gp.jar "$URL"
+          ls -la gp >> out/versions.txt
+          unzip -l gp/gp.jar | awk '{print $4}' | grep "\.class" > out/classes.txt
+          unzip -p gp/gp.jar plugin.yml > out/plugin.yml
+          for C in GriefPrevention DataStore Claim ClaimPermission CreateClaimResult PlayerData ClaimsMode; do
+            echo "=== $C" >> out/javap.txt
+            javap -public -cp gp/gp.jar me.ryanhamshire.GriefPrevention.$C >> out/javap.txt 2>&1
+          done
+          for C in $(grep -i "events/" out/classes.txt | grep -v '\$' | sed 's/\.class$//; s#/#.#g'); do
+            echo "=== $C" >> out/javap.txt; javap -public -cp gp/gp.jar $C >> out/javap.txt 2>&1
+          done
+          rm -rf gp
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add out && git commit -qm "Signatures GriefPrevention" && git push -q origin HEAD:outils-gp
