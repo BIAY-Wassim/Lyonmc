@@ -412,14 +412,23 @@ jobs:
             await cmd('/setblock 306 100 306 minecraft:dirt', 800); await cmd('/setblock 307 100 306 minecraft:dirt', 800)
             bot.chat('/tp Testeur 300.5 101 300.5'); await sleep(2500)
             await cmd('/territoire', 2500); log('TERRITOIRE liste', bot.currentWindow ? JSON.stringify(bot.currentWindow.title) : 'aucune'); await close()
-            await cmd('/clear Testeur golden_shovel', 800); await cmd('/give Testeur golden_shovel', 1500)
-            const sh = bot.inventory.items().find(i => i.name === 'golden_shovel')
-            if (sh) await bot.equip(sh, 'hand'); await sleep(2500)
             const use = async (x, y, z) => {
               const b = bot.blockAt(new V(x, y, z)); if (!b) { log('TERRITOIRE bloc absent', x, y, z); return }
               await bot.lookAt(b.position.offset(0.5, 1, 0.5)).catch(() => {}); await bot.activateBlock(b).catch(er => log('TERRITOIRE ERR', er.message)); await sleep(2500)
             }
+            // Une pelle en or normale ne propose rien
+            let coin = 0; const grabCoin = m => { if (m.includes('1er coin')) coin++ }; bot.on('messagestr', grabCoin)
+            await cmd('/clear Testeur golden_shovel', 800); await cmd('/give Testeur golden_shovel', 1500)
+            let sh = bot.inventory.items().find(i => i.name === 'golden_shovel')
+            if (sh) await bot.equip(sh, 'hand'); await sleep(2500)
             await use(298, 100, 298)
+            log('TERRITOIRE pelle normale', coin === 0 ? 'rien (ok)' : 'sélection commencée (PROBLÈME)', bot.blockAt(new V(298, 100, 298)).name)
+            await cmd('/clear Testeur golden_shovel', 800); await cmd('/territoire pelle', 1500)
+            sh = bot.inventory.items().find(i => i.name === 'golden_shovel')
+            log('TERRITOIRE pelle de territoire', sh ? 'reçue' : 'absente')
+            if (sh) await bot.equip(sh, 'hand'); await sleep(2500)
+            await use(298, 100, 298)
+            log('TERRITOIRE pelle de territoire', coin > 0 ? 'sélection commencée (ok)' : 'rien (PROBLÈME)'); bot.removeListener('messagestr', grabCoin)
             bot.chat('/tp Testeur 317.5 101 312.5'); await sleep(2500)
             await use(319, 100, 314)
             const w = bot.currentWindow

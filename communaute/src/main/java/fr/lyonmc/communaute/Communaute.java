@@ -185,20 +185,30 @@ public final class Communaute extends JavaPlugin implements TabExecutor {
             cfg.set("config-version", 2);
             changed = true;
         }
-        // 1.4.2 : protéger sa base = territoire d'équipe payé avec la pelle en or (textes encore d'origine seulement)
-        if (version < 3) {
-            replaceIfUnchanged(cfg, defaults, "accueil.etapes.protection.texte", "clic droit avec la pelle en or sur deux coins opposés");
-            replaceIfUnchanged(cfg, defaults, "faq", "Avec la pelle en or : clic droit sur deux coins opposés de ta base.");
-            replaceIfUnchanged(cfg, defaults, "aide.sujets.protection.pages", "Tu gagnes des blocs de protection en jouant.");
+        // 1.4.2 / 1.4.3 : protéger sa base = territoire d'équipe payé, avec la pelle de territoire
+        // (textes encore d'origine, ou ceux de la 1.4.2, seulement)
+        if (version < 4) {
+            for (String old : new String[]{"clic droit avec la pelle en or sur deux coins opposés", "avec une équipe, pelle en or sur 2 coins"}) {
+                replaceIfUnchanged(cfg, defaults, "accueil.etapes.protection.texte", old);
+            }
+            for (String old : new String[]{"Avec la pelle en or : clic droit sur deux coins opposés de ta base.",
+                    "Avec la pelle en or : clic droit sur un coin de ta base, puis sur le coin opposé."}) {
+                replaceIfUnchanged(cfg, defaults, "faq", old);
+            }
+            for (String old : new String[]{"Tu gagnes des blocs de protection en jouant.", "Pelle en or : clic droit sur un coin, puis vise le coin opposé."}) {
+                replaceIfUnchanged(cfg, defaults, "aide.sujets.protection.pages", old);
+            }
             List<String> pages = cfg.getStringList("accueil.livre.pages");
             List<String> def = defaults.getStringList("accueil.livre.pages");
             for (int i = 0; i < pages.size(); i++) {
-                if (pages.get(i).contains("Avec la pelle en or : clic droit sur deux coins opposés de ta base.")) {
+                String pg = pages.get(i);
+                if (pg.contains("Avec la pelle en or : clic droit sur deux coins opposés de ta base.")
+                        || pg.contains("Pelle en or : clic droit sur un coin, puis sur le coin opposé. La zone et son prix s'affichent")) {
                     for (String d : def) if (d.startsWith("<bold>Protéger ta base</bold>")) pages.set(i, d);
                 }
             }
             cfg.set("accueil.livre.pages", pages);
-            cfg.set("config-version", 3);
+            cfg.set("config-version", 4);
             changed = true;
         }
         if (changed) saveConfig();

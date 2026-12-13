@@ -40,7 +40,8 @@ import java.util.*;
 import java.util.logging.Level;
 
 /**
- * Territoires d'équipe. La pelle en or (clic droit sur deux coins) montre le terrain choisi en particules, sa taille
+ * Territoires d'équipe. La pelle de territoire (une pelle en or spéciale, donnée par /territoire : une pelle en or
+ * normale reste un outil normal) montre le terrain choisi en particules (clic droit sur deux coins), sa taille
  * et son prix, puis une fenêtre de confirmation. Il faut une équipe ; le prix dépend de la surface. Toute l'équipe
  * peut construire sur le territoire, et les règles pour les autres joueurs se changent dans /territoire.
  * La protection elle-même est faite par GriefPrevention.
@@ -107,6 +108,7 @@ public final class TerritoryService implements Listener {
     private final Set<UUID> hinted = new HashSet<>();
     final TerritoryMenus menus;
     private final DynmapLayer map;
+    private final org.bukkit.NamespacedKey shovelKey;
     private boolean syncQueued, dirty, mapDirty = true;
     private BukkitTask task;
     private int ticks;
@@ -118,6 +120,29 @@ public final class TerritoryService implements Listener {
         this.dataFile = new File(plugin.getDataFolder(), "territoires-donnees.yml");
         this.menus = new TerritoryMenus(plugin, this);
         this.map = new DynmapLayer(plugin.getLogger());
+        this.shovelKey = new org.bukkit.NamespacedKey(plugin, "pelle-territoire");
+    }
+
+    /** La pelle de territoire : une pelle en or marquée. Une pelle en or normale ne fait rien de spécial. */
+    public ItemStack shovelItem() {
+        ItemStack shovel = fr.lyonmc.achievements.core.Items.item(Material.GOLDEN_SHOVEL, plugin.text().parse("<#ffc83d>Pelle de territoire"),
+                List.of(fr.lyonmc.achievements.core.Items.line("Clic droit sur 2 coins opposés"),
+                        fr.lyonmc.achievements.core.Items.line("pour protéger un terrain d'équipe"),
+                        fr.lyonmc.achievements.core.Items.dark("/territoire")), true);
+        var meta = shovel.getItemMeta();
+        meta.getPersistentDataContainer().set(shovelKey, org.bukkit.persistence.PersistentDataType.BYTE, (byte) 1);
+        shovel.setItemMeta(meta);
+        return shovel;
+    }
+
+    public boolean isShovel(ItemStack it) {
+        return it != null && it.getType() == Material.GOLDEN_SHOVEL && it.hasItemMeta()
+                && it.getItemMeta().getPersistentDataContainer().has(shovelKey, org.bukkit.persistence.PersistentDataType.BYTE);
+    }
+
+    private boolean hasShovel(Player p) {
+        for (ItemStack it : p.getInventory().getContents()) if (isShovel(it)) return true;
+        return false;
     }
 
     // ───────────────────────────── Démarrage ─────────────────────────────
@@ -385,7 +410,7 @@ public final class TerritoryService implements Listener {
         return plugin.economy().format(n);
     }
 
-    // ───────────────────────────── Pelle en or ─────────────────────────────
+    // ───────────────────────────── Pelle de territoire ─────────────────────────────
 
     /** Raison pour laquelle on ne peut pas protéger dans ce monde (null = possible). */
     String worldProblem(World w) {
@@ -401,7 +426,7 @@ public final class TerritoryService implements Listener {
     public void onInteract(PlayerInteractEvent e) {
         if (e.getHand() != EquipmentSlot.HAND) return;
         ItemStack it = e.getItem();
-        if (it == null || it.getType() != Material.GOLDEN_SHOVEL || !enabled()) return;
+        if (!isShovel(it) || !enabled()) return;
         Player p = e.getPlayer();
         if (plugin.spawnHub() != null && plugin.spawnHub().inHubWorld(p.getWorld())) return;
         Action a = e.getAction();
@@ -484,9 +509,9 @@ public final class TerritoryService implements Listener {
         selections.put(p.getUniqueId(), new Selection(c.world(), c.minX(), c.minY(), c.minZ(), t.id));
         views.put(p.getUniqueId(), new View(t.id, System.currentTimeMillis() + 120_000L));
         p.closeInventory();
-        if (p.getInventory().getItemInMainHand().getType() != Material.GOLDEN_SHOVEL) giveShovel(p, true);
+        if (!isShovel(p.getInventory().getItemInMainHand()) && !hasShovel(p)) giveShovel(p, true);
         startSelection(p, selections.get(p.getUniqueId()));
-        plugin.msg(p, "<gray>Pelle en or en main, vise un bloc <white>en dehors</white> du territoire et fais clic droit : il s'agrandira jusque-là. "
+        plugin.msg(p, "<gray>Pelle de territoire en main, vise un bloc <white>en dehors</white> du territoire et fais clic droit : il s'agrandira jusque-là. "
                 + "Le prix des blocs en plus s'affiche en direct. Clic gauche pour annuler.");
     }
 
@@ -856,7 +881,7 @@ public final class TerritoryService implements Listener {
         for (Player p : Bukkit.getOnlinePlayers()) {
             UUID u = p.getUniqueId();
             Selection s = selections.get(u);
-            boolean shovel = p.getInventory().getItemInMainHand().getType() == Material.GOLDEN_SHOVEL;
+            boolean shovel = isShovel(p.getInventory().getItemInMainHand());
             if (s != null) {
                 if (!p.getWorld().equals(s.world)) {
                     selections.remove(u);
@@ -890,7 +915,7 @@ public final class TerritoryService implements Listener {
                 if (borders) Borders.corner(p, s.world, s.ax, s.az, SELECTION);
                 if (ticks % 10 == 0) p.sendActionBar(plugin.text().parse(shovel
                         ? "<#ffc83d>Vise le coin opposé</#ffc83d> <gray>(jusqu'à 120 blocs) · clic gauche : annuler"
-                        : "<gray>Reprends la <#ffc83d>pelle en or</#ffc83d> pour choisir le coin opposé"));
+                        : "<gray>Reprends la <#ffc83d>pelle de territoire</#ffc83d> pour choisir le coin opposé"));
                 return;
             }
             tx = target.getX();
@@ -965,7 +990,7 @@ public final class TerritoryService implements Listener {
     public void onHeld(PlayerItemHeldEvent e) {
         Player p = e.getPlayer();
         ItemStack it = p.getInventory().getItem(e.getNewSlot());
-        if (it == null || it.getType() != Material.GOLDEN_SHOVEL || !enabled() || !hinted.add(p.getUniqueId())) return;
+        if (!isShovel(it) || !enabled() || !hinted.add(p.getUniqueId())) return;
         if (plugin.spawnHub() != null && plugin.spawnHub().inHubWorld(p.getWorld())) {
             hinted.remove(p.getUniqueId());
             return;
@@ -976,11 +1001,13 @@ public final class TerritoryService implements Listener {
     /** Les étapes, en chat. */
     void help(Player p) {
         Team team = team(p.getUniqueId());
-        p.sendMessage(plugin.text().parse("<#ffc83d><bold>Protéger un terrain</bold></#ffc83d> <gray>avec la pelle en or :"));
+        p.sendMessage(plugin.text().parse("<#ffc83d><bold>Protéger un terrain</bold></#ffc83d> <gray>avec la pelle de territoire :"));
         p.sendMessage(plugin.text().parse(" <#ffc83d>1.</#ffc83d> <gray>Il faut une équipe" + (team == null
                 ? " <dark_gray>(</dark_gray><click:run_command:'/equipe'><accent><u>/equipe</u></accent></click><dark_gray>)</dark_gray>"
                 : " <dark_gray>(</dark_gray><white>" + team.name + "</white> <#5ce65c>✔</#5ce65c><dark_gray>)</dark_gray>")));
-        p.sendMessage(plugin.text().parse(" <#ffc83d>2.</#ffc83d> <gray>Clic droit sur un coin de ton terrain, puis vise le coin opposé"));
+        p.sendMessage(plugin.text().parse(" <#ffc83d>2.</#ffc83d> <gray>Prends la <#ffc83d>pelle de territoire</#ffc83d> "
+                + "<dark_gray>(</dark_gray><click:run_command:'/territoire pelle'><accent><u>/territoire pelle</u></accent></click><dark_gray>)</dark_gray>"
+                + " <gray>: clic droit sur un coin, puis vise le coin opposé"));
         p.sendMessage(plugin.text().parse(" <#ffc83d>3.</#ffc83d> <gray>La zone s'affiche en <#ffc83d>particules</#ffc83d> avec son <white>prix</white> (selon la surface)"));
         p.sendMessage(plugin.text().parse(" <#ffc83d>4.</#ffc83d> <gray>Clic droit pour valider, puis <white>Payer</white> dans la fenêtre"));
         p.sendMessage(plugin.text().parse(" <dark_gray>Toute ton équipe pourra y construire. Règles, agrandir, supprimer : </dark_gray>"
@@ -989,9 +1016,8 @@ public final class TerritoryService implements Listener {
 
     boolean giveShovel(Player p, boolean quiet) {
         Long last = shovelGiven.get(p.getUniqueId());
-        boolean has = p.getInventory().contains(Material.GOLDEN_SHOVEL);
-        if (has) {
-            if (!quiet) plugin.msg(p, "<gray>Tu as déjà une pelle en or dans ton inventaire.");
+        if (hasShovel(p)) {
+            if (!quiet) plugin.msg(p, "<gray>Tu as déjà la <#ffc83d>pelle de territoire</#ffc83d> dans ton inventaire : prends-la en main.");
             return false;
         }
         if (last != null && System.currentTimeMillis() - last < 60_000L) {
@@ -999,12 +1025,10 @@ public final class TerritoryService implements Listener {
             return false;
         }
         shovelGiven.put(p.getUniqueId(), System.currentTimeMillis());
-        ItemStack shovel = fr.lyonmc.achievements.core.Items.item(Material.GOLDEN_SHOVEL, plugin.text().parse("<#ffc83d>Pelle de territoire"),
-                List.of(fr.lyonmc.achievements.core.Items.line("Clic droit sur 2 coins opposés"),
-                        fr.lyonmc.achievements.core.Items.line("pour protéger un terrain d'équipe"),
-                        fr.lyonmc.achievements.core.Items.dark("/territoire")), false);
+        ItemStack shovel = shovelItem();
         for (ItemStack rest : p.getInventory().addItem(shovel).values()) p.getWorld().dropItemNaturally(p.getLocation(), rest);
-        plugin.msg(p, "<gray>Voici une <#ffc83d>pelle en or</#ffc83d> : prends-la en main et fais clic droit sur un coin de ton terrain.");
+        plugin.msg(p, "<gray>Voici la <#ffc83d>pelle de territoire</#ffc83d> : prends-la en main et fais clic droit sur un coin de ton terrain. "
+                + "<dark_gray>(Une pelle en or normale reste un outil normal.)");
         return true;
     }
 
@@ -1125,7 +1149,7 @@ public final class TerritoryService implements Listener {
             default -> {
                 if (BLOCKED_GP.contains(label)) {
                     e.setCancelled(true);
-                    plugin.msg(p, "<gray>Les terrains se protègent maintenant avec des pièces : pelle en or, ou "
+                    plugin.msg(p, "<gray>Les terrains se protègent maintenant avec des pièces et la pelle de territoire : "
                             + "<click:run_command:'/territoire'><accent><u>/territoire</u></accent></click>.");
                 }
             }

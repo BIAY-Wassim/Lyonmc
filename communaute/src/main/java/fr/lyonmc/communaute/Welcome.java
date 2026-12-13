@@ -171,7 +171,9 @@ public final class Welcome implements Listener {
         if (id.equals("survie") && !d.kitGiven) {
             d.kitGiven = true;
             giveBook(p);
-            if (griefPrevention() != null) p.getInventory().addItem(new ItemStack(Material.GOLDEN_SHOVEL));
+            var territories = plugin.lyon().territories();
+            if (territories != null && territories.enabled()) p.getInventory().addItem(territories.shovelItem());
+            else if (griefPrevention() != null) p.getInventory().addItem(new ItemStack(Material.GOLDEN_SHOVEL));
         }
         p.sendMessage(plugin.lyon().prefixed("<green>✔</green> <white>" + text(id) + "</white> <dark_gray>·</dark_gray> ").append(plugin.describe(path)));
         p.playSound(p.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.7f, 1.3f);

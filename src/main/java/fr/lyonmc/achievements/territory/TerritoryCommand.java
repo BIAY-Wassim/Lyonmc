@@ -53,7 +53,7 @@ public final class TerritoryCommand implements TabExecutor {
             case "voir", "limites" -> {
                 GpBridge.Info here = service.gp.at(p.getLocation());
                 if (here == null) {
-                    plugin.msg(p, "<gray>Tu n'es sur aucun terrain protégé. Pelle en or en main, tu vois les terrains autour de toi.");
+                    plugin.msg(p, "<gray>Tu n'es sur aucun terrain protégé. Pelle de territoire en main, tu vois les terrains autour de toi.");
                 } else {
                     service.showBorders(p, here.id(), 30);
                     plugin.msg(p, "<gray>Ici, c'est " + service.label(here, p) + " <gray>: le contour s'affiche pendant 30 secondes.");
