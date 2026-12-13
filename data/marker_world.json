@@ -1,0 +1,16 @@
+{"sets": {"lyonmc.territoires": {"hide": false,"circles": {}
+,"areas": {"t0": {"fillcolor": "#E8C872","ytop": -62.00,"color": "#E8C872","markup": false,"x": [298.00,326.00]
+,"weight": 2,"z": [298.00,315.00]
+,"ybottom": -62.00,"label": "[TST] Testeurs","opacity": 0.90,"fillopacity": 0.22,"desc": "<div style=\"font:13px sans-serif;line-height:1.5\"><b style=\"color:#e8c872\">[TST] Testeurs<\/b><br \/>Territoire d&#39;\u00E9quipe \u00B7 1 membre<br \/>Taille : 28 \u00D7 17 (476 blocs)<br \/>Visiteurs : tout permis<\/div>"}
+}
+,"label": "Territoires","markers": {}
+,"lines": {}
+,"layerprio": 12}
+,"markers": {"hide": false,"circles": {}
+,"areas": {}
+,"label": "Markers","markers": {"_spawn_world": {"markup": false,"x": -2.00,"icon": "world","y": -60.00,"dim": "16x16","z": 1.00,"label": "Spawn"}
+}
+,"lines": {}
+,"layerprio": 0}
+}
+,"timestamp": 1797186855194}
