@@ -1,0 +1,13 @@
+16.18.8 2026-11-01T02:32:16Z False []
+16.18.7 2026-03-05T16:38:44Z False []
+16.18.6 2026-02-02T05:04:51Z False []
+16.18.5 2025-10-06T04:44:33Z False []
+16.18.4 2024-06-28T21:47:52Z False []
+16.18.3 2024-04-29T16:25:58Z False []
+16.18.3-beta1 2024-03-08T01:02:03Z True []
+16.18.2 2024-02-17T20:38:31Z False []
+URL=https://github.com/GriefPrevention/GriefPrevention/releases/download/16.18/GriefPrevention.jar
+total 352
+drwxr-xr-x 2 runner runner   4096 Dec 13 14:55 .
+drwxr-xr-x 6 runner runner   4096 Dec 13 14:55 ..
+-rw-r--r-- 1 runner runner 349801 Dec 13 14:55 gp.jar
