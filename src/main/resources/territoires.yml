@@ -1,0 +1,45 @@
+# ───────────────────────── Territoires d'équipe ─────────────────────────
+# La pelle en or protège un terrain pour toute une équipe : clic droit sur deux coins opposés, le prix s'affiche,
+# puis on confirme. GriefPrevention doit être installé : c'est lui qui empêche de casser, voler ou faire exploser.
+# Les anciennes protections GriefPrevention restent comme elles sont.
+actif: true
+
+# Prix par bloc de surface (largeur × longueur, toute la hauteur est protégée). Plus l'équipe a déjà de terrain,
+# plus le bloc coûte cher : « jusqua » est la surface totale de l'équipe (0 = au-delà).
+prix:
+  - { jusqua: 1000, par-bloc: 1 }
+  - { jusqua: 5000, par-bloc: 2 }
+  - { jusqua: 20000, par-bloc: 3 }
+  - { jusqua: 0, par-bloc: 5 }
+
+# Taille minimale d'un côté, surface maximale d'un territoire, et de tous les territoires d'une équipe
+largeur-min: 5
+surface-max: 10000
+surface-max-equipe: 40000
+territoires-max-equipe: 6
+
+# Pourcentage du prix payé rendu quand on supprime un territoire
+remboursement-pourcent: 50
+
+# Qui peut changer les règles, agrandir et supprimer : « chef » (le chef d'équipe et celui qui a payé le territoire)
+# ou « equipe » (tous les membres)
+gestion: chef
+
+# Règles de départ d'un nouveau territoire, pour les joueurs qui ne sont pas dans l'équipe
+regles-depart:
+  portes: false
+  coffres: false
+  construire: false
+  explosions: false
+
+# Mondes où on ne peut pas protéger de terrain (en plus du hub, de la mine et des mondes où GriefPrevention ne protège pas)
+mondes-interdits: []
+
+# Message en bas de l'écran quand on entre sur un territoire ou qu'on en sort
+messages-entree: true
+
+# La pelle en or sert aux territoires. L'outil de GriefPrevention devient cet objet (introuvable en survie) :
+# un admin peut le prendre (/give @s structure_void) pour les zones admin (/adminclaims).
+outil-admin: STRUCTURE_VOID
+# Couper les petites protections gratuites que GriefPrevention fait autour du premier coffre d'un nouveau joueur
+pas-de-protection-coffre: true

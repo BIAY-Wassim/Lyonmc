@@ -46,6 +46,12 @@ jobs:
           fi
           ok || { echo "::error::Impossible de télécharger le serveur de test"; exit 1; }
           ls -la srv/paper.jar
+          # GriefPrevention (les territoires d'équipe s'appuient dessus), sans son anti-spam (les bots testent celui de COMMUNAUTE)
+          GP=$(curl -s "https://api.modrinth.com/v2/project/griefprevention/version" | python3 -c "import sys,json;v=[x for x in json.load(sys.stdin) if 'paper' in x['loaders'] or 'bukkit' in x['loaders']];print(v[0]['files'][0]['url'], v[0]['version_number'], file=sys.stderr);print(v[0]['files'][0]['url'])" 2>gp-version.txt || true)
+          if [ -z "$GP" ]; then GP=$(curl -s "https://hangar.papermc.io/api/v1/projects/GriefPrevention/versions?limit=1&platform=PAPER" | python3 -c "import sys,json;v=json.load(sys.stdin)['result'][0];print('https://hangar.papermc.io/api/v1/projects/GriefPrevention/versions/'+v['name']+'/PAPER/download')" || true); fi
+          if [ -z "$GP" ]; then GP=https://github.com/GriefPrevention/GriefPrevention/releases/download/16.18/GriefPrevention.jar; fi
+          echo "GriefPrevention : $GP $(cat gp-version.txt 2>/dev/null)"; curl -sL -o srv/plugins/GriefPrevention.jar "$GP"; ls -la srv/plugins/GriefPrevention.jar
+          mkdir -p srv/plugins/GriefPreventionData && printf 'GriefPrevention:\n  Spam:\n    Enabled: false\n' > srv/plugins/GriefPreventionData/config.yml
           for P in viaversion viabackwards; do
             V=$(curl -s "https://api.modrinth.com/v2/project/$P/version?loaders=%5B%22paper%22%5D" | python3 -c "import sys,json;print(json.load(sys.stdin)[0]['files'][0]['url'])")
             curl -sL -o srv/plugins/$P.jar "$V"
@@ -222,6 +228,7 @@ jobs:
             await cmd('/hdv vendre 100 2'); await cmd('/hdv'); await close()
             await cmd('/equipe creer Testeurs TST'); await cmd('/equipe inviter Acheteur', 15000)
             await cmd('/tpaccept', 6000)
+            try { await territoire() } catch (er) { log('TERRITOIRE EXC', er.message) }
             await cmd('/lmc holo creer podium'); await cmd('/lmc holo creer saison classement-saison')
             for (const t of ['serveur', 'bienvenue', 'fortune', 'missions', 'grades']) await cmd('/lmc holo creer ' + t, 1500)
             await cmd('/lmc holo liste'); await cmd('/hub', 5000); await cmd('/lobby', 5000)
@@ -380,6 +387,62 @@ jobs:
             await cmd('je suis légende ?')
             log('done')
           }
+          // Territoires d'équipe : pelle en or, 2 coins, fenêtre de prix, paiement, puis règles (avec le bot Visiteur)
+          async function territoire() {
+            const V = require('vec3')
+            await cmd('/execute in minecraft:overworld run tp Testeur 300.5 101 300.5', 3000)
+            await cmd('/fill 290 100 290 330 100 330 minecraft:stone', 2000)
+            await cmd('/fill 290 101 290 330 110 330 minecraft:air', 2000)
+            await cmd('/setblock 306 100 306 minecraft:dirt', 800); await cmd('/setblock 307 100 306 minecraft:dirt', 800)
+            bot.chat('/tp Testeur 300.5 101 300.5'); await sleep(2500)
+            await cmd('/territoire', 2500); log('TERRITOIRE liste', bot.currentWindow ? JSON.stringify(bot.currentWindow.title) : 'aucune'); await close()
+            await cmd('/clear Testeur golden_shovel', 800); await cmd('/give Testeur golden_shovel', 1500)
+            const sh = bot.inventory.items().find(i => i.name === 'golden_shovel')
+            if (sh) await bot.equip(sh, 'hand'); await sleep(2500)
+            const use = async (x, y, z) => {
+              const b = bot.blockAt(new V(x, y, z)); if (!b) { log('TERRITOIRE bloc absent', x, y, z); return }
+              await bot.lookAt(b.position.offset(0.5, 1, 0.5)).catch(() => {}); await bot.activateBlock(b).catch(er => log('TERRITOIRE ERR', er.message)); await sleep(2500)
+            }
+            await use(298, 100, 298)
+            bot.chat('/tp Testeur 317.5 101 312.5'); await sleep(2500)
+            await use(319, 100, 314)
+            const w = bot.currentWindow
+            log('TERRITOIRE fenetre', w ? JSON.stringify(w.title) : 'aucune')
+            if (w && w.slots[13]) log('TERRITOIRE info', JSON.stringify(w.slots[13].customLore || w.slots[13].nbt || '').replace(/"(color|italic|bold)":[^,}]+,?/g, '').slice(0, 900))
+            await click(29, 3000)
+            await cmd('/money', 1500)
+            await cmd('/territoire', 2500); log('TERRITOIRE gestion', bot.currentWindow ? JSON.stringify(bot.currentWindow.title) : 'aucune'); await close()
+            await cmd('/say territoire-pret', 500); bot.chat('/execute in minecraft:overworld run tp Visiteur 306.5 101 304.5'); await sleep(16000)
+            await cmd('/territoire', 2500); await click(23, 2000); await close()
+            await cmd('/say territoire-regle', 500); await sleep(14000)
+            // Agrandir : jusqu'au bloc 325 100 314
+            await cmd('/territoire agrandir', 2500)
+            bot.chat('/tp Testeur 323.5 101 312.5'); await sleep(2500)
+            await use(325, 100, 314)
+            log('TERRITOIRE agrandir', bot.currentWindow ? JSON.stringify(bot.currentWindow.title) : 'aucune')
+            await click(29, 3000)
+            await cmd('/territoire liste', 2500); await close()
+            const sh2 = bot.inventory.items().find(i => i.name === 'golden_shovel'); if (sh2) await bot.toss(sh2.type, null, sh2.count).catch(() => {})
+          }
+          async function visiteur() {
+            const V = require('vec3')
+            let step = 0
+            bot.on('messagestr', m => { if (m.includes('territoire-pret')) step = Math.max(step, 1); if (m.includes('territoire-regle')) step = 2 })
+            for (let i = 0; i < 1000 && step < 1; i++) await sleep(1000)
+            await sleep(5000)
+            const dig = async (tag, x, y, z) => {
+              const b = bot.blockAt(new V(x, y, z))
+              log(tag, 'position', bot.entity.position.floored().toString(), 'avant', b ? b.name : 'non chargé')
+              if (b) { await bot.lookAt(b.position.offset(0.5, 0.5, 0.5)).catch(() => {}); await bot.dig(b, true).catch(er => log(tag + ' ERR', er.message)) }
+              await sleep(2500)
+              const a = bot.blockAt(new V(x, y, z)); log(tag, 'après', a ? a.name : 'non chargé')
+            }
+            await dig('CASSE INTERDIT', 306, 100, 306)
+            for (let i = 0; i < 120 && step < 2; i++) await sleep(1000)
+            await sleep(3000)
+            await dig('CASSE AUTORISE', 307, 100, 306)
+            log('done')
+          }
           async function acheteur() {
             await cmd('/parrain Testeur', 3000)
             await cmd('bonjour tout le monde', 2000)
@@ -407,7 +470,7 @@ jobs:
           bot.once('spawn', async () => {
             log('spawned', version)
             await sleep(25000)
-            try { if (role === 'Testeur') await testeur(); else await acheteur() } catch (e) { log('EXC', e.message) }
+            try { if (role === 'Testeur') await testeur(); else if (role === 'Visiteur') await visiteur(); else await acheteur() } catch (e) { log('EXC', e.message) }
             await sleep(2000); bot.quit()
           })
           JS
@@ -420,6 +483,7 @@ jobs:
             sleep 3
             (cd ../bot && timeout 1250 node bot.js Testeur > ../bot.log 2>&1 &)
             (cd ../bot && timeout 1100 node bot.js Acheteur > ../bot2.log 2>&1 &)
+            (cd ../bot && timeout 1100 node bot.js Visiteur > ../bot3.log 2>&1 &)
             sleep 12
             for c in "communaute vote Acheteur site-test" "communaute vote Acheteur site-test" "gamerule doMobSpawning false" "kill @e[type=minecraft:slime]" "gamerule keepInventory true" "op Testeur" "op Acheteur" "give Testeur diamond 5" "eco give Testeur 50000" "eco give Acheteur 3000" "advancement grant Testeur only minecraft:story/mine_stone" "advancement grant Testeur only minecraft:adventure/kill_a_mob" "lmc donner Acheteur concours" "lmc donner Testeur inconnu"; do echo "$c"; sleep 1; done
             sleep 20; echo "deop Acheteur"; sleep 2; echo "say test-filtre"; sleep 14
@@ -439,6 +503,7 @@ jobs:
         run: |
           echo "=== CONSOLE ==="; tail -60 srv/console.log || true; ls -la srv srv/logs || true
           echo "=== BOT ==="; cat bot.log bot2.log | head -300
+          echo "=== Territoires ==="; grep -nE "TERRITOIRE|CASSE|erritoire|GriefPrevention|permission|Visiteur" bot.log bot3.log srv/logs/latest.log | head -80 || true
           cd srv
           echo "=== LyonAchievements ==="; grep -n "LyonAchievements" logs/latest.log | head -60
           echo "=== Nouveautés ==="; grep -nE "vote|Vérification|installé|HUB FAIT|PARKOUR DEPART|Métier|Mineur|Parkour|parkour|Signalement|MP\]|ami|Lot|lot|Astuce|Centre|Règlement" ../bot.log ../bot2.log logs/latest.log | head -80 || true
@@ -456,7 +521,7 @@ jobs:
       - name: Publier les journaux (branche ci-logs)
         if: always()
         run: |
-          mkdir -p /tmp/logs && cp bot.log bot2.log /tmp/logs/ 2>/dev/null || true
+          mkdir -p /tmp/logs && cp bot.log bot2.log bot3.log /tmp/logs/ 2>/dev/null || true
           cp srv/logs/latest.log /tmp/logs/server.log 2>/dev/null || true
           mkdir -p /tmp/logs/data && cp srv/siteweb/data/*.json /tmp/logs/data/ 2>/dev/null || true
           cp srv/plugins/COMMUNAUTE/suggestions.yml /tmp/logs/data/ 2>/dev/null || true
@@ -468,7 +533,7 @@ jobs:
           cp /tmp/logs/*.log . 
           mkdir -p data && cp /tmp/logs/data/*.json /tmp/logs/data/*.yml data/ 2>/dev/null || true
           cp /tmp/logs/LyonAchievements-*.jar /tmp/logs/HUB-*.jar /tmp/logs/COMMUNAUTE-*.jar . 2>/dev/null || true
-          git add bot.log bot2.log server.log data || true
+          git add bot.log bot2.log bot3.log server.log data || true
           for f in LyonAchievements-*.jar HUB-*.jar COMMUNAUTE-*.jar; do if [ -f "$f" ]; then git add "$f"; fi; done
           git commit -qm "logs ${{ github.run_id }}"
           git push -qf origin HEAD:ci-logs

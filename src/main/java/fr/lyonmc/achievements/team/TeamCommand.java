@@ -167,8 +167,9 @@ public final class TeamCommand implements TabExecutor, Listener {
         if (t == null) {
             inv.setItem(4, Items.item(Material.WHITE_BANNER, Component.text("Équipes", Text.WHITE).decorate(TextDecoration.BOLD), List.of(
                     Items.line("Jouez à plusieurs : chat d'équipe,"),
-                    Items.line("home commun, tag devant le pseudo"),
-                    Items.line("et classement des équipes."),
+                    Items.line("home commun, tag devant le pseudo,"),
+                    Items.line("classement des équipes et territoires"),
+                    Items.line("protégés (pelle en or)."),
                     Items.EMPTY,
                     Items.kv("Créer une équipe", plugin.economy().format(teams().createCost())),
                     Items.dark("/equipe creer <nom> <tag>")), false));
@@ -229,6 +230,13 @@ public final class TeamCommand implements TabExecutor, Listener {
                 teams().toggleChat(pl);
                 openMenu(pl);
             });
+            if (plugin.territories() != null && plugin.territories().enabled()) {
+                inv.setItem(47, Items.item(Material.GOLDEN_SHOVEL, Component.text("Territoires", Text.WHITE), List.of(
+                        Items.line("Protéger un terrain pour l'équipe"),
+                        Items.line("avec la pelle en or, et ses règles."),
+                        Items.EMPTY, Items.action("Clic : ouvrir", accent)), false));
+                holder.action(47, pl -> pl.performCommand("territoire liste"));
+            }
             if (t.isOwner(player.getUniqueId())) {
                 inv.setItem(50, Items.item(t.pvp ? Material.IRON_SWORD : Material.SHIELD,
                         Component.text("Combat entre membres : " + (t.pvp ? "activé" : "désactivé"), Text.WHITE), List.of(), false));

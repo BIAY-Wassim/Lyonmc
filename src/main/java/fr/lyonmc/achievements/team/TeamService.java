@@ -92,6 +92,8 @@ public final class TeamService {
         } catch (IOException e) {
             plugin.getLogger().log(Level.SEVERE, "Impossible d'enregistrer equipes.yml", e);
         }
+        // Territoires : accès des nouveaux membres, retrait des anciens, passage au chef
+        if (plugin.territories() != null) plugin.territories().teamsChanged();
     }
 
     // ───────────────────────────── Accès ─────────────────────────────

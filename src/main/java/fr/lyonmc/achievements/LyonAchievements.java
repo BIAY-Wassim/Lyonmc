@@ -92,6 +92,7 @@ public final class LyonAchievements extends JavaPlugin {
     private SeasonMenu seasonMenu;
     private TeamService teams;
     private TeamCommand teamCommand;
+    private fr.lyonmc.achievements.territory.TerritoryService territories;
     private Teleporter teleporter;
     private TeleportCommands teleportCommands;
     private AuctionService auctions;
@@ -179,6 +180,8 @@ public final class LyonAchievements extends JavaPlugin {
         } catch (Exception e) {
             getLogger().log(Level.WARNING, "Monde ressources indisponible", e);
         }
+        territories = new fr.lyonmc.achievements.territory.TerritoryService(this);
+        territories.start();
 
         boards = new BoardManager(this, registry, stats, text);
         chat = new ChatListener(this, registry, stats, text);
@@ -191,7 +194,7 @@ public final class LyonAchievements extends JavaPlugin {
         listen(placed, new AdvancementListener(this, registry, stats, boards, text), chat, new MenuListener(this), heads, motd,
                 missionListener, custom, teamCommand, teleporter, teleportCommands, spawnHub, resourceBonus, boss, web,
                 new fr.lyonmc.achievements.jobs.JobListener(this), dragonEgg, new fr.lyonmc.achievements.listener.VanillaFixes(this),
-                noel.calendar(), noel.treasure(), noel.welcome());
+                noel.calendar(), noel.treasure(), noel.welcome(), territories);
 
         SuccesCommand succes = new SuccesCommand(this, registry, stats, boards, achievementsMenu, text);
         command(succes, "succes", "classement", "carte");
@@ -205,6 +208,7 @@ public final class LyonAchievements extends JavaPlugin {
         command(new BossCommand(this), "boss");
         command(new fr.lyonmc.achievements.jobs.JobCommand(this), "metiers");
         command(new fr.lyonmc.achievements.noel.NoelCommand(this), "calendrier", "tresor");
+        command(new fr.lyonmc.achievements.territory.TerritoryCommand(this, territories), "territoire");
 
         // Joueurs déjà connectés (cas d'un /reload)
         for (Player p : Bukkit.getOnlinePlayers()) {
@@ -235,6 +239,7 @@ public final class LyonAchievements extends JavaPlugin {
         if (stats != null) stats.saveSync();
         if (profiles != null) profiles.saveSync();
         if (teams != null) teams.save();
+        if (territories != null) territories.stop();
         if (auctions != null) auctions.save();
         if (noel != null) noel.saveSync();
     }
@@ -364,6 +369,7 @@ public final class LyonAchievements extends JavaPlugin {
         jobs.load();
         holograms.load();
         noel.reload();
+        if (territories != null) territories.reload();
         web.invalidateContent();
         for (Player p : Bukkit.getOnlinePlayers()) stats.refreshOnline(p);
         stats.recomputeAll();
@@ -404,6 +410,7 @@ public final class LyonAchievements extends JavaPlugin {
     public SeasonMenu seasonMenu() { return seasonMenu; }
     public TeamService teams() { return teams; }
     public TeamCommand teamCommand() { return teamCommand; }
+    public fr.lyonmc.achievements.territory.TerritoryService territories() { return territories; }
     public Teleporter teleporter() { return teleporter; }
     public TeleportCommands teleportCommands() { return teleportCommands; }
     public AuctionService auctions() { return auctions; }

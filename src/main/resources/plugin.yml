@@ -5,7 +5,7 @@ api-version: '1.21'
 author: wassdead
 description: Survie LyonMC - succès, missions, récompenses, économie, saisons, équipes, boss, HDV
 website: https://lyonmc.fr
-softdepend: [Vault]
+softdepend: [Vault, GriefPrevention]
 
 commands:
   menu:
@@ -81,6 +81,10 @@ commands:
   eco:
     description: Gérer les pièces (admin)
     permission: lyonmc.admin
+  territoire:
+    description: Territoires d'équipe (pelle en or)
+    aliases: [territoires, terrain, terrains]
+    permission: lyonmc.succes.use
   equipe:
     description: Équipes
     aliases: [équipe, eq, clan]

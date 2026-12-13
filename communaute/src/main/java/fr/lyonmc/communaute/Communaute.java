@@ -185,7 +185,42 @@ public final class Communaute extends JavaPlugin implements TabExecutor {
             cfg.set("config-version", 2);
             changed = true;
         }
+        // 1.4.2 : protéger sa base = territoire d'équipe payé avec la pelle en or (textes encore d'origine seulement)
+        if (version < 3) {
+            replaceIfUnchanged(cfg, defaults, "accueil.etapes.protection.texte", "clic droit avec la pelle en or sur deux coins opposés");
+            replaceIfUnchanged(cfg, defaults, "faq", "Avec la pelle en or : clic droit sur deux coins opposés de ta base.");
+            replaceIfUnchanged(cfg, defaults, "aide.sujets.protection.pages", "Tu gagnes des blocs de protection en jouant.");
+            List<String> pages = cfg.getStringList("accueil.livre.pages");
+            List<String> def = defaults.getStringList("accueil.livre.pages");
+            for (int i = 0; i < pages.size(); i++) {
+                if (pages.get(i).contains("Avec la pelle en or : clic droit sur deux coins opposés de ta base.")) {
+                    for (String d : def) if (d.startsWith("<bold>Protéger ta base</bold>")) pages.set(i, d);
+                }
+            }
+            cfg.set("accueil.livre.pages", pages);
+            cfg.set("config-version", 3);
+            changed = true;
+        }
         if (changed) saveConfig();
+    }
+
+    /** Remplace un réglage par celui du .jar s'il contient encore l'ancien texte d'origine. */
+    private static void replaceIfUnchanged(org.bukkit.configuration.Configuration cfg, org.bukkit.configuration.Configuration defaults,
+                                           String path, String oldText) {
+        Object cur = cfg.get(path);
+        if (cur == null || !String.valueOf(cur).contains(oldText)) return;
+        if (cur instanceof List<?> list && path.equals("faq")) {
+            // Seulement la réponse sur la protection
+            List<Object> out = new java.util.ArrayList<>(list);
+            List<?> defList = defaults.getList("faq", List.of());
+            for (int i = 0; i < out.size(); i++) {
+                if (!String.valueOf(out.get(i)).contains(oldText)) continue;
+                for (Object d : defList) if (String.valueOf(d).contains("Comment protéger ma maison")) out.set(i, d);
+            }
+            cfg.set(path, out);
+            return;
+        }
+        cfg.set(path, defaults.get(path));
     }
 
     // ───────────────────────────── Outils communs ─────────────────────────────
