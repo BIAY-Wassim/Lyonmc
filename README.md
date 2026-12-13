@@ -1,8 +1,9 @@
 Plugins du serveur LyonMC (par wassdead), pour Purpur / Paper 1.21.8.
 
-- **LyonAchievements-7.4.1.jar** : succès, grades, missions, métiers, saisons, économie, hologrammes, menus, chat, site.
+- **LyonAchievements-7.4.2.jar** : succès, grades, missions, métiers, saisons, économie, hologrammes, menus, chat, site.
   Nouveau, les **territoires d'équipe** (GriefPrevention doit être installé, réglages dans `plugins/LyonAchievements/territoires.yml`) :
-  il faut une équipe ; **pelle en or** : clic droit sur un coin, on vise le coin opposé et la zone s'affiche **en particules**
+  il faut une équipe ; la **pelle de territoire** (une pelle en or spéciale, dans `/territoire` ; une pelle en or normale reste
+  un outil normal) : clic droit sur un coin, on vise le coin opposé et la zone s'affiche **en particules**
   avec sa **taille et son prix en direct** (prix selon la surface, plus cher quand l'équipe a déjà beaucoup de terrain),
   puis une fenêtre **Payer / Choisir un autre coin / Annuler**. Toute l'équipe peut construire dessus. `/territoire` :
   les **règles pour les visiteurs** (portes, coffres, construire, explosions), **agrandir**, voir les limites, supprimer
@@ -23,8 +24,8 @@ Plugins du serveur LyonMC (par wassdead), pour Purpur / Paper 1.21.8.
   on attend au hub et tout le monde est téléporté dans l'arène dès qu'il y a 2 joueurs, avec les chiffres en direct au-dessus (`/noel`, `/hub`, `/bataille`, `/bataille top`).
   Chaque étage a un thème de Noël (neige et glace, sucre d'orge, sapin, paquet cadeau, flocon), mélangés à chaque partie,
   et la neige ne commence à fondre qu'après 2 min 30.
-- **COMMUNAUTE-1.4.2.jar** : premiers pas, centre d'aide, règlement, astuces, votes, parrainage, fidélité, amis, messages privés,
-  signalements, modération, page Suggestions du site. Textes d'aide sur la protection mis à jour (équipe, pelle en or, prix).
+- **COMMUNAUTE-1.4.3.jar** : premiers pas, centre d'aide, règlement, astuces, votes, parrainage, fidélité, amis, messages privés,
+  signalements, modération, page Suggestions du site. Textes d'aide sur la protection mis à jour (équipe, pelle de territoire, prix), la pelle donnée au début est la pelle de territoire.
 - **lyonmc-site.zip** : le site lyonmc.fr en mode Noël (nouveau logo, neige, page **/noel**), page Joueurs corrigée.
 
 Mise à jour : télécharger les nouveaux .jar dans `plugins/`, supprimer les anciens, puis `stop` (le serveur redémarre tout seul).
