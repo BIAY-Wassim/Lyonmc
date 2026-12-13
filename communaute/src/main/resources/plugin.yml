@@ -1,0 +1,109 @@
+name: COMMUNAUTE
+version: '${version}'
+main: fr.lyonmc.communaute.Communaute
+api-version: '1.21'
+author: wassdead
+description: LyonMC — accueil, centre d'aide, règlement, votes, parrainage, fidélité, amis, messages privés, signalements, suggestions du site
+website: https://lyonmc.fr
+depend: [LyonAchievements]
+softdepend: [Votifier, GriefPrevention, HUB]
+
+commands:
+  vote:
+    description: Voter pour le serveur
+    aliases: [voter, votes]
+  premierspas:
+    description: Les premiers pas sur LyonMC
+    aliases: [tuto, tutoriel]
+  parrain:
+    description: Parrainage
+    aliases: [parrainage]
+  objectif:
+    description: Objectif communautaire de la semaine
+    aliases: [objectifs, defi]
+  bienvenue:
+    description: Souhaiter la bienvenue au dernier arrivé
+    aliases: [bvn]
+  aide:
+    description: Le centre d'aide de LyonMC
+    usage: /aide [sujet]
+    aliases: [guide, wiki, aides]
+  regles:
+    description: Le règlement du serveur
+    aliases: [règles, reglement, règlement, rules]
+  astuces:
+    description: Activer ou couper les astuces dans le chat
+    aliases: [astuce, tips]
+  ami:
+    description: Tes amis
+    usage: /ami [ajouter|accepter|refuser|retirer|liste] [joueur]
+    aliases: [amis, friend, friends]
+  msg:
+    description: Message privé
+    usage: /msg <joueur> <message>
+    aliases: [tell, w, whisper, mp, message, pm]
+  r:
+    description: Répondre au dernier message privé
+    usage: /r <message>
+    aliases: [reply, repondre, répondre]
+  ignorer:
+    description: Ne plus voir les messages d'un joueur
+    usage: /ignorer <joueur>
+    aliases: [ignore]
+  espion:
+    description: Voir les messages privés (staff)
+    aliases: [socialspy, spy]
+    permission: communaute.espion
+  report:
+    description: Signaler un joueur ou un bug
+    usage: /report <joueur|bug> <raison>
+    aliases: [signaler, signalement]
+  signalements:
+    description: Les signalements en attente (staff)
+    aliases: [reports]
+    permission: communaute.staff
+  mute:
+    description: Réduire un joueur au silence (staff)
+    usage: /mute <joueur> [durée] [raison]
+    aliases: [silence]
+    permission: communaute.staff
+  unmute:
+    description: Rendre la parole à un joueur (staff)
+    permission: communaute.staff
+  avertir:
+    description: Avertir un joueur (staff)
+    usage: /avertir <joueur> <raison>
+    aliases: [warn]
+    permission: communaute.staff
+  tempban:
+    description: Exclure un joueur pour un temps (staff)
+    usage: /tempban <joueur> <durée> [raison]
+    aliases: [exclure]
+    permission: communaute.staff
+  sanctions:
+    description: Historique des sanctions d'un joueur (staff)
+    usage: /sanctions <joueur>
+    aliases: [historique]
+    permission: communaute.staff
+  suggestion:
+    description: Proposer une idée sur le site lyonmc.fr (lien à cliquer)
+    usage: /suggestion
+    aliases: [suggestions, idee, idees, site]
+  communaute:
+    description: Administration de COMMUNAUTE
+    aliases: [comm]
+    permission: communaute.admin
+
+permissions:
+  communaute.admin:
+    description: Administrer COMMUNAUTE
+    default: op
+    children:
+      communaute.staff: true
+      communaute.espion: true
+  communaute.staff:
+    description: Recevoir les signalements, modérer (mute, avertir, tempban), ne pas être filtré
+    default: op
+  communaute.espion:
+    description: /espion (voir les messages privés)
+    default: op

@@ -1,0 +1,504 @@
+# ─────────────────────────────────────────────────────────────
+#   Récompenses · LyonMC
+#   Monnaie, titres, cosmétiques, parcours de paliers,
+#   récompense quotidienne et boutique.
+#   Textes au format MiniMessage. Après modification : /lmc reload
+# ─────────────────────────────────────────────────────────────
+
+currency:
+  singular: "pièce"
+  plural: "pièces"
+  symbol: "⛁"
+  # Offert à la première connexion
+  starting-balance: 100
+
+# Pièces gagnées à chaque nouveau succès, selon son type
+achievement-coins:
+  task: 15
+  goal: 40
+  challenge: 150
+
+# ───────────────────────── Grades (automatiques) ─────────────────────────
+# Le grade se calcule tout seul selon le pourcentage de succès obtenus.
+# Il monte tout seul et s'affiche dans le chat devant le pseudo.
+# Une fois Légende, le joueur peut choisir le grade affiché (/titres), sauf le premier (Novice).
+grades:
+  novice:
+    display: "<gray>Novice"
+    percent: 0
+  aventurier:
+    display: "<#b5e3b0>Aventurier"
+    percent: 10
+  explorateur:
+    display: "<#8fd3c7>Explorateur"
+    percent: 25
+  veteran:
+    display: "<#9ab8ff>Vétéran"
+    percent: 50
+  maitre:
+    display: "<#c79bff>Maître"
+    percent: 75
+  grand-maitre:
+    display: "<#ff9bd2>Grand Maître"
+    percent: 90
+  legende:
+    display: "<gradient:#ffe29a:#ffb35c>Légende</gradient>"
+    percent: 100
+
+# ───────────────────────── Titres ─────────────────────────
+# Affichés entre crochets devant le pseudo, en plus du grade. Le joueur choisit avec /titres.
+# Un titre se débloque par un palier (plus bas), par une saison, ou s'achète (price).
+titles:
+  # Noël (calendrier de l'Avent, chasse au trésor, bataille de neige)
+  lutin-2026:
+    display: "<gradient:#ff6b6b:#7bd88f>Lutin 2026</gradient>"
+    description: "Ouvrir les 24 cases du calendrier de l'Avent"
+  chasseur-de-tresor:
+    display: "<#ffd86b>Chasseur de trésor"
+    description: "Trouver le trésor de Noël en premier"
+  roi-de-la-neige:
+    display: "<#9fd3ff>Roi de la neige"
+    description: "Gagner 5 batailles de boules de neige à l'arène de Noël"
+  lyonnais:
+    display: "<#e8c872>Lyonnais"
+    description: "Terminer les premiers pas"
+  ambassadeur:
+    display: "<#7cd4ff>Ambassadeur"
+    description: "Parrainer 3 joueurs"
+  voteur:
+    display: "<#9be37c>Voteur assidu"
+    description: "1er voteur d'un mois"
+  pionnier:
+    display: "<#e6e6e6>Pionnier"
+    description: "Terminer la catégorie Minecraft"
+  seigneur-nether:
+    display: "<#ff7a6b>Seigneur du Nether"
+    description: "Terminer la catégorie Nether"
+  conquerant-end:
+    display: "<#d8b4ff>Conquérant de l'End"
+    description: "Terminer la catégorie The End"
+  globe-trotteur:
+    display: "<#ffcf7a>Globe-trotteur"
+    description: "Terminer la catégorie Aventure"
+  fermier:
+    display: "<#a8e07a>Fermier émérite"
+    description: "Terminer la catégorie Agriculture"
+  temeraire:
+    display: "<#ff9a6b>Téméraire"
+    description: "Réussir 5 défis"
+  invincible:
+    display: "<gradient:#ff6b6b:#ffb35c>Invincible</gradient>"
+    description: "Réussir tous les défis"
+  assidu:
+    display: "<#9fd8ff>Assidu"
+    description: "Terminer 25 missions"
+  infatigable:
+    display: "<#7ab8ff>Infatigable"
+    description: "Terminer 100 missions"
+  regulier:
+    display: "<#ffd27a>Régulier"
+    description: "Série de 7 jours de missions"
+  machine:
+    display: "<gradient:#ffd27a:#ff8a5c>Machine</gradient>"
+    description: "Série de 30 jours de missions"
+  fidele:
+    display: "<#ffb3c7>Fidèle"
+    description: "7 récompenses quotidiennes d'affilée"
+  pilier:
+    display: "<#e8c872>Pilier du serveur"
+    description: "Jouer 100 heures"
+  tueur-de-colosse:
+    display: "<#ff6b6b>Tueur de Colosse"
+    description: "Vaincre 5 fois le boss mondial"
+  champion:
+    display: "<gradient:#ffe29a:#ffb35c><bold>Champion</bold></gradient>"
+    description: "Finir 1er d'une saison"
+  finaliste:
+    display: "<#ffd86b>Finaliste"
+    description: "Finir sur le podium d'une saison"
+  noctambule:
+    display: "<#8c9eff>Noctambule"
+    description: "En vente à la boutique"
+    price: 2500
+  batisseur:
+    display: "<#d2b48c>Bâtisseur"
+    description: "En vente à la boutique"
+    price: 3000
+  fortune:
+    display: "<#ffd86b>Fortuné"
+    description: "En vente à la boutique"
+    price: 8000
+  magnat:
+    display: "<gradient:#ffd86b:#fff3b0>Magnat</gradient>"
+    description: "En vente à la boutique"
+    price: 30000
+  acrobate:
+    display: "<#9fffe0>Acrobate"
+    description: "Finir le parkour du hub"
+  soutien:
+    display: "<gradient:#ff9ad5:#ffd0a8>Soutien ♥</gradient>"
+    description: "Soutenir le serveur"
+  maitre-artisan:
+    display: "<gradient:#e8c872:#9fd3ff>Maître artisan</gradient>"
+    description: "150 niveaux de métiers"
+  # Métiers (/metiers) : niveaux 10, 25 et 50
+  mineur-confirme:
+    display: "<#9fd3ff>Mineur confirmé"
+    description: "Mineur niveau 10"
+  maitre-mineur:
+    display: "<#6fb6ff>Maître mineur"
+    description: "Mineur niveau 25"
+  legende-profondeurs:
+    display: "<gradient:#9fd3ff:#e8f6ff><bold>Légende des profondeurs</bold></gradient>"
+    description: "Mineur niveau 50"
+  bucheron-confirme:
+    display: "<#c9a26b>Bûcheron confirmé"
+    description: "Bûcheron niveau 10"
+  maitre-bucheron:
+    display: "<#b07d43>Maître bûcheron"
+    description: "Bûcheron niveau 25"
+  legende-foret:
+    display: "<gradient:#7fbf5f:#c9a26b><bold>Légende de la forêt</bold></gradient>"
+    description: "Bûcheron niveau 50"
+  fermier-confirme:
+    display: "<#a8e07a>Fermier confirmé"
+    description: "Fermier niveau 10"
+  maitre-fermier:
+    display: "<#86c95a>Maître fermier"
+    description: "Fermier niveau 25"
+  legende-champs:
+    display: "<gradient:#ffe08a:#a8e07a><bold>Légende des champs</bold></gradient>"
+    description: "Fermier niveau 50"
+  chasseur-confirme:
+    display: "<#ff8a7a>Chasseur confirmé"
+    description: "Chasseur niveau 10"
+  maitre-chasseur:
+    display: "<#ff6b5c>Maître chasseur"
+    description: "Chasseur niveau 25"
+  legende-chasse:
+    display: "<gradient:#ff6b5c:#ffb35c><bold>Légende de la chasse</bold></gradient>"
+    description: "Chasseur niveau 50"
+  pecheur-confirme:
+    display: "<#7cc8ff>Pêcheur confirmé"
+    description: "Pêcheur niveau 10"
+  maitre-pecheur:
+    display: "<#4fa8ff>Maître pêcheur"
+    description: "Pêcheur niveau 25"
+  legende-mers:
+    display: "<gradient:#4fa8ff:#9ff0e0><bold>Légende des mers</bold></gradient>"
+    description: "Pêcheur niveau 50"
+
+# ───────────────────────── Cosmétiques ─────────────────────────
+# Couleur du pseudo (chat et tablist)
+# value : "#hex", "gradient:#hex:#hex" ou "rainbow"
+colors:
+  menthe:
+    display: "Menthe"
+    value: "#9ff0c8"
+    icon: LIME_DYE
+  ciel:
+    display: "Ciel"
+    value: "#9fd8ff"
+    icon: LIGHT_BLUE_DYE
+  lavande:
+    display: "Lavande"
+    value: "#c9b3ff"
+    icon: PURPLE_DYE
+  corail:
+    display: "Corail"
+    value: "#ff9f8f"
+    icon: RED_DYE
+    price: 1500
+  or:
+    display: "Or"
+    value: "#ffd86b"
+    icon: YELLOW_DYE
+    price: 4000
+  aurore:
+    display: "Aurore"
+    value: "gradient:#ff9a8b:#ffd86b"
+    icon: ORANGE_DYE
+    price: 8000
+  ocean:
+    display: "Océan"
+    value: "gradient:#5ee7df:#7a9bff"
+    icon: CYAN_DYE
+    price: 8000
+  arc-en-ciel:
+    display: "Arc-en-ciel"
+    value: "rainbow"
+    icon: PINK_DYE
+    price: 25000
+
+# Traînées de particules derrière le joueur quand il se déplace
+trails:
+  flocons:
+    display: "Flocons"
+    particle: SNOWFLAKE
+    icon: SNOWBALL
+  notes:
+    display: "Notes"
+    particle: NOTE
+    icon: NOTE_BLOCK
+  coeurs:
+    display: "Cœurs"
+    particle: HEART
+    icon: POPPY
+  runes:
+    display: "Runes"
+    particle: ENCHANT
+    icon: ENCHANTED_BOOK
+  flammes:
+    display: "Flammes"
+    particle: FLAME
+    icon: BLAZE_POWDER
+    price: 3000
+  ames:
+    display: "Âmes"
+    particle: SOUL_FIRE_FLAME
+    icon: SOUL_LANTERN
+    price: 3000
+  neige:
+    display: "Neige"
+    particle: SNOWFLAKE
+    icon: SNOWBALL
+    price: 3000
+  cerisier:
+    display: "Cerisier"
+    particle: CHERRY_LEAVES
+    icon: CHERRY_SAPLING
+    price: 4000
+  etincelles:
+    display: "Étincelles"
+    particle: ELECTRIC_SPARK
+    icon: LIGHTNING_ROD
+    price: 5000
+  lueur:
+    display: "Lueur"
+    particle: GLOW
+    icon: GLOW_INK_SAC
+    price: 6000
+  poussiere-end:
+    display: "Poussière d'End"
+    particle: END_ROD
+    icon: END_ROD
+    price: 8000
+  totem:
+    display: "Totem"
+    particle: TOTEM_OF_UNDYING
+    icon: TOTEM_OF_UNDYING
+    price: 15000
+  # Métiers : niveau 50 (pas en vente)
+  eclats:
+    display: "Éclats dorés"
+    particle: WAX_ON
+    icon: GOLD_NUGGET
+  seve:
+    display: "Sève"
+    particle: COMPOSTER
+    icon: OAK_SAPLING
+  recolte:
+    display: "Récolte"
+    particle: HAPPY_VILLAGER
+    icon: WHEAT
+  frappe:
+    display: "Coups critiques"
+    particle: CRIT
+    icon: IRON_SWORD
+  sillage:
+    display: "Sillage"
+    particle: DOLPHIN
+    icon: HEART_OF_THE_SEA
+
+# ───────────────────────── Parcours de récompenses ─────────────────────────
+# Paliers débloqués automatiquement. Visibles avec /parcours.
+# condition.type :
+#   achievements (nombre), achievements-percent, challenges (nombre), challenges-percent,
+#   category (arg = story, nether, end, adventure, husbandry, lyonmc ; catégorie terminée),
+#   missions, mission-streak, login-streak, playtime-hours, boss-kills, coins-earned, titles,
+#   job-levels (total des niveaux de métiers), job-level (arg = mineur, bucheron... ; niveau du métier)
+# reward : coins, title, color, trail, homes, xp-levels, items ["DIAMOND:2"],
+#          commands ["give %player% minecraft:apple 1"] (console)
+# announce: true -> annoncé à tout le serveur
+paliers:
+  premiers-pas:
+    name: "Premiers pas"
+    icon: OAK_SAPLING
+    condition: { type: achievements, value: 5 }
+    reward: { coins: 150, xp-levels: 3 }
+  au-travail:
+    name: "Au travail"
+    icon: WRITABLE_BOOK
+    condition: { type: missions, value: 5 }
+    reward: { coins: 200, trail: notes }
+  touche-a-tout:
+    name: "Touche-à-tout"
+    icon: STONE_PICKAXE
+    condition: { type: job-levels, value: 25 }
+    reward: { coins: 400, xp-levels: 5 }
+  aventurier:
+    name: "Aventurier"
+    icon: LEATHER_BOOTS
+    condition: { type: achievements-percent, value: 10 }
+    reward: { coins: 300, color: menthe }
+  fidele:
+    name: "Fidèle"
+    icon: CAKE
+    condition: { type: login-streak, value: 7 }
+    reward: { coins: 500, title: fidele, trail: coeurs }
+  explorateur:
+    name: "Explorateur"
+    icon: COMPASS
+    condition: { type: achievements-percent, value: 25 }
+    reward: { coins: 600, homes: 1, items: ["DIAMOND:3"] }
+  assidu:
+    name: "Assidu"
+    icon: BOOK
+    condition: { type: missions, value: 25 }
+    reward: { coins: 600, title: assidu, color: ciel }
+  pionnier:
+    name: "Pionnier"
+    icon: CRAFTING_TABLE
+    condition: { type: category, arg: story, value: 1 }
+    reward: { coins: 500, title: pionnier }
+  temeraire:
+    name: "Téméraire"
+    icon: IRON_SWORD
+    condition: { type: challenges, value: 5 }
+    reward: { coins: 800, title: temeraire }
+  regulier:
+    name: "Régulier"
+    icon: CAMPFIRE
+    condition: { type: mission-streak, value: 7 }
+    reward: { coins: 1000, title: regulier, trail: runes }
+  artisan:
+    name: "Artisan"
+    icon: SMITHING_TABLE
+    condition: { type: job-levels, value: 75 }
+    reward: { coins: 1500, homes: 1 }
+  maitre-artisan:
+    name: "Maître artisan"
+    icon: ANVIL
+    condition: { type: job-levels, value: 150 }
+    reward: { coins: 5000, title: maitre-artisan }
+    announce: true
+  veteran:
+    name: "Vétéran"
+    icon: SHIELD
+    condition: { type: achievements-percent, value: 50 }
+    reward: { coins: 1500, color: lavande, homes: 1 }
+    announce: true
+  seigneur-nether:
+    name: "Seigneur du Nether"
+    icon: NETHERRACK
+    condition: { type: category, arg: nether, value: 1 }
+    reward: { coins: 1200, title: seigneur-nether }
+  fermier:
+    name: "Fermier émérite"
+    icon: WHEAT
+    condition: { type: category, arg: husbandry, value: 1 }
+    reward: { coins: 1500, title: fermier }
+  globe-trotteur:
+    name: "Globe-trotteur"
+    icon: FILLED_MAP
+    condition: { type: category, arg: adventure, value: 1 }
+    reward: { coins: 1500, title: globe-trotteur }
+  conquerant-end:
+    name: "Conquérant de l'End"
+    icon: END_STONE
+    condition: { type: category, arg: end, value: 1 }
+    reward: { coins: 1500, title: conquerant-end }
+  collectionneur:
+    name: "Collectionneur"
+    icon: NAME_TAG
+    condition: { type: titles, value: 10 }
+    reward: { coins: 2000 }
+  infatigable:
+    name: "Infatigable"
+    icon: ENCHANTED_BOOK
+    condition: { type: missions, value: 100 }
+    reward: { coins: 3000, title: infatigable }
+  tueur-de-colosse:
+    name: "Tueur de Colosse"
+    icon: WITHER_SKELETON_SKULL
+    condition: { type: boss-kills, value: 5 }
+    reward: { coins: 2500, title: tueur-de-colosse }
+  maitre:
+    name: "Maître"
+    icon: DIAMOND_CHESTPLATE
+    condition: { type: achievements-percent, value: 75 }
+    reward: { coins: 3000, homes: 1, items: ["NETHERITE_INGOT:1"] }
+    announce: true
+  pilier:
+    name: "Pilier du serveur"
+    icon: BEACON
+    condition: { type: playtime-hours, value: 100 }
+    reward: { coins: 3000, title: pilier, homes: 1 }
+    announce: true
+  grand-maitre:
+    name: "Grand Maître"
+    icon: NETHERITE_CHESTPLATE
+    condition: { type: achievements-percent, value: 90 }
+    reward: { coins: 5000, trail: lueur }
+    announce: true
+  machine:
+    name: "Machine"
+    icon: SOUL_CAMPFIRE
+    condition: { type: mission-streak, value: 30 }
+    reward: { coins: 5000, title: machine }
+    announce: true
+  invincible:
+    name: "Invincible"
+    icon: TOTEM_OF_UNDYING
+    condition: { type: challenges-percent, value: 100 }
+    reward: { coins: 10000, title: invincible }
+    announce: true
+  legende:
+    name: "Légende"
+    icon: DRAGON_EGG
+    condition: { type: achievements-percent, value: 100 }
+    reward: { coins: 20000, color: arc-en-ciel, trail: totem }
+    announce: true
+
+# ───────────────────────── Récompense quotidienne ─────────────────────────
+# Cycle de 7 jours (/recompense). Rater un jour remet la série à zéro.
+daily-login:
+  - { coins: 50 }
+  - { coins: 75 }
+  - { coins: 100, items: ["BREAD:16"] }
+  - { coins: 150 }
+  - { coins: 200, items: ["IRON_INGOT:16"] }
+  - { coins: 300, xp-levels: 3 }
+  - { coins: 600, items: ["DIAMOND:3"], xp-levels: 5 }
+
+# ───────────────────────── Boutique ─────────────────────────
+# Les titres et cosmétiques avec un "price" sont en vente dans /boutique.
+shop:
+  home-slot:
+    price: 4000
+    price-increase: 2000
+    max: 3
+
+# ───────────────────────── Lots ─────────────────────────
+# Lots donnés avec /lmc donner <joueur> <lot> [note] : boutique en ligne (Tebex...), concours, événements.
+# Le joueur peut être hors ligne : il le recevra à sa prochaine connexion.
+# Chaque lot donné est noté dans plugins/LyonAchievements/lots-donnes.log (historique).
+#
+# ⚠ Règles de Mojang pour les serveurs : ce qui est VENDU doit rester cosmétique
+#   (titres, couleurs, traînées...). Pas de pièces, d'objets ni d'avantages en jeu contre de l'argent réel.
+#   Les pièces et objets sont permis pour un concours ou un événement gratuit.
+# Contenu possible (comme les paliers) : coins, title / titles, color, trail, homes, xp-levels, items, commands
+#   nom : nom affiché · message : message au joueur · annonce : message à tout le serveur (vide = pas d'annonce)
+lots:
+  soutien:
+    nom: "Pack Soutien"
+    title: soutien
+    color: aurore
+    trail: coeurs
+    message: "<accent>✦</accent> <gray>Merci pour ton soutien ! Tu as reçu le <white><lot></white>."
+    annonce: "<accent>♥</accent> <white><player></white> <gray>soutient le serveur, merci à lui !"
+  concours:
+    nom: "Récompense de concours"
+    coins: 2000
+    message: "<accent>✦</accent> <gray>Bravo ! Tu as gagné la <white><lot></white>."
+    annonce: "<accent>✦</accent> <white><player></white> <gray>a gagné un concours !"
