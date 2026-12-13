@@ -10,7 +10,7 @@
 # ─────────────────────────────────────────────────────────────
 
 # Ne pas modifier (sert aux mises à jour du fichier)
-config-version: 2
+config-version: 3
 
 anti-triche:
   # Autoriser parrainage et bienvenue entre deux comptes de la même connexion internet.
@@ -36,7 +36,7 @@ accueil:
       texte: "Pose ton home près de ta maison : /sethome maison"
       recompense: { coins: 75 }
     protection:
-      texte: "Protège ta base : clic droit avec la pelle en or sur deux coins opposés"
+      texte: "Protège ta base : avec une équipe, pelle en or sur 2 coins (/territoire)"
       recompense: { coins: 100 }
     mission:
       texte: "Termine une mission du jour : /missions"
@@ -72,7 +72,7 @@ accueil:
       - "<bold>Bienvenue sur LyonMC !</bold>\n\nUn serveur survie avec des métiers, des succès, des missions, des saisons et un boss mondial.\n\nCe guide t'explique l'essentiel.\n\n<dark_gray>Tourne la page →"
       - "<bold>Les commandes</bold>\n\n/menu : tout le serveur\n/aide : le centre d'aide\n/missions : tes missions\n/recompense : cadeau du jour\n/metiers : tes métiers\n/survie : la survie\n/hub : le hub"
       - "<bold>Ta maison</bold>\n\nÉloigne-toi du spawn pour t'installer, puis :\n/sethome maison\n\nPour y revenir :\n/home maison\n\n/back : là où tu es mort"
-      - "<bold>Protéger ta base</bold>\n\nAvec la pelle en or : clic droit sur deux coins opposés de ta base.\n\nPersonne ne pourra rien y casser. /trust <joueur> pour un ami."
+      - "<bold>Protéger ta base</bold>\n\nIl faut une équipe (/equipe).\n\nPelle en or : clic droit sur un coin, puis sur le coin opposé. La zone et son prix s'affichent, tu confirmes.\n\n/territoire : les règles."
       - "<bold>La mine</bold>\n\n/mine : le monde fait pour miner. Plus de minerais, minage rapide, des pièces et des trésors.\n\nN'y construis pas : il est remis à neuf chaque mois."
       - "<bold>Les pièces</bold>\n\nSuccès, missions, métiers, mine, votes et boss en rapportent.\n\n/boutique : titres, couleurs, homes\n/hdv : acheter et vendre entre joueurs"
       - "<bold>Les métiers</bold>\n\nMineur, Bûcheron, Fermier, Chasseur, Pêcheur : de l'XP en jouant.\n\nChaque niveau rapporte des pièces.\n\n<click:run_command:'/metiers'><u>/metiers</u></click>"
@@ -254,9 +254,9 @@ aide:
       plugin: GriefPrevention
       resume: ["Personne ne pourra casser", "ni voler chez toi."]
       pages:
-        - "<bold>Protéger sa base</bold>\n\n<bold>1.</bold> Prends la pelle en or (donnée au début).\n\n<bold>2.</bold> Clic droit sur un coin de ta base, puis sur le coin opposé.\n\nC'est protégé !"
-        - "<bold>Ta zone</bold>\n\nTu gagnes des blocs de protection en jouant.\n\nBâton en main + clic droit : voir les zones.\n\n/abandonclaim : retirer une zone."
-        - "<bold>Tes amis</bold>\n\n/trust <joueur> : il peut construire chez toi\n/containertrust <joueur> : il peut ouvrir tes coffres\n/untrust <joueur> : retirer l'accès\n/trustlist : qui a accès"
+        - "<bold>Protéger sa base</bold>\n\n<bold>1.</bold> Il faut une équipe : <click:run_command:'/equipe'><u>/equipe</u></click>\n\n<bold>2.</bold> Pelle en or : clic droit sur un coin, puis vise le coin opposé.\n\n<bold>3.</bold> La zone et son prix s'affichent : clic droit, puis Payer."
+        - "<bold>Le prix</bold>\n\nIl dépend de la surface : peu cher au début, plus cher quand ton équipe a beaucoup de terrain.\n\n<click:run_command:'/territoire'><u>/territoire</u></click> : les prix et vos terrains."
+        - "<bold>Les règles</bold>\n\nToute ton équipe construit chez vous.\n\n/territoire : portes, coffres, construction et explosions pour les autres.\n\n/trust <joueur> : un ami hors équipe."
     deplacer:
       nom: "Se déplacer"
       icone: ENDER_PEARL
@@ -335,7 +335,7 @@ faq:
   - question: "Comment retourner là où j'étais ?"
     reponse: "/survie te ramène là où tu étais dans le monde survie, même après être passé par le hub ou la mine. /back ramène à ta dernière position (ou à l'endroit de ta mort)."
   - question: "Comment protéger ma maison ?"
-    reponse: "Avec la pelle en or : clic droit sur deux coins opposés de ta base. Ensuite /trust <joueur> pour laisser un ami construire."
+    reponse: "Il faut une équipe (/equipe). Avec la pelle en or : clic droit sur un coin de ta base, puis sur le coin opposé. La zone et son prix s'affichent, tu confirmes. /territoire pour les règles et pour agrandir."
   - question: "Comment gagner des pièces ?"
     reponse: "Succès, missions, métiers, minerais de la mine, récompense du jour, votes, temps de jeu, boss et saison. /aide puis « Gagner des pièces » pour tout voir."
   - question: "Comment monter de grade ?"
