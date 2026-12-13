@@ -1024,12 +1024,109 @@ public final class TerritoryService implements Listener {
             plugin.msg(p, "<gray>Attends un peu avant de redemander une pelle.");
             return false;
         }
+        if (p.getInventory().firstEmpty() < 0) {
+            plugin.msg(p, "<gray>Fais de la place dans ton inventaire pour recevoir la pelle de territoire.");
+            return false;
+        }
         shovelGiven.put(p.getUniqueId(), System.currentTimeMillis());
-        ItemStack shovel = shovelItem();
-        for (ItemStack rest : p.getInventory().addItem(shovel).values()) p.getWorld().dropItemNaturally(p.getLocation(), rest);
+        p.getInventory().addItem(shovelItem());
         plugin.msg(p, "<gray>Voici la <#ffc83d>pelle de territoire</#ffc83d> : prends-la en main et fais clic droit sur un coin de ton terrain. "
                 + "<dark_gray>(Une pelle en or normale reste un outil normal.)");
         return true;
+    }
+
+    // ───────────────────────────── La pelle de territoire n'est pas un outil ─────────────────────────────
+    // Elle ne creuse pas, ne se fond pas, ne se répare pas, ne se range nulle part et disparaît si on la jette :
+    // impossible d'en accumuler pour en faire des outils ou de l'or (une seule à la fois, redonnée par /territoire pelle).
+
+    private final Map<UUID, Long> lastShovelHint = new HashMap<>();
+
+    private void shovelOnly(Player p) {
+        long now = System.currentTimeMillis();
+        Long last = lastShovelHint.put(p.getUniqueId(), now);
+        if (last != null && now - last < 2500) return;
+        p.sendActionBar(plugin.text().parse("<#ffc83d>Pelle de territoire</#ffc83d> <gray>: elle sert seulement à protéger un terrain "
+                + "<dark_gray>(une pelle en or normale, elle, creuse)"));
+    }
+
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onShovelDig(org.bukkit.event.block.BlockDamageEvent e) {
+        if (!isShovel(e.getItemInHand())) return;
+        e.setCancelled(true);
+        shovelOnly(e.getPlayer());
+    }
+
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onShovelBreak(org.bukkit.event.block.BlockBreakEvent e) {
+        if (!isShovel(e.getPlayer().getInventory().getItemInMainHand())) return;
+        e.setCancelled(true);
+        shovelOnly(e.getPlayer());
+    }
+
+    /** Elle ne va dans aucun autre inventaire (coffre, four, enclume, établi, sac...), ni dans la grille d'artisanat. */
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onShovelClick(org.bukkit.event.inventory.InventoryClickEvent e) {
+        if (!(e.getWhoClicked() instanceof Player p)) return;
+        ItemStack cursor = e.getCursor(), current = e.getCurrentItem();
+        boolean onCursor = isShovel(cursor), clicked = isShovel(current), moved = false;
+        if (e.getClick() == org.bukkit.event.inventory.ClickType.NUMBER_KEY && e.getHotbarButton() >= 0) {
+            moved = isShovel(p.getInventory().getItem(e.getHotbarButton()));
+        } else if (e.getClick() == org.bukkit.event.inventory.ClickType.SWAP_OFFHAND) {
+            moved = isShovel(p.getInventory().getItemInOffHand());
+        }
+        if (!onCursor && !clicked && !moved) return;
+        // Pas dans un sac
+        if (onCursor && current != null && current.getType().name().endsWith("BUNDLE")
+                || clicked && cursor != null && cursor.getType().name().endsWith("BUNDLE")) {
+            e.setCancelled(true);
+            return;
+        }
+        var top = e.getView().getTopInventory();
+        boolean inTop = e.getRawSlot() >= 0 && e.getRawSlot() < top.getSize();
+        boolean own = top.getType() == org.bukkit.event.inventory.InventoryType.CRAFTING; // son propre inventaire
+        if (inTop && (onCursor || moved) || !own && clicked && e.isShiftClick()) {
+            e.setCancelled(true);
+            shovelOnly(p);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onShovelDrag(org.bukkit.event.inventory.InventoryDragEvent e) {
+        if (!isShovel(e.getOldCursor())) return;
+        int topSize = e.getView().getTopInventory().getSize();
+        for (int slot : e.getRawSlots()) {
+            if (slot < topSize) {
+                e.setCancelled(true);
+                return;
+            }
+        }
+    }
+
+    /** Jetée, elle disparaît (on en redemande une avec /territoire pelle). */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onShovelDrop(org.bukkit.event.player.PlayerDropItemEvent e) {
+        if (!isShovel(e.getItemDrop().getItemStack())) return;
+        e.getItemDrop().remove();
+        plugin.msg(e.getPlayer(), "<gray>La <#ffc83d>pelle de territoire</#ffc83d> a disparu. "
+                + "<click:run_command:'/territoire pelle'><accent><u>/territoire pelle</u></accent></click> pour la reprendre.");
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onShovelDeath(org.bukkit.event.entity.PlayerDeathEvent e) {
+        e.getDrops().removeIf(this::isShovel);
+    }
+
+    /** Pas dans un cadre, sur un support d'armure ou donnée à un allay. */
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onShovelEntity(org.bukkit.event.player.PlayerInteractEntityEvent e) {
+        ItemStack it = e.getHand() == EquipmentSlot.OFF_HAND ? e.getPlayer().getInventory().getItemInOffHand()
+                : e.getPlayer().getInventory().getItemInMainHand();
+        if (isShovel(it)) e.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onShovelStand(org.bukkit.event.player.PlayerArmorStandManipulateEvent e) {
+        if (isShovel(e.getPlayerItem())) e.setCancelled(true);
     }
 
     // ───────────────────────────── Entrées, sorties ─────────────────────────────
@@ -1076,7 +1173,7 @@ public final class TerritoryService implements Listener {
     /** Quand GriefPrevention refuse de casser ou poser chez une équipe : rappel en français, en bas de l'écran. */
     @EventHandler(priority = EventPriority.MONITOR)
     public void onBreakDenied(org.bukkit.event.block.BlockBreakEvent e) {
-        if (e.isCancelled()) denied(e.getPlayer(), e.getBlock().getLocation());
+        if (e.isCancelled() && !isShovel(e.getPlayer().getInventory().getItemInMainHand())) denied(e.getPlayer(), e.getBlock().getLocation());
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
@@ -1108,6 +1205,7 @@ public final class TerritoryService implements Listener {
         inside.remove(u);
         lastClick.remove(u);
         lastDenied.remove(u);
+        lastShovelHint.remove(u);
     }
 
     // ───────────────────────────── Commandes de GriefPrevention ─────────────────────────────

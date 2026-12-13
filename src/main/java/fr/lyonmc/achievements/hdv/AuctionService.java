@@ -165,6 +165,10 @@ public final class AuctionService {
             plugin.msg(player, "<gray>Prends en main l'objet à vendre.");
             return;
         }
+        if (plugin.territories() != null && plugin.territories().isShovel(hand)) {
+            plugin.msg(player, "<gray>La pelle de territoire ne se vend pas.");
+            return;
+        }
         long min = cfg() == null ? 1 : cfg().getLong("min-price", 1);
         long max = cfg() == null ? 1_000_000 : cfg().getLong("max-price", 1_000_000);
         if (price < min || price > max) {
