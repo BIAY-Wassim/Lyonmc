@@ -961,8 +961,14 @@ public final class TerritoryService implements Listener {
             Territory t = territories.get(c.id());
             Team mine = team(p.getUniqueId());
             boolean home = t != null && mine != null && t.team.equals(mine.id) || p.getUniqueId().equals(c.owner());
+            String rules = "";
+            if (!home && t != null) {
+                boolean[] r = rules(c);
+                rules = " <dark_gray>·</dark_gray> <gray>visiteurs : " + (r[2] ? "<#5ce65c>tout permis" : r[1] ? "<white>portes et coffres"
+                        : r[0] ? "<white>portes seulement" : "<#ff6b6b>rien toucher");
+            }
             p.sendActionBar(plugin.text().parse((home ? "<#5ce65c>⛨</#5ce65c> <gray>Chez toi : " : "<#ff9f3d>⛨</#ff9f3d> <gray>Tu entres sur ")
-                    + label(c, p)));
+                    + label(c, p) + rules));
         } else {
             p.sendActionBar(plugin.text().parse("<dark_gray>⛨</dark_gray> <gray>Terrain libre"));
         }

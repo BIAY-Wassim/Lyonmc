@@ -47,7 +47,7 @@ jobs:
           ok || { echo "::error::Impossible de télécharger le serveur de test"; exit 1; }
           ls -la srv/paper.jar
           # GriefPrevention (les territoires d'équipe s'appuient dessus), sans son anti-spam (les bots testent celui de COMMUNAUTE)
-          GP=$(curl -s "https://api.modrinth.com/v2/project/griefprevention/version" | python3 -c "import sys,json;v=[x for x in json.load(sys.stdin) if 'paper' in x['loaders'] or 'bukkit' in x['loaders']];print(v[0]['files'][0]['url'], v[0]['version_number'], file=sys.stderr);print(v[0]['files'][0]['url'])" 2>gp-version.txt || true)
+          GP=$(curl -s "https://api.modrinth.com/v2/project/griefprevention/version" | python3 -c "import sys,json;v=[x for x in json.load(sys.stdin) if ('paper' in x['loaders'] or 'bukkit' in x['loaders']) and '1.21.8' in x['game_versions']];print(v[0]['files'][0]['url'], v[0]['version_number'], file=sys.stderr);print(v[0]['files'][0]['url'])" 2>gp-version.txt || true)
           if [ -z "$GP" ]; then GP=$(curl -s "https://hangar.papermc.io/api/v1/projects/GriefPrevention/versions?limit=1&platform=PAPER" | python3 -c "import sys,json;v=json.load(sys.stdin)['result'][0];print('https://hangar.papermc.io/api/v1/projects/GriefPrevention/versions/'+v['name']+'/PAPER/download')" || true); fi
           if [ -z "$GP" ]; then GP=https://github.com/GriefPrevention/GriefPrevention/releases/download/16.18/GriefPrevention.jar; fi
           echo "GriefPrevention : $GP $(cat gp-version.txt 2>/dev/null)"; curl -sL -o srv/plugins/GriefPrevention.jar "$GP"; ls -la srv/plugins/GriefPrevention.jar

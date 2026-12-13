@@ -304,6 +304,10 @@ public final class HubMenu {
         b.add(new Btn(Material.WHITE_BANNER, "Équipe", List.of(
                 Items.line(team == null ? "Crée ou rejoins une équipe" : "Ton équipe : " + team.name),
                 Items.dark("Commande : /equipe")), false, pl -> plugin.teamCommand().openMenu(pl)));
+        if (plugin.territories() != null && plugin.territories().enabled()) b.add(new Btn(Material.GOLDEN_SHOVEL, "Territoires", List.of(
+                Items.line("Protège un terrain pour ton équipe"),
+                Items.line("avec la pelle en or (prix selon la taille)"),
+                Items.dark("Commande : /territoire")), false, run("territoire")));
         b.add(new Btn(Material.FILLED_MAP, "Carte et site", List.of(
                 Items.line("La carte du serveur en direct"),
                 Items.line("et les classements sur lyonmc.fr"),
@@ -488,7 +492,7 @@ public final class HubMenu {
                     : new String[]{"Noël", "calendrier|Calendrier de l'Avent", "tresor|Chasse au trésor"});
         }
         groups.add(new String[]{"Style et échanges", "titres|Titres et grade", "cosmetiques|Cosmétiques", "boutique|Boutique", "hdv|Hôtel des ventes",
-                "equipe|Équipe", "money|Ton solde", "pay |Donner des pièces"});
+                "equipe|Équipe", "territoire|Territoires (pelle en or)", "money|Ton solde", "pay |Donner des pièces"});
         p.sendMessage(Component.empty());
         p.sendMessage(plugin.text().parse("  <accent>✦</accent> <white><bold>Commandes de LyonMC</bold></white> <dark_gray>(clique pour lancer)"));
         for (String[] g : groups) {
